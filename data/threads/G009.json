@@ -1,0 +1,59 @@
+{
+  "thread_id": "G009",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G009-M1",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Siri Moen",
+          "email": "siri.moen@oslo-seafood.example"
+        }
+      ],
+      "date": "2027-01-25T16:20",
+      "subject": "RFQ: Los Angeles - Antwerp",
+      "body": "Dear team,\n\nCould you please send us a quote for a shipment Los Angeles -> Antwerpen.\n\nItem              | Details\n--------------------------------------\nMode              | sea freight, FCL\nCargo ready       | Goods ready for pickup on February 12th\nCommodity         | Commodity: fresh berries\nSpecial handling  | Reefer required, set point +2°C\n\nWeights and measurements are in the attached packing list.\n\nThanks,\nIngrid Dahl\nPurchasing\nFjordline Seafood AS",
+      "attachments": [
+        {
+          "filename": "packing_list.pdf",
+          "path": "attachments/G009_packing_list.pdf"
+        }
+      ]
+    },
+    {
+      "id": "G009-M2",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-27T08:40",
+      "subject": "RE: RFQ: Los Angeles - Antwerp",
+      "body": "Adding to my mail below: Volume 49.1 cbm.\n1x40ft reefer\nWe buy CIF Antwerp.\n\nBest regards,\nIngrid Dahl\nPurchasing\nFjordline Seafood AS\n\nOn Mon, 25 Jan 2027 at 16:20, Ingrid Dahl <ingrid.dahl@fjordline-seafood.example> wrote:\n> Dear team,\n> \n> Could you please send us a quote for a shipment Los Angeles -> Antwerpen.\n> \n> Item              | Details\n> --------------------------------------\n> Mode              | sea freight, FCL\n> Cargo ready       | Goods ready for pickup on February 12th\n> Commodity         | Commodity: fresh berries\n> Special handling  | Reefer required, set point +2°C\n> \n> Weights and measurements are in the attached packing list.\n> \n> Thanks,\n> Ingrid Dahl\n> Purchasing\n> Fjordline Seafood AS",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "split": true,
+    "pdf": true,
+    "table": true,
+    "cc_consignee": true,
+    "never_given": []
+  }
+}

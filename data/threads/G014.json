@@ -1,0 +1,30 @@
+{
+  "thread_id": "G014",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G014-M1",
+      "from": {
+        "name": "Eero Virtanen",
+        "email": "eero.virtanen@lumen-lighting.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-07T11:41",
+      "subject": "Rate needed Ho Chi Minh City - Helsinki",
+      "body": "Hello,\n\nCould you please send us a quote for a shipment POL Saigon / POD Helsinki.\n\n- full container load by sea.\n- Terms: FOB HCMC.\nGoods ready for pickup on January 14th.\n- 2 x 20GP.\n- Commodity: ceramic tiles.\n\nThanks,\nEero Virtanen\nLogistics Manager\nLumen Lighting Oy",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "missing": true,
+    "never_given": [
+      "gross_weight_kg"
+    ]
+  }
+}

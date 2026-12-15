@@ -1,0 +1,82 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G012-M1",
+      "message_class": "new_request"
+    },
+    {
+      "message_id": "G012-M2",
+      "message_class": "more_info"
+    },
+    {
+      "message_id": "G012-M3",
+      "message_class": "change"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "nguyen.an@saigontextile.example",
+      "role": "customer"
+    },
+    {
+      "email": "tran.mai@saigontextile.example",
+      "role": "customer"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "NLRTM",
+      "source_message_id": "G012-M1"
+    },
+    "destination": {
+      "value": "SESTO",
+      "source_message_id": "G012-M1"
+    },
+    "mode": {
+      "value": "road",
+      "source_message_id": "G012-M1"
+    },
+    "incoterm": {
+      "value": "DDP",
+      "source_message_id": "G012-M1"
+    },
+    "commodity": {
+      "value": "paint and coatings",
+      "source_message_id": "G012-M1"
+    },
+    "gross_weight_kg": {
+      "value": null,
+      "source_message_id": null
+    },
+    "volume_cbm": {
+      "value": 30.4,
+      "source_message_id": "G012-M1"
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": "2027-02-22",
+      "source_message_id": "G012-M3"
+    },
+    "special_handling": {
+      "value": [
+        "dangerous_goods"
+      ],
+      "source_message_id": "G012-M1"
+    }
+  },
+  "missing_fields": [
+    "gross_weight_kg"
+  ]
+}

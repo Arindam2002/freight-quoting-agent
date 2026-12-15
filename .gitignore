@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Sidecar's released LogiBench task (de-identified customer data): never commit
+external/
+
+# Run outputs
+traces/
+runs/

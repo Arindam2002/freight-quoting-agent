@@ -1,0 +1,50 @@
+{
+  "thread_id": "G004",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G004-M1",
+      "from": {
+        "name": "Erik Sjöberg",
+        "email": "erik.sjoberg@gotakakel.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-13T11:08",
+      "subject": "Offertförfrågan Singapore - Felixstowe",
+      "body": "Hej,\n\nVi behöver en offert på en transport Singapore – Felixstowe.\n\nflygfrakt.\nGodset är klart 20 januari.\nVaran är keramiska plattor.\n\nMed vänliga hälsningar,\nErik Sjöberg\nPurchasing\nGöta Kakel AB",
+      "attachments": []
+    },
+    {
+      "id": "G004-M2",
+      "from": {
+        "name": "Erik Sjöberg",
+        "email": "erik.sjoberg@gotakakel.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-13T11:49",
+      "subject": "SV: Offertförfrågan Singapore - Felixstowe",
+      "body": "Hej igen,\n\nGlömde att nämna:\nBruttovikt 1 102 kg.\nLeveransvillkor: FCA Singapore\n\nMed vänliga hälsningar,\nErik Sjöberg\nPurchasing\nGöta Kakel AB\n\nOn Wed, 13 Jan 2027 at 11:08, Erik Sjöberg <erik.sjoberg@gotakakel.example> wrote:\n> Hej,\n> \n> Vi behöver en offert på en transport Singapore – Felixstowe.\n> \n> flygfrakt.\n> Godset är klart 20 januari.\n> Varan är keramiska plattor.\n> \n> Med vänliga hälsningar,\n> Erik Sjöberg\n> Purchasing\n> Göta Kakel AB",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "swedish": true,
+    "split": true,
+    "missing": true,
+    "never_given": [
+      "volume_cbm"
+    ]
+  }
+}

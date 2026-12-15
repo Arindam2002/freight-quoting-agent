@@ -1,0 +1,92 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G026-M1",
+      "message_class": "new_request"
+    },
+    {
+      "message_id": "G026-M2",
+      "message_class": "other"
+    },
+    {
+      "message_id": "G026-M3",
+      "message_class": "forwarder_reply"
+    },
+    {
+      "message_id": "G026-M4",
+      "message_class": "more_info"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "mads.nielsen@pedalworks.example",
+      "role": "customer"
+    },
+    {
+      "email": "jonas.weber@hh-distribution.example",
+      "role": "consignee"
+    },
+    {
+      "email": "freja.jensen@pedalworks.example",
+      "role": "customer"
+    },
+    {
+      "email": "johan.berg@balticbridge.example",
+      "role": "forwarder_staff"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "INNSA",
+      "source_message_id": "G026-M1"
+    },
+    "destination": {
+      "value": "GBFXT",
+      "source_message_id": "G026-M1"
+    },
+    "mode": {
+      "value": "air",
+      "source_message_id": "G026-M1"
+    },
+    "incoterm": {
+      "value": "FCA",
+      "source_message_id": "G026-M1"
+    },
+    "commodity": {
+      "value": "frozen salmon",
+      "source_message_id": "G026-M4"
+    },
+    "gross_weight_kg": {
+      "value": 364.0,
+      "source_message_id": "G026-M4"
+    },
+    "volume_cbm": {
+      "value": 10.94,
+      "source_message_id": "G026-M1"
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": "2027-02-05",
+      "source_message_id": "G026-M1"
+    },
+    "special_handling": {
+      "value": [
+        "reefer"
+      ],
+      "source_message_id": "G026-M1"
+    }
+  },
+  "missing_fields": []
+}

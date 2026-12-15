@@ -1,0 +1,47 @@
+{
+  "thread_id": "G002",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G002-M1",
+      "from": {
+        "name": "Emma Larsson",
+        "email": "emma.larsson@balticbridge.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-08T13:36",
+      "subject": "FW: RFQ: Gdansk - Ho Chi Minh City",
+      "body": "Hi pricing,\n\nPlease quote, see below.\n\n/Emma\n\n---------- Forwarded message ----------\nFrom: Jessica Miller <jessica.miller@harborhome.example>\nDate: Mon, 08 Feb 2027 10:24\nSubject: RFQ: Gdansk - Ho Chi Minh City\nTo: emma.larsson@balticbridge.example\n\nGood morning,\n\nPlease quote the following, from Gdańsk to Ho Chi Minh City.\n\nairfreight.\n- EXW, pickup at the factory.\nApprox. 319 kg gross.\n- Cargo ready 22 Feb.\n\nBest regards,\nJessica Miller\nShipping Coordinator\nHarbor Home Goods Inc",
+      "attachments": []
+    },
+    {
+      "id": "G002-M2",
+      "from": {
+        "name": "Jessica Miller",
+        "email": "jessica.miller@harborhome.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-10T08:29",
+      "subject": "RE: RFQ: Gdansk - Ho Chi Minh City",
+      "body": "Hello,\n\nSome more details:\nVolume 11.92 cbm.\nThe goods are cotton t-shirts.\n\nKind regards,\nJessica Miller\nShipping Coordinator\nHarbor Home Goods Inc\n\nOn Mon, 08 Feb 2027 at 13:36, Emma Larsson <emma.larsson@balticbridge.example> wrote:\n> Hi pricing,\n> \n> Please quote, see below.\n> \n> /Emma\n> \n> ---------- Forwarded message ----------\n> From: Jessica Miller <jessica.miller@harborhome.example>\n> Date: Mon, 08 Feb 2027 10:24\n> Subject: RFQ: Gdansk - Ho Chi Minh City\n> To: emma.larsson@balticbridge.example\n> \n> Good morning,\n> \n> Please quote the following, from Gdańsk to Ho Chi Minh City.\n> \n> airfreight.\n> - EXW, pickup at the factory.\n> Approx. 319 kg gross.\n> - Cargo ready 22 Feb.\n> \n> Best regards,\n> Jessica Miller\n> Shipping Coordinator\n> Harbor Home Goods Inc",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "forward": true,
+    "split": true,
+    "never_given": []
+  }
+}

@@ -1,0 +1,201 @@
+carrier_id,name,modes,lanes,reply_rate,price_index,handles_dg,handles_reefer,handles_oversized
+C001,Vega Logistics,sea_fcl|sea_lcl,ASIA>EU,0.26,1.29,False,False,True
+C002,Summit Air Cargo,air,ASIA>EU|EU>ASIA|EU>US|INDIA>EU,0.54,1.26,False,False,False
+C003,Coastal Shipping,air|road|sea_fcl,ASIA>EU|EU>EU|EU>US|INDIA>EU|US>EU,0.42,1.21,False,False,False
+C004,Pacific Cargo,air|road|sea_fcl,EU>ASIA|EU>EU|EU>US|INDIA>EU|US>EU,0.73,1.33,True,False,False
+C005,Polar Cargo,air|sea_fcl|sea_lcl,EU>ASIA|EU>US|INDIA>EU,0.27,1.12,False,True,False
+C006,Crown Lines,air,ASIA>EU|US>EU,0.42,0.96,False,False,False
+C007,Eastern Cargo,air|road|sea_fcl,EU>ASIA|EU>EU,0.93,0.9,True,False,False
+C008,Harbor Transport,road,EU>EU,0.5,0.94,False,False,False
+C009,Pacific Shipping,road|sea_fcl,ASIA>EU|EU>EU,0.76,1.12,True,False,False
+C010,Polar Transport,road,EU>EU,0.2,0.81,True,False,False
+C011,Iron Logistics,air|sea_fcl,ASIA>EU|EU>ASIA|EU>US|US>EU,0.86,1.32,False,False,True
+C012,Silver Haulage,road,EU>EU,0.5,0.85,False,False,False
+C013,Polar Haulage,road,EU>EU,0.25,1.15,False,True,False
+C014,Blue Air Cargo,air,ASIA>EU|EU>US|INDIA>EU|US>EU,0.31,1.07,True,False,False
+C015,Baltic Line,air|sea_fcl|sea_lcl,EU>ASIA|INDIA>EU,0.41,1.03,False,True,False
+C016,Iron Shipping,air|sea_fcl|sea_lcl,ASIA>EU|EU>US|US>EU,0.45,1.36,False,False,False
+C017,Global Express,road|sea_fcl|sea_lcl,ASIA>EU|EU>EU|EU>US|US>EU,0.38,1.17,False,False,False
+C018,Global Transport,road,EU>EU,0.62,1.2,True,False,False
+C019,Blue Express,sea_fcl,ASIA>EU|EU>ASIA|EU>US|US>EU,0.94,0.96,False,True,False
+C020,Eastern Freight,sea_fcl|sea_lcl,ASIA>EU|EU>ASIA|INDIA>EU|US>EU,0.44,1.27,False,False,False
+C021,Pacific Haulage,road,EU>EU,0.89,1.27,True,False,False
+C022,Blue Shipping,air|road,ASIA>EU|EU>EU|EU>US|INDIA>EU,0.64,1.32,False,False,True
+C023,Blue Cargo,air|road|sea_fcl,EU>EU|INDIA>EU,0.78,0.93,False,False,True
+C024,Orient Transport,road,EU>EU,0.43,0.9,True,False,False
+C025,Blue Shipping 5,air,EU>ASIA|US>EU,0.24,0.83,False,False,False
+C026,Anchor Logistics,air|sea_lcl,ASIA>EU|EU>US|INDIA>EU|US>EU,0.33,0.93,True,True,False
+C027,Westwind Transport,road,EU>EU,0.68,0.97,False,False,False
+C028,Global Transport 9,road,EU>EU,0.84,1.24,False,True,False
+C029,Summit Cargo,air|road,ASIA>EU|EU>ASIA|EU>EU|EU>US,0.81,1.19,True,False,True
+C030,Global Lines,air|sea_lcl,INDIA>EU,0.94,1.3,True,False,False
+C031,Polar Haulage 3,road,EU>EU,0.45,1.1,False,False,False
+C032,Global Shipping,sea_fcl|sea_lcl,EU>ASIA|EU>US,0.44,1.01,False,False,False
+C033,Atlas Cargo,air|road|sea_fcl,EU>EU|INDIA>EU|US>EU,0.54,1.09,True,True,False
+C034,Nordic Air Cargo,air,EU>ASIA|INDIA>EU|US>EU,0.82,0.97,False,False,False
+C035,Summit Air Cargo 7,air,ASIA>EU|INDIA>EU,0.44,1.16,False,False,False
+C036,Anchor Lines,air|sea_fcl|sea_lcl,INDIA>EU,0.78,1.26,True,False,False
+C037,Swift Shipping,sea_fcl,ASIA>EU|EU>ASIA|INDIA>EU|US>EU,0.93,1.24,False,False,False
+C038,Nordic Line,air,ASIA>EU|EU>US|INDIA>EU,0.88,0.8,False,True,False
+C039,Summit Haulage,road,EU>EU,0.87,1.06,True,True,False
+C040,Global Transport 8,road,EU>EU,0.68,0.95,False,True,True
+C041,Blue Air Cargo 7,air,ASIA>EU|EU>ASIA,0.47,1.22,True,False,False
+C042,Coastal Freight,air|sea_fcl|sea_lcl,ASIA>EU|EU>ASIA|EU>US|US>EU,0.5,1.34,False,False,False
+C043,Westwind Transport 7,road,EU>EU,0.64,1.17,False,True,False
+C044,Baltic Cargo,road|sea_fcl|sea_lcl,EU>ASIA|EU>EU|US>EU,0.6,0.96,False,False,True
+C045,Vega Transport,road,EU>EU,0.47,0.81,True,False,False
+C046,Orient Haulage,road,EU>EU,0.69,1.35,False,False,True
+C047,Silver Lines,air|sea_fcl|sea_lcl,EU>US|INDIA>EU|US>EU,0.23,0.91,True,False,True
+C048,Nordic Freight,sea_fcl,US>EU,0.43,1.23,False,False,False
+C049,Delta Line,air|road,ASIA>EU|EU>EU|INDIA>EU,0.56,1.1,False,False,False
+C050,Harbor Shipping,air|road|sea_lcl,ASIA>EU|EU>ASIA|EU>EU|EU>US|INDIA>EU,0.39,1.25,False,False,False
+C051,Atlas Haulage,road,EU>EU,0.64,0.97,False,False,False
+C052,Summit Air Cargo 6,air,ASIA>EU|EU>US,0.67,1.18,True,True,True
+C053,Orient Cargo,road,EU>EU,0.41,0.94,True,True,False
+C054,Crown Logistics,air|sea_fcl,ASIA>EU|EU>US|INDIA>EU|US>EU,0.5,1.02,True,True,True
+C055,Summit Haulage 9,road,EU>EU,0.23,1.31,True,True,False
+C056,Silver Lines 8,air|sea_fcl|sea_lcl,ASIA>EU|EU>ASIA|EU>US|US>EU,0.34,0.92,False,False,False
+C057,Polar Freight,air|sea_fcl|sea_lcl,EU>ASIA,0.55,1.14,False,False,False
+C058,Vega Haulage,road,EU>EU,0.88,1.16,False,True,False
+C059,Harbor Cargo,air|road,ASIA>EU|EU>ASIA|EU>EU|EU>US|US>EU,0.92,1.03,False,False,False
+C060,Vega Express,sea_fcl,INDIA>EU,0.88,1.02,False,True,False
+C061,Global Line,air|sea_fcl|sea_lcl,ASIA>EU|EU>US|INDIA>EU|US>EU,0.41,0.95,False,False,False
+C062,Crown Lines 7,sea_lcl,EU>ASIA|INDIA>EU,0.37,1.18,False,True,True
+C063,Eastern Logistics,air,ASIA>EU|US>EU,0.86,1.11,False,True,False
+C064,Iron Cargo,air,INDIA>EU,0.19,1.17,False,False,False
+C065,Anchor Transport,road,EU>EU,0.32,0.88,True,False,False
+C066,Global Express 9,air|road|sea_lcl,EU>EU|EU>US|US>EU,0.51,1.17,True,False,False
+C067,Anchor Logistics 3,air|road|sea_fcl,ASIA>EU|EU>ASIA|EU>EU|US>EU,0.16,1.15,False,False,False
+C068,Pacific Lines,sea_fcl,EU>ASIA,0.79,1.14,False,False,False
+C069,Vega Haulage 5,road,EU>EU,0.54,1.25,False,False,False
+C070,Eastern Air Cargo,air,EU>US,0.57,1.06,False,False,False
+C071,Atlas Lines,air|sea_fcl|sea_lcl,ASIA>EU|EU>ASIA|EU>US|US>EU,0.59,1.28,True,True,False
+C072,Anchor Express,air|sea_fcl,ASIA>EU|EU>ASIA|INDIA>EU|US>EU,0.44,0.9,False,False,True
+C073,Atlas Haulage 5,road,EU>EU,0.6,1.33,True,True,True
+C074,Summit Shipping,air|sea_fcl,ASIA>EU|EU>ASIA|US>EU,0.72,1.18,True,False,False
+C075,Pacific Line,road|sea_fcl|sea_lcl,EU>EU|EU>US,0.52,1.02,True,True,False
+C076,Westwind Logistics,road|sea_fcl,ASIA>EU|EU>EU|EU>US|INDIA>EU,0.33,0.92,False,True,False
+C077,Iron Logistics 6,road|sea_fcl,EU>EU|EU>US,0.77,0.82,True,False,False
+C078,Blue Air Cargo 4,air,EU>US|INDIA>EU,0.84,1.4,True,True,False
+C079,Atlas Lines 7,air,EU>ASIA|INDIA>EU|US>EU,0.58,0.94,True,False,True
+C080,Orient Haulage 6,road,EU>EU,0.84,1.23,False,True,False
+C081,Eastern Logistics 9,air|road,ASIA>EU|EU>ASIA|EU>EU|INDIA>EU|US>EU,0.45,1.05,True,False,False
+C082,Blue Express 3,air|road|sea_fcl,ASIA>EU|EU>EU,0.64,0.93,False,True,True
+C083,Anchor Logistics 6,air|sea_lcl,ASIA>EU|EU>ASIA|INDIA>EU|US>EU,0.93,1.27,True,False,True
+C084,Pacific Cargo 4,road|sea_fcl|sea_lcl,ASIA>EU|EU>ASIA|EU>EU|EU>US|US>EU,0.7,0.98,False,False,False
+C085,Nordic Cargo,air|sea_fcl|sea_lcl,EU>ASIA,0.43,1.07,False,True,True
+C086,Harbor Haulage,road,EU>EU,0.41,1.05,True,True,False
+C087,Summit Cargo 9,air,EU>ASIA|EU>US|INDIA>EU|US>EU,0.81,1.15,True,True,True
+C088,Iron Cargo 3,air|sea_fcl,EU>US|US>EU,0.62,1.17,False,False,True
+C089,Swift Lines,air|sea_lcl,US>EU,0.56,1.14,False,False,False
+C090,Harbor Air Cargo,air,INDIA>EU,0.32,1.4,True,True,False
+C091,Swift Line,road|sea_lcl,EU>ASIA|EU>EU|INDIA>EU|US>EU,0.31,1.04,False,False,True
+C092,Vega Logistics 9,sea_fcl|sea_lcl,ASIA>EU,0.65,1.26,False,True,False
+C093,Polar Cargo 7,sea_fcl|sea_lcl,INDIA>EU,0.41,1.08,False,False,True
+C094,Atlas Cargo 9,sea_lcl,ASIA>EU|EU>ASIA|INDIA>EU|US>EU,0.44,1.29,False,True,False
+C095,Summit Logistics,air|sea_fcl|sea_lcl,EU>ASIA|EU>US|INDIA>EU|US>EU,0.93,1.16,True,False,True
+C096,Crown Lines 3,air|road|sea_fcl,ASIA>EU|EU>ASIA|EU>EU,0.26,0.9,True,False,True
+C097,Anchor Line,road|sea_lcl,ASIA>EU|EU>EU,0.51,0.9,False,False,False
+C098,Eastern Transport,road,EU>EU,0.4,0.84,False,False,False
+C099,Coastal Haulage,road,EU>EU,0.58,0.84,True,False,False
+C100,Vega Haulage 7,road,EU>EU,0.57,1.24,True,False,False
+C101,Iron Line,air|road|sea_fcl,ASIA>EU|EU>ASIA|EU>EU|EU>US|US>EU,0.34,1.37,False,False,False
+C102,Global Freight,road|sea_fcl|sea_lcl,ASIA>EU|EU>ASIA|EU>EU|US>EU,0.7,0.93,False,False,False
+C103,Delta Cargo,road|sea_lcl,ASIA>EU|EU>ASIA|EU>EU|INDIA>EU|US>EU,0.86,1.19,False,False,False
+C104,Baltic Freight,air,ASIA>EU|US>EU,0.36,1.33,False,False,False
+C105,Delta Air Cargo,air,EU>ASIA|INDIA>EU,0.61,1.22,True,True,True
+C106,Iron Shipping 3,air|sea_fcl|sea_lcl,ASIA>EU|EU>ASIA|EU>US|INDIA>EU,0.65,0.93,False,False,False
+C107,Summit Transport,road,EU>EU,0.86,0.8,False,True,False
+C108,Iron Transport,road,EU>EU,0.38,0.89,False,False,False
+C109,Anchor Shipping,sea_lcl,EU>US|US>EU,0.78,1.33,True,True,False
+C110,Baltic Air Cargo,air,ASIA>EU|EU>ASIA|EU>US|INDIA>EU,0.62,1.34,True,False,True
+C111,Westwind Freight,sea_fcl|sea_lcl,ASIA>EU|EU>US|US>EU,0.53,1.13,True,False,True
+C112,Anchor Express 5,air|sea_fcl|sea_lcl,EU>ASIA,0.61,1.35,False,True,False
+C113,Nordic Lines,air|sea_fcl|sea_lcl,EU>ASIA|INDIA>EU,0.25,1.31,True,True,True
+C114,Baltic Shipping,road|sea_fcl|sea_lcl,EU>EU|EU>US,0.17,1.17,False,False,False
+C115,Iron Air Cargo,air,ASIA>EU|US>EU,0.24,1.14,True,True,True
+C116,Swift Lines 8,road|sea_fcl,ASIA>EU|EU>EU,0.35,1.34,False,False,False
+C117,Nordic Transport,road,EU>EU,0.58,0.96,True,False,False
+C118,Coastal Lines,air|road|sea_lcl,ASIA>EU|EU>EU|EU>US|INDIA>EU|US>EU,0.94,0.82,True,True,True
+C119,Crown Lines 2,air|sea_fcl|sea_lcl,EU>US|INDIA>EU,0.21,1.19,False,False,False
+C120,Iron Lines,air|sea_fcl|sea_lcl,US>EU,0.37,1.06,True,False,False
+C121,Westwind Line,air|road|sea_fcl,ASIA>EU|EU>EU|EU>US|INDIA>EU|US>EU,0.54,0.81,False,False,True
+C122,Crown Line,sea_fcl,ASIA>EU|US>EU,0.57,1.36,True,False,False
+C123,Swift Express,air,ASIA>EU|EU>US|INDIA>EU,0.45,0.96,True,True,False
+C124,Polar Line,sea_lcl,ASIA>EU|EU>US|US>EU,0.66,0.86,False,True,True
+C125,Pacific Cargo 2,air,EU>US|INDIA>EU|US>EU,0.86,1.34,False,False,False
+C126,Blue Logistics,sea_lcl,ASIA>EU|EU>US|INDIA>EU|US>EU,0.45,1.26,True,False,False
+C127,Polar Shipping,air|sea_fcl,ASIA>EU|INDIA>EU,0.52,0.99,True,True,False
+C128,Crown Lines 8,sea_fcl,EU>ASIA|EU>US|INDIA>EU|US>EU,0.28,1.35,False,False,False
+C129,Westwind Transport 9,road,EU>EU,0.52,1.02,True,False,False
+C130,Silver Express,air|sea_fcl,ASIA>EU|EU>ASIA|EU>US|US>EU,0.75,1.39,True,True,False
+C131,Anchor Lines 6,air|sea_lcl,ASIA>EU|EU>ASIA|EU>US|INDIA>EU,0.93,1.4,False,False,False
+C132,Anchor Transport 7,road,EU>EU,0.31,1.32,False,False,False
+C133,Delta Haulage,road,EU>EU,0.51,0.93,True,False,False
+C134,Crown Shipping,sea_lcl,US>EU,0.45,0.93,False,False,False
+C135,Summit Express,air,ASIA>EU|INDIA>EU,0.61,0.92,False,False,False
+C136,Anchor Express 8,sea_fcl,ASIA>EU|INDIA>EU,0.34,1.12,True,False,False
+C137,Global Air Cargo,air,ASIA>EU|INDIA>EU,0.47,1.16,False,True,False
+C138,Blue Line,road|sea_fcl|sea_lcl,ASIA>EU|EU>EU|EU>US|INDIA>EU|US>EU,0.52,0.97,True,False,False
+C139,Summit Line,sea_lcl,ASIA>EU|EU>ASIA|EU>US|INDIA>EU,0.81,1.18,True,True,False
+C140,Vega Haulage 6,road,EU>EU,0.89,1.37,False,True,False
+C141,Atlas Air Cargo,air,INDIA>EU,0.61,0.97,False,False,False
+C142,Crown Air Cargo,air,ASIA>EU|EU>ASIA|EU>US|INDIA>EU,0.82,1.27,True,False,False
+C143,Pacific Transport,road,EU>EU,0.68,1.1,False,False,False
+C144,Crown Shipping 7,air,INDIA>EU,0.82,1.16,True,False,False
+C145,Westwind Shipping,road|sea_lcl,EU>EU|INDIA>EU|US>EU,0.56,1.05,False,True,False
+C146,Westwind Cargo,air|road,ASIA>EU|EU>EU|INDIA>EU,0.38,0.97,False,True,False
+C147,Silver Air Cargo,air,ASIA>EU,0.79,0.89,True,False,False
+C148,Polar Lines,air,ASIA>EU|EU>ASIA|INDIA>EU|US>EU,0.71,0.87,True,True,False
+C149,Orient Air Cargo,air,EU>ASIA|EU>US|US>EU,0.86,1.26,False,False,False
+C150,Coastal Express,sea_fcl|sea_lcl,EU>ASIA|EU>US|INDIA>EU,0.75,0.88,True,False,False
+C151,Silver Air Cargo 3,air,EU>ASIA|INDIA>EU|US>EU,0.74,1.13,False,False,True
+C152,Crown Shipping 9,air|road,EU>ASIA|EU>EU|EU>US|INDIA>EU|US>EU,0.94,0.98,False,False,False
+C153,Iron Cargo 6,air|road|sea_lcl,ASIA>EU|EU>EU,0.26,1.29,True,True,False
+C154,Vega Haulage 9,road,EU>EU,0.62,1.16,False,False,False
+C155,Orient Express,air|road|sea_lcl,ASIA>EU|EU>ASIA|EU>EU|EU>US|INDIA>EU,0.43,0.86,True,True,False
+C156,Atlas Logistics,sea_fcl|sea_lcl,EU>ASIA|EU>US|US>EU,0.86,1.11,False,False,True
+C157,Baltic Cargo 9,sea_fcl|sea_lcl,ASIA>EU|EU>US|INDIA>EU|US>EU,0.5,1.07,False,True,True
+C158,Global Shipping 2,air|sea_lcl,ASIA>EU|EU>ASIA|INDIA>EU|US>EU,0.71,1.06,False,False,False
+C159,Blue Shipping 8,air|road|sea_lcl,EU>ASIA|EU>EU,0.86,0.92,True,False,True
+C160,Global Freight 7,air|sea_fcl|sea_lcl,ASIA>EU|EU>ASIA|EU>US,0.18,1.07,False,False,False
+C161,Delta Haulage 4,road,EU>EU,0.15,0.85,False,False,True
+C162,Pacific Transport 5,road,EU>EU,0.16,1.26,False,False,True
+C163,Orient Shipping,road|sea_lcl,ASIA>EU|EU>EU|US>EU,0.52,1.34,False,False,False
+C164,Crown Haulage,road,EU>EU,0.33,0.98,True,False,False
+C165,Polar Logistics,air|road|sea_lcl,EU>EU|INDIA>EU,0.47,1.28,False,False,False
+C166,Blue Cargo 9,sea_fcl|sea_lcl,ASIA>EU|EU>US|INDIA>EU,0.66,1.32,False,False,False
+C167,Vega Logistics 3,road|sea_lcl,EU>ASIA|EU>EU|EU>US|US>EU,0.78,0.94,False,False,False
+C168,Orient Freight,air|road|sea_fcl,EU>ASIA|EU>EU,0.84,1.16,False,False,False
+C169,Atlas Cargo 8,air,ASIA>EU|EU>US|INDIA>EU|US>EU,0.62,1.13,True,True,False
+C170,Baltic Cargo 7,sea_lcl,ASIA>EU|EU>US|US>EU,0.6,1.11,False,False,True
+C171,Harbor Air Cargo 6,air,EU>US|US>EU,0.28,0.83,True,True,False
+C172,Baltic Haulage,road,EU>EU,0.29,0.97,True,True,False
+C173,Global Air Cargo 5,air,EU>US,0.51,1.09,False,False,False
+C174,Vega Cargo,air|road|sea_fcl,ASIA>EU|EU>EU|EU>US|US>EU,0.48,0.97,True,False,True
+C175,Nordic Lines 9,air,EU>ASIA|EU>US|INDIA>EU,0.59,1.09,True,False,False
+C176,Global Cargo,road|sea_fcl,ASIA>EU|EU>EU|EU>US|INDIA>EU|US>EU,0.33,1.31,False,False,False
+C177,Harbor Logistics,air,EU>US,0.78,0.9,False,True,False
+C178,Eastern Freight 7,air|sea_fcl,ASIA>EU|INDIA>EU,0.38,1.19,False,True,False
+C179,Vega Logistics 8,air|road|sea_fcl,ASIA>EU|EU>ASIA|EU>EU|EU>US|US>EU,0.59,1.16,False,False,False
+C180,Harbor Cargo 2,air|road,ASIA>EU|EU>ASIA|EU>EU|EU>US,0.34,0.89,False,False,False
+C181,Blue Haulage,road,EU>EU,0.88,1.25,True,False,True
+C182,Orient Haulage 3,road,EU>EU,0.79,1.09,False,False,False
+C183,Pacific Express,road|sea_fcl|sea_lcl,ASIA>EU|EU>EU|INDIA>EU|US>EU,0.92,1.3,False,False,False
+C184,Baltic Transport,road,EU>EU,0.7,1.01,False,False,False
+C185,Atlas Shipping,sea_fcl|sea_lcl,ASIA>EU|INDIA>EU|US>EU,0.25,1.14,False,False,False
+C186,Coastal Cargo,road|sea_lcl,EU>ASIA|EU>EU|INDIA>EU,0.38,0.84,True,False,True
+C187,Westwind Transport 2,road,EU>EU,0.65,0.94,False,False,False
+C188,Anchor Transport 5,road,EU>EU,0.33,0.94,True,False,False
+C189,Blue Express 4,sea_lcl,EU>ASIA,0.86,1.31,True,False,False
+C190,Westwind Haulage,road,EU>EU,0.9,0.91,False,True,False
+C191,Polar Freight 6,air|road|sea_fcl,ASIA>EU|EU>ASIA|EU>EU|US>EU,0.82,0.94,True,False,False
+C192,Coastal Cargo 8,road|sea_fcl|sea_lcl,EU>EU|INDIA>EU|US>EU,0.44,0.92,True,True,True
+C193,Baltic Freight 4,road|sea_lcl,ASIA>EU|EU>ASIA|EU>EU|EU>US,0.54,0.83,True,False,True
+C194,Silver Cargo,road|sea_fcl,ASIA>EU|EU>EU,0.6,1.38,False,False,False
+C195,Swift Logistics,road,EU>EU,0.25,0.94,False,False,False
+C196,Vega Transport 8,road,EU>EU,0.66,1.31,False,False,True
+C197,Harbor Haulage 5,road,EU>EU,0.31,0.91,True,False,False
+C198,Coastal Air Cargo,air,ASIA>EU|EU>ASIA|INDIA>EU,0.2,1.12,True,True,False
+C199,Silver Air Cargo 5,air,EU>ASIA|INDIA>EU|US>EU,0.72,1.0,False,False,False
+C200,Nordic Logistics,sea_fcl,EU>ASIA|EU>US,0.91,1.09,True,False,False

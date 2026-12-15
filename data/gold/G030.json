@@ -1,0 +1,74 @@
+{
+  "is_quote_request": false,
+  "messages": [
+    {
+      "message_id": "G030-M1",
+      "message_class": "other"
+    },
+    {
+      "message_id": "G030-M2",
+      "message_class": "forwarder_reply"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "rahul.mehta@puneauto.example",
+      "role": "customer"
+    },
+    {
+      "email": "johan.berg@balticbridge.example",
+      "role": "forwarder_staff"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": null,
+      "source_message_id": null
+    },
+    "destination": {
+      "value": null,
+      "source_message_id": null
+    },
+    "mode": {
+      "value": null,
+      "source_message_id": null
+    },
+    "incoterm": {
+      "value": null,
+      "source_message_id": null
+    },
+    "commodity": {
+      "value": null,
+      "source_message_id": null
+    },
+    "gross_weight_kg": {
+      "value": null,
+      "source_message_id": null
+    },
+    "volume_cbm": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": null,
+      "source_message_id": null
+    },
+    "special_handling": {
+      "value": [],
+      "source_message_id": null
+    }
+  },
+  "missing_fields": []
+}

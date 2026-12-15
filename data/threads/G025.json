@@ -1,0 +1,56 @@
+{
+  "thread_id": "G025",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G025-M1",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-12T13:44",
+      "subject": "Rate needed Ningbo - Helsinki",
+      "body": "Hi,\n\nWe need a rate for a shipment Ningbo to Helsinki airport.\n\nair freight.\n- Cargo will be ready Friday next week.\nIt's bicycle parts, packed in cartons on pallets.\n\nWeights and measurements are in the attached packing list.\n\nThanks,\nIngrid Dahl\nPurchasing\nFjordline Seafood AS",
+      "attachments": [
+        {
+          "filename": "packing_list.pdf",
+          "path": "attachments/G025_packing_list.pdf"
+        }
+      ]
+    },
+    {
+      "id": "G025-M2",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-16T08:52",
+      "subject": "RE: Rate needed Ningbo - Helsinki",
+      "body": "Hello again,\n\nThe supplier is late, so the ready date moves to 01 March.\n\nBest regards,\nIngrid Dahl\nPurchasing\nFjordline Seafood AS\n\nOn Fri, 12 Feb 2027 at 13:44, Ingrid Dahl <ingrid.dahl@fjordline-seafood.example> wrote:\n> Hi,\n> \n> We need a rate for a shipment Ningbo to Helsinki airport.\n> \n> air freight.\n> - Cargo will be ready Friday next week.\n> It's bicycle parts, packed in cartons on pallets.\n> \n> Weights and measurements are in the attached packing list.\n> \n> Thanks,\n> Ingrid Dahl\n> Purchasing\n> Fjordline Seafood AS",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "split": true,
+    "change": true,
+    "missing": true,
+    "pdf": true,
+    "never_given": [
+      "incoterm"
+    ]
+  }
+}

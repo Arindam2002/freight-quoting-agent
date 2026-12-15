@@ -1,0 +1,88 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G039-M1",
+      "message_class": "new_request"
+    },
+    {
+      "message_id": "G039-M2",
+      "message_class": "forwarder_reply"
+    },
+    {
+      "message_id": "G039-M3",
+      "message_class": "more_info"
+    },
+    {
+      "message_id": "G039-M4",
+      "message_class": "more_info"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "jessica.miller@harborhome.example",
+      "role": "customer"
+    },
+    {
+      "email": "siri.moen@oslo-seafood.example",
+      "role": "consignee"
+    },
+    {
+      "email": "johan.berg@balticbridge.example",
+      "role": "forwarder_staff"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "SEGOT",
+      "source_message_id": "G039-M1"
+    },
+    "destination": {
+      "value": "NOOSL",
+      "source_message_id": "G039-M1"
+    },
+    "mode": {
+      "value": "road",
+      "source_message_id": "G039-M1"
+    },
+    "incoterm": {
+      "value": "EXW",
+      "source_message_id": "G039-M1"
+    },
+    "commodity": {
+      "value": "industrial transformer",
+      "source_message_id": "G039-M3"
+    },
+    "gross_weight_kg": {
+      "value": 5200.0,
+      "source_message_id": "G039-M1"
+    },
+    "volume_cbm": {
+      "value": 13.9,
+      "source_message_id": "G039-M4"
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": "2027-01-27",
+      "source_message_id": "G039-M4"
+    },
+    "special_handling": {
+      "value": [
+        "oversized"
+      ],
+      "source_message_id": "G039-M1"
+    }
+  },
+  "missing_fields": []
+}

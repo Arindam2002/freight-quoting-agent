@@ -1,0 +1,70 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G027-M1",
+      "message_class": "new_request"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "mads.nielsen@pedalworks.example",
+      "role": "customer"
+    },
+    {
+      "email": "karin.lund@sthlm-retail.example",
+      "role": "consignee"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "CNYTN",
+      "source_message_id": "G027-M1"
+    },
+    "destination": {
+      "value": "SESTO",
+      "source_message_id": "G027-M1"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "source_message_id": "G027-M1"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "source_message_id": "G027-M1"
+    },
+    "commodity": {
+      "value": "flat-pack furniture",
+      "source_message_id": "G027-M1"
+    },
+    "gross_weight_kg": {
+      "value": 7040.0,
+      "source_message_id": "G027-M1"
+    },
+    "volume_cbm": {
+      "value": 53.2,
+      "source_message_id": "G027-M1"
+    },
+    "container_type": {
+      "value": "40GP",
+      "source_message_id": "G027-M1"
+    },
+    "container_count": {
+      "value": 1,
+      "source_message_id": "G027-M1"
+    },
+    "ready_date": {
+      "value": "2027-02-05",
+      "source_message_id": "G027-M1"
+    },
+    "special_handling": {
+      "value": [],
+      "source_message_id": null
+    }
+  },
+  "missing_fields": []
+}

@@ -1,0 +1,47 @@
+{
+  "thread_id": "G018",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G018-M1",
+      "from": {
+        "name": "Emma Larsson",
+        "email": "emma.larsson@balticbridge.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-25T11:56",
+      "subject": "FW: Rate needed Shanghai - Antwerp",
+      "body": "Johan,\n\nCan you price this one? Good customer, they want an answer today.\n\n/Emma\n\n---------- Forwarded message ----------\nFrom: Jessica Miller <jessica.miller@harborhome.example>\nDate: Mon, 25 Jan 2027 11:18\nSubject: Rate needed Shanghai - Antwerp\nTo: emma.larsson@balticbridge.example\n\nDear team,\n\nWe need a rate for a shipment Shanghai -> Antwerp.\n\n- Terms: FOB Port of Shanghai.\nApprox. 46380 kg gross.\n- Volume 61.4 cbm.\n- Cargo ready 08 Feb.\nthree 20ft standard.\n- The goods are paint and coatings.\nNote this is DG cargo, UN3480 class 9.\n\nThanks,\nJessica Miller\nShipping Coordinator\nHarbor Home Goods Inc",
+      "attachments": []
+    },
+    {
+      "id": "G018-M2",
+      "from": {
+        "name": "Jessica Miller",
+        "email": "jessica.miller@harborhome.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-26T13:41",
+      "subject": "RE: Rate needed Shanghai - Antwerp",
+      "body": "Hello again,\n\nThe supplier is late, so the ready date moves to 15 February.\n\nBest regards,\nJessica Miller\nShipping Coordinator\nHarbor Home Goods Inc\n\nOn Mon, 25 Jan 2027 at 11:56, Emma Larsson <emma.larsson@balticbridge.example> wrote:\n> Johan,\n> \n> Can you price this one? Good customer, they want an answer today.\n> \n> /Emma\n> \n> ---------- Forwarded message ----------\n> From: Jessica Miller <jessica.miller@harborhome.example>\n> Date: Mon, 25 Jan 2027 11:18\n> Subject: Rate needed Shanghai - Antwerp\n> To: emma.larsson@balticbridge.example\n> \n> Dear team,\n> \n> We need a rate for a shipment Shanghai -> Antwerp.\n> \n> - Terms: FOB Port of Shanghai.\n> Approx. 46380 kg gross.\n> - Volume 61.4 cbm.\n> - Cargo ready 08 Feb.\n> three 20ft standard.\n> - The goods are paint and coatings.\n> Note this is DG cargo, UN3480 class 9.\n> \n> Thanks,\n> Jessica Miller\n> Shipping Coordinator\n> Harbor Home Goods Inc",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "forward": true,
+    "change": true,
+    "never_given": []
+  }
+}

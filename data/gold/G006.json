@@ -1,0 +1,66 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G006-M1",
+      "message_class": "new_request"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "eero.virtanen@lumen-lighting.example",
+      "role": "customer"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "FIHEL",
+      "source_message_id": "G006-M1"
+    },
+    "destination": {
+      "value": "USNYC",
+      "source_message_id": "G006-M1"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "source_message_id": "G006-M1"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "source_message_id": "G006-M1"
+    },
+    "commodity": {
+      "value": "flat-pack furniture",
+      "source_message_id": "G006-M1"
+    },
+    "gross_weight_kg": {
+      "value": 28840.0,
+      "source_message_id": "G006-M1"
+    },
+    "volume_cbm": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_type": {
+      "value": "40HC",
+      "source_message_id": "G006-M1"
+    },
+    "container_count": {
+      "value": 2,
+      "source_message_id": "G006-M1"
+    },
+    "ready_date": {
+      "value": "2027-02-05",
+      "source_message_id": "G006-M1"
+    },
+    "special_handling": {
+      "value": [],
+      "source_message_id": null
+    }
+  },
+  "missing_fields": []
+}

@@ -1,0 +1,59 @@
+{
+  "thread_id": "G038",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G038-M1",
+      "from": {
+        "name": "Eero Virtanen",
+        "email": "eero.virtanen@lumen-lighting.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Aino Laine",
+          "email": "aino.laine@lumen-lighting.example"
+        }
+      ],
+      "date": "2027-01-21T09:52",
+      "subject": "Quote request Los Angeles - Oslo",
+      "body": "Hi,\n\nWe need a rate for a shipment from Los Angeles to Oslo.\n\nItem         | Details\n---------------------------------\nMode         | airfreight\nIncoterm     | Terms: DAP Oslo\nCargo ready  | Cargo ready 11 Feb\nCommodity    | The goods are auto spare parts\n\nWeights and measurements are in the attached packing list.\n\nBest regards,\nEero Virtanen\nShipping Coordinator\nLumen Lighting Oy",
+      "attachments": [
+        {
+          "filename": "packing_list.pdf",
+          "path": "attachments/G038_packing_list.pdf"
+        }
+      ]
+    },
+    {
+      "id": "G038-M2",
+      "from": {
+        "name": "Eero Virtanen",
+        "email": "eero.virtanen@lumen-lighting.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-23T08:03",
+      "subject": "RE: Quote request Los Angeles - Oslo",
+      "body": "Hi,\n\nThe supplier is late, so the ready date moves to 22 February.\n\nBest regards,\nEero Virtanen\nShipping Coordinator\nLumen Lighting Oy\n\nOn Thu, 21 Jan 2027 at 09:52, Eero Virtanen <eero.virtanen@lumen-lighting.example> wrote:\n> Hi,\n> \n> We need a rate for a shipment from Los Angeles to Oslo.\n> \n> Item         | Details\n> ---------------------------------\n> Mode         | airfreight\n> Incoterm     | Terms: DAP Oslo\n> Cargo ready  | Cargo ready 11 Feb\n> Commodity    | The goods are auto spare parts\n> \n> Weights and measurements are in the attached packing list.\n> \n> Best regards,\n> Eero Virtanen\n> Shipping Coordinator\n> Lumen Lighting Oy",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "change": true,
+    "pdf": true,
+    "table": true,
+    "cc_colleague": true,
+    "never_given": []
+  }
+}

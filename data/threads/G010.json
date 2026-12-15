@@ -1,0 +1,27 @@
+{
+  "thread_id": "G010",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G010-M1",
+      "from": {
+        "name": "Max Fischer",
+        "email": "max@routeoptimiser.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-11T13:20",
+      "subject": "Cut your freight admin by 40%",
+      "body": "Hi there,\n\nForwarders using RouteOptimiser save hours every week. Book a 15-minute demo this week and get the first month free.\n\nMax",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "other": "vendor"
+  }
+}

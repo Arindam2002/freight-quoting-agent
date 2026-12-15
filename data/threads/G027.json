@@ -1,0 +1,33 @@
+{
+  "thread_id": "G027",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G027-M1",
+      "from": {
+        "name": "Mads Nielsen",
+        "email": "mads.nielsen@pedalworks.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Karin Lund",
+          "email": "karin.lund@sthlm-retail.example"
+        }
+      ],
+      "date": "2027-01-29T10:04",
+      "subject": "Quote request Yantian - Stockholm",
+      "body": "Good morning,\n\nWe need a rate for a shipment from Shenzhen (Yantian) to Stockholm.\n\nWe buy FOB Yantian.\nTotal weight 7.04 tonnes gross.\n- Volume 53.2 cbm.\n- Cargo will be ready Friday next week.\n1 x 40GP.\nThe goods are flat-pack furniture.\n\nThanks,\nMads Nielsen\nLogistics Manager\nPedal Works ApS",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "cc_consignee": true,
+    "never_given": []
+  }
+}

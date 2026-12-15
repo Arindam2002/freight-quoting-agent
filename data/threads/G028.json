@@ -1,0 +1,29 @@
+{
+  "thread_id": "G028",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G028-M1",
+      "from": {
+        "name": "Emma Larsson",
+        "email": "emma.larsson@balticbridge.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-01T15:03",
+      "subject": "FW: Rate needed Chennai - Helsinki",
+      "body": "Johan,\n\nNew enquiry from a key account, see below.\n\n/Emma\n\n---------- Forwarded message ----------\nFrom: Mads Nielsen <mads.nielsen@pedalworks.example>\nDate: Mon, 01 Feb 2027 12:17\nSubject: Rate needed Chennai - Helsinki\nTo: emma.larsson@balticbridge.example\n\nHi,\n\nWe need a rate for a shipment POL Chennai / POD Helsinki.\n\nItem          | Details\n----------------------------------\nMode          | full container load by sea\nIncoterm      | Incoterm is FOB\nGross weight  | Approx. 20480 kg gross\nVolume        | Measurement: 59.0 CBM\nCargo ready   | Cargo ready 08 Feb\nEquipment     | one 40ft high cube\nCommodity     | Commodity: auto spare parts\n\nBest regards,\nMads Nielsen\nLogistics Manager\nPedal Works ApS",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "forward": true,
+    "table": true,
+    "never_given": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "thread_id": "G005",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G005-M1",
+      "from": {
+        "name": "Kim Ji-ho",
+        "email": "kim.ji-ho@voltcell.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-01T14:27",
+      "subject": "RFQ: Ningbo - Antwerp",
+      "body": "Good morning,\n\nPlease quote the following, Ningbo-Zhoushan -> Antwerp.\n\nItem              | Details\n--------------------------------------\nMode              | sea freight, FCL\nIncoterm          | Terms are EXW our warehouse\nCargo ready       | Cargo will be ready Friday next week\nEquipment         | 3 x 40GP\nCommodity         | The goods are lithium-ion batteries\nSpecial handling  | Dangerous goods: class 3, UN1263\n\nBest regards,\nKim Ji-ho\nLogistics Manager\nVolt Cell Energy",
+      "attachments": []
+    },
+    {
+      "id": "G005-M2",
+      "from": {
+        "name": "Kim Ji-ho",
+        "email": "kim.ji-ho@voltcell.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-02T10:51",
+      "subject": "RE: RFQ: Ningbo - Antwerp",
+      "body": "Hello,\n\nSome more details:\n162.1 m3 in total.\n\nBest regards,\nKim Ji-ho\nLogistics Manager\nVolt Cell Energy\n\nOn Mon, 01 Feb 2027 at 14:27, Kim Ji-ho <kim.ji-ho@voltcell.example> wrote:\n> Good morning,\n> \n> Please quote the following, Ningbo-Zhoushan -> Antwerp.\n> \n> Item              | Details\n> --------------------------------------\n> Mode              | sea freight, FCL\n> Incoterm          | Terms are EXW our warehouse\n> Cargo ready       | Cargo will be ready Friday next week\n> Equipment         | 3 x 40GP\n> Commodity         | The goods are lithium-ion batteries\n> Special handling  | Dangerous goods: class 3, UN1263\n> \n> Best regards,\n> Kim Ji-ho\n> Logistics Manager\n> Volt Cell Energy",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "split": true,
+    "missing": true,
+    "table": true,
+    "never_given": [
+      "gross_weight_kg"
+    ]
+  }
+}

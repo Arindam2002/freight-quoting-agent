@@ -1,0 +1,50 @@
+{
+  "thread_id": "G022",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G022-M1",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-07T15:23",
+      "subject": "RFQ: Gdansk - Ningbo",
+      "body": "Hi,\n\nWe need a rate for a shipment Gdansk -> Ningbo.\n\n- sea freight as consolidation (LCL).\nCommodity: paint and coatings.\n- Dangerous goods: class 3, UN1263.\n\nBest regards,\nIngrid Dahl\nShipping Coordinator\nFjordline Seafood AS",
+      "attachments": []
+    },
+    {
+      "id": "G022-M2",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-08T08:59",
+      "subject": "RE: RFQ: Gdansk - Ningbo",
+      "body": "Hello,\n\nSome more details:\nCargo will be ready Friday next week.\nIncoterm is DAP.\n\nBest regards,\nIngrid Dahl\nShipping Coordinator\nFjordline Seafood AS\n\nOn Thu, 07 Jan 2027 at 15:23, Ingrid Dahl <ingrid.dahl@fjordline-seafood.example> wrote:\n> Hi,\n> \n> We need a rate for a shipment Gdansk -> Ningbo.\n> \n> - sea freight as consolidation (LCL).\n> Commodity: paint and coatings.\n> - Dangerous goods: class 3, UN1263.\n> \n> Best regards,\n> Ingrid Dahl\n> Shipping Coordinator\n> Fjordline Seafood AS",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "split": true,
+    "missing": true,
+    "never_given": [
+      "gross_weight_kg",
+      "volume_cbm"
+    ]
+  }
+}

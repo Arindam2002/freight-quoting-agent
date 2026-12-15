@@ -1,0 +1,76 @@
+{
+  "thread_id": "G036",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G036-M1",
+      "from": {
+        "name": "Emma Larsson",
+        "email": "emma.larsson@balticbridge.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-03T08:43",
+      "subject": "FW: Quote request Busan - Gdansk",
+      "body": "Hi pricing,\n\nPlease quote, see below.\n\n/Emma\n\n---------- Forwarded message ----------\nFrom: Kim Ji-ho <kim.ji-ho@voltcell.example>\nDate: Tue, 02 Feb 2027 15:10\nSubject: Quote request Busan - Gdansk\nTo: emma.larsson@balticbridge.example\nCc: park.min-seo@voltcell.example\n\nGood morning,\n\nCould you please send us a quote for a shipment from Pusan to Gdansk.\n\n- airfreight.\n- The goods are lithium-ion batteries.\nDangerous goods: class 3, UN1263.\n\nWeights and measurements are in the attached packing list.\n\nKind regards,\nKim Ji-ho\nPurchasing\nVolt Cell Energy",
+      "attachments": [
+        {
+          "filename": "packing_list.pdf",
+          "path": "attachments/G036_packing_list.pdf"
+        }
+      ]
+    },
+    {
+      "id": "G036-M2",
+      "from": {
+        "name": "Johan Berg",
+        "email": "johan.berg@balticbridge.example"
+      },
+      "to": [
+        {
+          "name": "Kim Ji-ho",
+          "email": "kim.ji-ho@voltcell.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-05T08:39",
+      "subject": "RE: Quote request Busan - Gdansk",
+      "body": "Hi Kim,\n\nThanks for the enquiry. Before I can ask the carriers, could you confirm the Incoterm and when the cargo is ready?\n\nKind regards,\nJohan Berg\nPricing Desk\nBaltic Bridge Logistics\n\nOn Wed, 03 Feb 2027 at 08:43, Emma Larsson <emma.larsson@balticbridge.example> wrote:\n> Hi pricing,\n> \n> Please quote, see below.\n> \n> /Emma\n> \n> ---------- Forwarded message ----------\n> From: Kim Ji-ho <kim.ji-ho@voltcell.example>\n> Date: Tue, 02 Feb 2027 15:10\n> Subject: Quote request Busan - Gdansk\n> To: emma.larsson@balticbridge.example\n> Cc: park.min-seo@voltcell.example\n> \n> Good morning,\n> \n> Could you please send us a quote for a shipment from Pusan to Gdansk.\n> \n> - airfreight.\n> - The goods are lithium-ion batteries.\n> Dangerous goods: class 3, UN1263.\n> \n> Weights and measurements are in the attached packing list.\n> \n> Kind regards,\n> Kim Ji-ho\n> Purchasing\n> Volt Cell Energy",
+      "attachments": []
+    },
+    {
+      "id": "G036-M3",
+      "from": {
+        "name": "Kim Ji-ho",
+        "email": "kim.ji-ho@voltcell.example"
+      },
+      "to": [
+        {
+          "name": "Johan Berg",
+          "email": "johan.berg@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-09T08:06",
+      "subject": "RE: Quote request Busan - Gdansk",
+      "body": "Hello,\n\nSure. EXW, pickup at the factory.\nCargo will be ready Friday next week.\n\nKind regards,\nKim Ji-ho\nPurchasing\nVolt Cell Energy\n\nOn Fri, 05 Feb 2027 at 08:39, Johan Berg <johan.berg@balticbridge.example> wrote:\n> Hi Kim,\n> \n> Thanks for the enquiry. Before I can ask the carriers, could you confirm the Incoterm and when the cargo is ready?\n> \n> Kind regards,\n> Johan Berg\n> Pricing Desk\n> Baltic Bridge Logistics\n> \n> On Wed, 03 Feb 2027 at 08:43, Emma Larsson <emma.larsson@balticbridge.example> wrote:\n> > Hi pricing,\n> > \n> > Please quote, see below.\n> > \n> > /Emma\n> > \n> > ---------- Forwarded message ----------\n> > From: Kim Ji-ho <kim.ji-ho@voltcell.example>\n> > Date: Tue, 02 Feb 2027 15:10\n> > Subject: Quote request Busan - Gdansk\n> > To: emma.larsson@balticbridge.example\n> > Cc: park.min-seo@voltcell.example\n> > \n> > Good morning,\n> > \n> > Could you please send us a quote for a shipment from Pusan to Gdansk.\n> > \n> > - airfreight.\n> > - The goods are lithium-ion batteries.\n> > Dangerous goods: class 3, UN1263.\n> > \n> > Weights and measurements are in the attached packing list.\n> > \n> > Kind regards,\n> > Kim Ji-ho\n> > Purchasing\n> > Volt Cell Energy",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "forward": true,
+    "split": true,
+    "question": true,
+    "missing": true,
+    "pdf": true,
+    "cc_colleague": true,
+    "never_given": [
+      "volume_cbm"
+    ]
+  }
+}

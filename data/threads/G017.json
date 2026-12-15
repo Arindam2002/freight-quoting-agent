@@ -1,0 +1,31 @@
+{
+  "thread_id": "G017",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G017-M1",
+      "from": {
+        "name": "Eero Virtanen",
+        "email": "eero.virtanen@lumen-lighting.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-03T13:50",
+      "subject": "RFQ: Busan - Aarhus",
+      "body": "Good morning,\n\nPlease quote the following, from Pusan to Aarhus.\n\nby air.\n- Measurement: 1.96 CBM.\n- Cargo ready 22 Feb.\n- The goods are frozen salmon.\n- Reefer required, set point +2°C.\n\nThanks,\nEero Virtanen\nPurchasing\nLumen Lighting Oy",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "missing": true,
+    "never_given": [
+      "incoterm",
+      "gross_weight_kg"
+    ]
+  }
+}

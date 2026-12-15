@@ -1,0 +1,45 @@
+{
+  "thread_id": "G030",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G030-M1",
+      "from": {
+        "name": "Rahul Mehta",
+        "email": "rahul.mehta@puneauto.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-20T08:02",
+      "subject": "Where is container MSKU1560490?",
+      "body": "Hi,\n\nCould you give us an update on MSKU1560490? It was due in Gothenburg on Monday and we have a truck booked.\n\nThanks,\nRahul Mehta\nLogistics\nPune Auto Components Pvt Ltd",
+      "attachments": []
+    },
+    {
+      "id": "G030-M2",
+      "from": {
+        "name": "Johan Berg",
+        "email": "johan.berg@balticbridge.example"
+      },
+      "to": [
+        {
+          "name": "Rahul Mehta",
+          "email": "rahul.mehta@puneauto.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-20T16:31",
+      "subject": "RE: Where is container MSKU1560490?",
+      "body": "Hi Rahul,\n\nThe vessel was delayed by weather in Rotterdam; new ETA is Thursday. I'll let you know once it's discharged.\n\nThanks,\nJohan Berg\nPricing Desk\nBaltic Bridge Logistics\n\nOn Wed, 20 Jan 2027 at 08:02, Rahul Mehta <rahul.mehta@puneauto.example> wrote:\n> Hi,\n> \n> Could you give us an update on MSKU1560490? It was due in Gothenburg on Monday and we have a truck booked.\n> \n> Thanks,\n> Rahul Mehta\n> Logistics\n> Pune Auto Components Pvt Ltd",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "other": "tracking"
+  }
+}

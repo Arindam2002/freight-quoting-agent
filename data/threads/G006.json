@@ -1,0 +1,27 @@
+{
+  "thread_id": "G006",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G006-M1",
+      "from": {
+        "name": "Eero Virtanen",
+        "email": "eero.virtanen@lumen-lighting.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-26T09:35",
+      "subject": "Rate needed Helsinki - New York",
+      "body": "Hi,\n\nCould you please send us a quote for a shipment Helsinki -> NYC.\n\nTerms: FOB Helsinki.\n- Gross weight: 28,840 kg.\nCargo will be ready Friday next week.\n2x40-foot high cube.\nCommodity: flat-pack furniture.\n\nThanks,\nEero Virtanen\nPurchasing\nLumen Lighting Oy",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "never_given": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G019-M1",
+      "message_class": "new_request"
+    },
+    {
+      "message_id": "G019-M2",
+      "message_class": "more_info"
+    },
+    {
+      "message_id": "G019-M3",
+      "message_class": "change"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "eero.virtanen@lumen-lighting.example",
+      "role": "customer"
+    },
+    {
+      "email": "karin.lund@sthlm-retail.example",
+      "role": "consignee"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "INNSA",
+      "source_message_id": "G019-M1"
+    },
+    "destination": {
+      "value": "FIHEL",
+      "source_message_id": "G019-M1"
+    },
+    "mode": {
+      "value": "air",
+      "source_message_id": "G019-M1"
+    },
+    "incoterm": {
+      "value": "CPT",
+      "source_message_id": "G019-M1"
+    },
+    "commodity": {
+      "value": "frozen salmon",
+      "source_message_id": "G019-M2"
+    },
+    "gross_weight_kg": {
+      "value": 1401.0,
+      "source_message_id": "G019-M1"
+    },
+    "volume_cbm": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": "2027-02-03",
+      "source_message_id": "G019-M3"
+    },
+    "special_handling": {
+      "value": [
+        "reefer"
+      ],
+      "source_message_id": "G019-M1"
+    }
+  },
+  "missing_fields": [
+    "volume_cbm"
+  ]
+}

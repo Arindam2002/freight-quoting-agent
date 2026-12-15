@@ -1,0 +1,99 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G023-M1",
+      "message_class": "new_request"
+    },
+    {
+      "message_id": "G023-M2",
+      "message_class": "other"
+    },
+    {
+      "message_id": "G023-M3",
+      "message_class": "forwarder_reply"
+    },
+    {
+      "message_id": "G023-M4",
+      "message_class": "more_info"
+    },
+    {
+      "message_id": "G023-M5",
+      "message_class": "more_info"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "ingrid.dahl@fjordline-seafood.example",
+      "role": "customer"
+    },
+    {
+      "email": "jonas.weber@hh-distribution.example",
+      "role": "consignee"
+    },
+    {
+      "email": "ole.hansen@fjordline-seafood.example",
+      "role": "customer"
+    },
+    {
+      "email": "johan.berg@balticbridge.example",
+      "role": "forwarder_staff"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "CNYTN",
+      "source_message_id": "G023-M1"
+    },
+    "destination": {
+      "value": "BEANR",
+      "source_message_id": "G023-M1"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "source_message_id": "G023-M1"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "source_message_id": "G023-M1"
+    },
+    "commodity": {
+      "value": "paint and coatings",
+      "source_message_id": "G023-M1"
+    },
+    "gross_weight_kg": {
+      "value": 17400.0,
+      "source_message_id": "G023-M5"
+    },
+    "volume_cbm": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": "2027-02-05",
+      "source_message_id": "G023-M4"
+    },
+    "special_handling": {
+      "value": [
+        "dangerous_goods"
+      ],
+      "source_message_id": "G023-M1"
+    }
+  },
+  "missing_fields": [
+    "container_type",
+    "container_count"
+  ]
+}

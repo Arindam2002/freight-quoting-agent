@@ -1,0 +1,88 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G031-M1",
+      "message_class": "forwarder_reply"
+    },
+    {
+      "message_id": "G031-M2",
+      "message_class": "forwarder_reply"
+    },
+    {
+      "message_id": "G031-M3",
+      "message_class": "more_info"
+    },
+    {
+      "message_id": "G031-M4",
+      "message_class": "more_info"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "tom.wright@kestrel-outdoor.example",
+      "role": "customer"
+    },
+    {
+      "email": "emma.larsson@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "johan.berg@balticbridge.example",
+      "role": "forwarder_staff"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "CNNGB",
+      "source_message_id": "G031-M1"
+    },
+    "destination": {
+      "value": "DKAAR",
+      "source_message_id": "G031-M1"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "source_message_id": "G031-M1"
+    },
+    "incoterm": {
+      "value": "CIF",
+      "source_message_id": "G031-M1"
+    },
+    "commodity": {
+      "value": "cotton t-shirts",
+      "source_message_id": "G031-M4"
+    },
+    "gross_weight_kg": {
+      "value": null,
+      "source_message_id": null
+    },
+    "volume_cbm": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_type": {
+      "value": "40HC",
+      "source_message_id": "G031-M3"
+    },
+    "container_count": {
+      "value": 2,
+      "source_message_id": "G031-M3"
+    },
+    "ready_date": {
+      "value": "2027-02-16",
+      "source_message_id": "G031-M1"
+    },
+    "special_handling": {
+      "value": [],
+      "source_message_id": null
+    }
+  },
+  "missing_fields": [
+    "gross_weight_kg"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "thread_id": "G024",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G024-M1",
+      "from": {
+        "name": "Nguyen Van An",
+        "email": "nguyen.an@saigontextile.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Siri Moen",
+          "email": "siri.moen@oslo-seafood.example"
+        },
+        {
+          "name": "Tran Thi Mai",
+          "email": "tran.mai@saigontextile.example"
+        }
+      ],
+      "date": "2027-02-08T16:54",
+      "subject": "Rate needed Ningbo - Gothenburg",
+      "body": "Hello,\n\nPlease quote the following, Ningbo-Zhoushan to Göteborg airport.\n\n- by air.\nWe buy FCA Ningbo-Zhoushan.\nCargo ready 15 Feb.\nCommodity: bicycle parts.\n\nWeights and measurements are in the attached packing list.\n\nBest regards,\nNguyen Van An\nPurchasing\nSaigon Textile Co.",
+      "attachments": [
+        {
+          "filename": "packing_list.pdf",
+          "path": "attachments/G024_packing_list.pdf"
+        }
+      ]
+    }
+  ],
+  "_scenario": {
+    "pdf": true,
+    "cc_consignee": true,
+    "cc_colleague": true,
+    "never_given": []
+  }
+}

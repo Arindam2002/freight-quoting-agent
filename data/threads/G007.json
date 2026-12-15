@@ -1,0 +1,38 @@
+{
+  "thread_id": "G007",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G007-M1",
+      "from": {
+        "name": "Emma Larsson",
+        "email": "emma.larsson@balticbridge.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-12T08:33",
+      "subject": "FW: Quote request Ningbo - Felixstowe",
+      "body": "Hi Johan,\n\nNew enquiry from a key account, see below.\n\n/Emma\n\n---------- Forwarded message ----------\nFrom: Kim Ji-ho <kim.ji-ho@voltcell.example>\nDate: Thu, 11 Feb 2027 16:29\nSubject: Quote request Ningbo - Felixstowe\nTo: emma.larsson@balticbridge.example\nCc: park.min-seo@voltcell.example\n\nGood morning,\n\nWe need a rate for a shipment Ningbo -> Felixstowe.\n\n- LCL.\n- Ready date 2027-03-02.\nIt's LED lamps, packed in cartons on pallets.\n\nWeights and measurements are in the attached packing list.\n\nBest regards,\nKim Ji-ho\nShipping Coordinator\nVolt Cell Energy",
+      "attachments": [
+        {
+          "filename": "packing_list.pdf",
+          "path": "attachments/G007_packing_list.pdf"
+        }
+      ]
+    }
+  ],
+  "_scenario": {
+    "forward": true,
+    "missing": true,
+    "pdf": true,
+    "cc_colleague": true,
+    "never_given": [
+      "incoterm"
+    ]
+  }
+}

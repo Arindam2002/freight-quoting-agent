@@ -1,0 +1,28 @@
+[project]
+name = "freight-agents"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "fpdf2>=2.9.0",
+    "pydantic>=2.14.4",
+    "pypdf>=7.3.1",
+    "python-dotenv>=1.2.4",
+]
+
+[project.optional-dependencies]
+openai = [
+    "openai>=3.68.0",
+]
+
+[dependency-groups]
+dev = [
+    "arize-phoenix>=20.3.0",
+    "arize-phoenix-otel>=0.17.3",
+    "openinference-instrumentation-anthropic>=3.4.2",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

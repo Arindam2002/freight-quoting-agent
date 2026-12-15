@@ -1,0 +1,74 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G003-M1",
+      "message_class": "forwarder_reply"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "lukas.brandt@hansa-werkzeug.example",
+      "role": "customer"
+    },
+    {
+      "email": "siri.moen@oslo-seafood.example",
+      "role": "consignee"
+    },
+    {
+      "email": "emma.larsson@balticbridge.example",
+      "role": "forwarder_staff"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "DEHAM",
+      "source_message_id": "G003-M1"
+    },
+    "destination": {
+      "value": "VNSGN",
+      "source_message_id": "G003-M1"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "source_message_id": "G003-M1"
+    },
+    "incoterm": {
+      "value": "DAP",
+      "source_message_id": "G003-M1"
+    },
+    "commodity": {
+      "value": "cotton t-shirts",
+      "source_message_id": "G003-M1"
+    },
+    "gross_weight_kg": {
+      "value": 32610.0,
+      "source_message_id": "G003-M1"
+    },
+    "volume_cbm": {
+      "value": 111.2,
+      "source_message_id": "G003-M1"
+    },
+    "container_type": {
+      "value": "40GP",
+      "source_message_id": "G003-M1"
+    },
+    "container_count": {
+      "value": 2,
+      "source_message_id": "G003-M1"
+    },
+    "ready_date": {
+      "value": "2027-02-04",
+      "source_message_id": "G003-M1"
+    },
+    "special_handling": {
+      "value": [],
+      "source_message_id": null
+    }
+  },
+  "missing_fields": []
+}

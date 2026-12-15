@@ -1,0 +1,34 @@
+{
+  "thread_id": "G029",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G029-M1",
+      "from": {
+        "name": "Daan de Vries",
+        "email": "daan.vries@brightwater.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Sanne Bakker",
+          "email": "sanne.bakker@brightwater.example"
+        }
+      ],
+      "date": "2027-01-22T16:54",
+      "subject": "Quote request Yantian - Aarhus",
+      "body": "Good morning,\n\nCould you please send us a quote for a shipment POL Shenzhen (Yantian) / POD Aarhus.\n\nItem              | Details\n--------------------------------------\nMode              | sea freight as consolidation (LCL)\nIncoterm          | Terms are EXW our warehouse\nGross weight      | Gross weight: 960 kg\nVolume            | 6.1 m3 in total\nCargo ready       | Cargo ready 08 Feb\nCommodity         | The goods are lithium-ion batteries\nSpecial handling  | Dangerous goods: class 3, UN1263\n\nBest regards,\nDaan de Vries\nLogistics Manager\nBrightwater Paints BV",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "table": true,
+    "cc_colleague": true,
+    "never_given": []
+  }
+}

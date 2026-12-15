@@ -1,0 +1,74 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G038-M1",
+      "message_class": "new_request"
+    },
+    {
+      "message_id": "G038-M2",
+      "message_class": "change"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "eero.virtanen@lumen-lighting.example",
+      "role": "customer"
+    },
+    {
+      "email": "aino.laine@lumen-lighting.example",
+      "role": "customer"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "USLAX",
+      "source_message_id": "G038-M1"
+    },
+    "destination": {
+      "value": "NOOSL",
+      "source_message_id": "G038-M1"
+    },
+    "mode": {
+      "value": "air",
+      "source_message_id": "G038-M1"
+    },
+    "incoterm": {
+      "value": "DAP",
+      "source_message_id": "G038-M1"
+    },
+    "commodity": {
+      "value": "auto spare parts",
+      "source_message_id": "G038-M1"
+    },
+    "gross_weight_kg": {
+      "value": 369.0,
+      "source_message_id": "G038-M1"
+    },
+    "volume_cbm": {
+      "value": 0.43,
+      "source_message_id": "G038-M1"
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": "2027-02-22",
+      "source_message_id": "G038-M2"
+    },
+    "special_handling": {
+      "value": [],
+      "source_message_id": null
+    }
+  },
+  "missing_fields": []
+}

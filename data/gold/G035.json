@@ -1,0 +1,74 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G035-M1",
+      "message_class": "new_request"
+    },
+    {
+      "message_id": "G035-M2",
+      "message_class": "more_info"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "tom.wright@kestrel-outdoor.example",
+      "role": "customer"
+    },
+    {
+      "email": "pieter.smit@rtm-warehousing.example",
+      "role": "consignee"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "BEANR",
+      "source_message_id": "G035-M1"
+    },
+    "destination": {
+      "value": "VNSGN",
+      "source_message_id": "G035-M1"
+    },
+    "mode": {
+      "value": "air",
+      "source_message_id": "G035-M1"
+    },
+    "incoterm": {
+      "value": "FCA",
+      "source_message_id": "G035-M1"
+    },
+    "commodity": {
+      "value": "flat-pack furniture",
+      "source_message_id": "G035-M1"
+    },
+    "gross_weight_kg": {
+      "value": 1508.0,
+      "source_message_id": "G035-M2"
+    },
+    "volume_cbm": {
+      "value": 3.42,
+      "source_message_id": "G035-M1"
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": "2027-02-19",
+      "source_message_id": "G035-M1"
+    },
+    "special_handling": {
+      "value": [],
+      "source_message_id": null
+    }
+  },
+  "missing_fields": []
+}

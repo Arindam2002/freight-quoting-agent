@@ -1,0 +1,46 @@
+{
+  "thread_id": "G016",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G016-M1",
+      "from": {
+        "name": "Lukas Brandt",
+        "email": "lukas.brandt@hansa-werkzeug.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-11T12:59",
+      "subject": "Quote request Stockholm - Helsinki",
+      "body": "Hi,\n\nPlease quote the following, pickup in Stockholm, delivery to Helsinki.\n\n- by truck.\nApprox. 10550 kg gross.\nVolume 75.5 cbm.\n- It's bicycle parts, packed in cartons on pallets.\n\nBest regards,\nLukas Brandt\nPurchasing\nHansa Werkzeug GmbH",
+      "attachments": []
+    },
+    {
+      "id": "G016-M2",
+      "from": {
+        "name": "Lukas Brandt",
+        "email": "lukas.brandt@hansa-werkzeug.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-11T16:22",
+      "subject": "RE: Quote request Stockholm - Helsinki",
+      "body": "Hello,\n\nSome more details:\nCargo ready 19 Jan.\nIncoterm is DAP.\n\nThanks,\nLukas Brandt\nPurchasing\nHansa Werkzeug GmbH\n\nOn Mon, 11 Jan 2027 at 12:59, Lukas Brandt <lukas.brandt@hansa-werkzeug.example> wrote:\n> Hi,\n> \n> Please quote the following, pickup in Stockholm, delivery to Helsinki.\n> \n> - by truck.\n> Approx. 10550 kg gross.\n> Volume 75.5 cbm.\n> - It's bicycle parts, packed in cartons on pallets.\n> \n> Best regards,\n> Lukas Brandt\n> Purchasing\n> Hansa Werkzeug GmbH",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "split": true,
+    "never_given": []
+  }
+}

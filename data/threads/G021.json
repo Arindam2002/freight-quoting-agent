@@ -1,0 +1,33 @@
+{
+  "thread_id": "G021",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G021-M1",
+      "from": {
+        "name": "Nguyen Van An",
+        "email": "nguyen.an@saigontextile.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-02-01T16:22",
+      "subject": "Quote request New York - Antwerp",
+      "body": "Hi,\n\nPlease quote the following, NYC -> Antwerpen.\n\nfull container load by sea.\n- We buy FOB NYC.\nGoods ready for pickup on February 8th.\n- 2x40ft high cube.\nIt's paint and coatings, packed in cartons on pallets.\n- Dangerous goods: class 3, UN1263.\n\nWeights and measurements are in the attached packing list.\n\nBest regards,\nNguyen Van An\nLogistics Manager\nSaigon Textile Co.",
+      "attachments": [
+        {
+          "filename": "packing_list.pdf",
+          "path": "attachments/G021_packing_list.pdf"
+        }
+      ]
+    }
+  ],
+  "_scenario": {
+    "pdf": true,
+    "never_given": []
+  }
+}

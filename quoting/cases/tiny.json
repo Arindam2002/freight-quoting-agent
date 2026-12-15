@@ -1,0 +1,68 @@
+{
+  "case_id": "tiny",
+  "note": "Smallest possible case: 2 history emails and 3 events. Used only by the FakeWorld tests.",
+  "actor": {
+    "company": "Demo Forwarding Pvt Ltd",
+    "available_senders": ["pricing@demofwd.in", "ops@demofwd.in"]
+  },
+  "history_cutoff": "2026-08-01T09:00:00+00:00",
+  "history": [
+    {
+      "id": "h-001",
+      "thread_id": "t-old",
+      "date": "2026-07-10T10:00:00+00:00",
+      "from_email": "rates@airlinkcargo.ae",
+      "from_name": "AirLink Cargo",
+      "to_emails": ["pricing@demofwd.in"],
+      "subject": "RE: Rate request BOM-KWI air 120kg",
+      "snippet": "Please find our rate for BOM to KWI",
+      "body": "Dear team,\nRate BOM-KWI: USD 2.10/kg, min 100kg, valid till 31 Jul.\nRegards, AirLink"
+    },
+    {
+      "id": "h-002",
+      "thread_id": "t-old2",
+      "date": "2026-07-20T12:00:00+00:00",
+      "from_email": "quotes@gulfbridge.com",
+      "from_name": "GulfBridge Logistics",
+      "to_emails": ["pricing@demofwd.in"],
+      "subject": "Kuwait air rates July",
+      "snippet": "Updated KWI rates for July",
+      "body": "Hi, our KWI air rate is USD 2.35/kg all-in.\nGulfBridge"
+    }
+  ],
+  "events": [
+    {
+      "id": "e-001",
+      "thread_id": "t-new",
+      "date": "2026-08-01T09:00:00+00:00",
+      "from_email": "buyer@acmetextiles.in",
+      "from_name": "Acme Textiles",
+      "to_emails": ["pricing@demofwd.in"],
+      "subject": "Quote needed: Pune to Kuwait, 80kg",
+      "snippet": "Please quote air freight Pune to Kuwait",
+      "body": "Hello,\nPlease quote air freight Pune (PNQ) to Kuwait (KWI), 2 cartons, 80kg, ready 5 Aug.\nThanks, Acme"
+    },
+    {
+      "id": "e-002",
+      "thread_id": "t-rfq",
+      "date": "2026-08-01T13:00:00+00:00",
+      "from_email": "rates@airlinkcargo.ae",
+      "from_name": "AirLink Cargo",
+      "to_emails": ["pricing@demofwd.in"],
+      "subject": "RE: Rate request PNQ-KWI 80kg",
+      "snippet": "Our offer for PNQ-KWI",
+      "body": "Dear team,\nPNQ-KWI via BOM: USD 2.40/kg, min 100kg chargeable. Valid 7 days.\nAirLink"
+    },
+    {
+      "id": "e-003",
+      "thread_id": "t-new",
+      "date": "2026-08-02T08:00:00+00:00",
+      "from_email": "buyer@acmetextiles.in",
+      "from_name": "Acme Textiles",
+      "to_emails": ["pricing@demofwd.in"],
+      "subject": "RE: Quote needed: Pune to Kuwait, 80kg",
+      "snippet": "Any update on the quote?",
+      "body": "Hi, any update on the rate? We need to book by tomorrow.\nAcme"
+    }
+  ]
+}

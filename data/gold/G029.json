@@ -1,0 +1,72 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G029-M1",
+      "message_class": "new_request"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "daan.vries@brightwater.example",
+      "role": "customer"
+    },
+    {
+      "email": "sanne.bakker@brightwater.example",
+      "role": "customer"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "CNYTN",
+      "source_message_id": "G029-M1"
+    },
+    "destination": {
+      "value": "DKAAR",
+      "source_message_id": "G029-M1"
+    },
+    "mode": {
+      "value": "sea_lcl",
+      "source_message_id": "G029-M1"
+    },
+    "incoterm": {
+      "value": "EXW",
+      "source_message_id": "G029-M1"
+    },
+    "commodity": {
+      "value": "lithium-ion batteries",
+      "source_message_id": "G029-M1"
+    },
+    "gross_weight_kg": {
+      "value": 960.0,
+      "source_message_id": "G029-M1"
+    },
+    "volume_cbm": {
+      "value": 6.1,
+      "source_message_id": "G029-M1"
+    },
+    "container_type": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_count": {
+      "value": null,
+      "source_message_id": null
+    },
+    "ready_date": {
+      "value": "2027-02-08",
+      "source_message_id": "G029-M1"
+    },
+    "special_handling": {
+      "value": [
+        "dangerous_goods"
+      ],
+      "source_message_id": "G029-M1"
+    }
+  },
+  "missing_fields": []
+}

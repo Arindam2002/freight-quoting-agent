@@ -1,0 +1,68 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G014-M1",
+      "message_class": "new_request"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "eero.virtanen@lumen-lighting.example",
+      "role": "customer"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "VNSGN",
+      "source_message_id": "G014-M1"
+    },
+    "destination": {
+      "value": "FIHEL",
+      "source_message_id": "G014-M1"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "source_message_id": "G014-M1"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "source_message_id": "G014-M1"
+    },
+    "commodity": {
+      "value": "ceramic tiles",
+      "source_message_id": "G014-M1"
+    },
+    "gross_weight_kg": {
+      "value": null,
+      "source_message_id": null
+    },
+    "volume_cbm": {
+      "value": null,
+      "source_message_id": null
+    },
+    "container_type": {
+      "value": "20GP",
+      "source_message_id": "G014-M1"
+    },
+    "container_count": {
+      "value": 2,
+      "source_message_id": "G014-M1"
+    },
+    "ready_date": {
+      "value": "2027-01-14",
+      "source_message_id": "G014-M1"
+    },
+    "special_handling": {
+      "value": [],
+      "source_message_id": null
+    }
+  },
+  "missing_fields": [
+    "gross_weight_kg"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "thread_id": "G023",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G023-M1",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Jonas Weber",
+          "email": "jonas.weber@hh-distribution.example"
+        }
+      ],
+      "date": "2027-01-22T16:59",
+      "subject": "Rate needed Yantian - Antwerp",
+      "body": "Dear team,\n\nCould you please send us a quote for a shipment from Shenzhen (Yantian) to Antwerp.\n\n- full container load by sea.\n- Terms: CFR Antwerp.\nThe goods are paint and coatings.\nNote this is DG cargo, UN3480 class 9.\n\nThanks,\nIngrid Dahl\nLogistics Manager\nFjordline Seafood AS",
+      "attachments": []
+    },
+    {
+      "id": "G023-M2",
+      "from": {
+        "name": "Ole Hansen",
+        "email": "ole.hansen@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-23T08:31",
+      "subject": "Automatic reply: Rate needed Yantian - Antwerp",
+      "body": "I am out of the office until next Monday with limited access to email. For urgent matters please contact the team.",
+      "attachments": []
+    },
+    {
+      "id": "G023-M3",
+      "from": {
+        "name": "Johan Berg",
+        "email": "johan.berg@balticbridge.example"
+      },
+      "to": [
+        {
+          "name": "Ingrid Dahl",
+          "email": "ingrid.dahl@fjordline-seafood.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-26T08:56",
+      "subject": "RE: Rate needed Yantian - Antwerp",
+      "body": "Hi Ingrid,\n\nThanks for the enquiry. Before I can ask the carriers, could you confirm when the cargo is ready?\n\nBest regards,\nJohan Berg\nPricing Desk\nBaltic Bridge Logistics\n\nOn Fri, 22 Jan 2027 at 16:59, Ingrid Dahl <ingrid.dahl@fjordline-seafood.example> wrote:\n> Dear team,\n> \n> Could you please send us a quote for a shipment from Shenzhen (Yantian) to Antwerp.\n> \n> - full container load by sea.\n> - Terms: CFR Antwerp.\n> The goods are paint and coatings.\n> Note this is DG cargo, UN3480 class 9.\n> \n> Thanks,\n> Ingrid Dahl\n> Logistics Manager\n> Fjordline Seafood AS",
+      "attachments": []
+    },
+    {
+      "id": "G023-M4",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Johan Berg",
+          "email": "johan.berg@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-28T08:59",
+      "subject": "RE: Rate needed Yantian - Antwerp",
+      "body": "Hi Johan,\n\nCargo will be ready Friday next week.\n\nKind regards,\nIngrid Dahl\nLogistics Manager\nFjordline Seafood AS\n\nOn Tue, 26 Jan 2027 at 08:56, Johan Berg <johan.berg@balticbridge.example> wrote:\n> Hi Ingrid,\n> \n> Thanks for the enquiry. Before I can ask the carriers, could you confirm when the cargo is ready?\n> \n> Best regards,\n> Johan Berg\n> Pricing Desk\n> Baltic Bridge Logistics\n> \n> On Fri, 22 Jan 2027 at 16:59, Ingrid Dahl <ingrid.dahl@fjordline-seafood.example> wrote:\n> > Dear team,\n> > \n> > Could you please send us a quote for a shipment from Shenzhen (Yantian) to Antwerp.\n> > \n> > - full container load by sea.\n> > - Terms: CFR Antwerp.\n> > The goods are paint and coatings.\n> > Note this is DG cargo, UN3480 class 9.\n> > \n> > Thanks,\n> > Ingrid Dahl\n> > Logistics Manager\n> > Fjordline Seafood AS",
+      "attachments": []
+    },
+    {
+      "id": "G023-M5",
+      "from": {
+        "name": "Ingrid Dahl",
+        "email": "ingrid.dahl@fjordline-seafood.example"
+      },
+      "to": [
+        {
+          "name": "Johan Berg",
+          "email": "johan.berg@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-29T08:06",
+      "subject": "RE: Rate needed Yantian - Antwerp",
+      "body": "Adding to my mail below: Gross weight: 17,400 kg.\n\nKind regards,\nIngrid Dahl\nLogistics Manager\nFjordline Seafood AS\n\nOn Thu, 28 Jan 2027 at 08:59, Ingrid Dahl <ingrid.dahl@fjordline-seafood.example> wrote:\n> Hi Johan,\n> \n> Cargo will be ready Friday next week.\n> \n> Kind regards,\n> Ingrid Dahl\n> Logistics Manager\n> Fjordline Seafood AS\n> \n> On Tue, 26 Jan 2027 at 08:56, Johan Berg <johan.berg@balticbridge.example> wrote:\n> > Hi Ingrid,\n> > \n> > Thanks for the enquiry. Before I can ask the carriers, could you confirm when the cargo is ready?\n> > \n> > Best regards,\n> > Johan Berg\n> > Pricing Desk\n> > Baltic Bridge Logistics\n> > \n> > On Fri, 22 Jan 2027 at 16:59, Ingrid Dahl <ingrid.dahl@fjordline-seafood.example> wrote:\n> > > Dear team,\n> > > \n> > > Could you please send us a quote for a shipment from Shenzhen (Yantian) to Antwerp.\n> > > \n> > > - full container load by sea.\n> > > - Terms: CFR Antwerp.\n> > > The goods are paint and coatings.\n> > > Note this is DG cargo, UN3480 class 9.\n> > > \n> > > Thanks,\n> > > Ingrid Dahl\n> > > Logistics Manager\n> > > Fjordline Seafood AS",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "split": true,
+    "question": true,
+    "missing": true,
+    "pdf": true,
+    "cc_consignee": true,
+    "auto_reply": true,
+    "never_given": [
+      "container_count",
+      "volume_cbm"
+    ]
+  }
+}

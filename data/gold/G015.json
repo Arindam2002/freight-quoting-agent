@@ -1,0 +1,84 @@
+{
+  "is_quote_request": true,
+  "messages": [
+    {
+      "message_id": "G015-M1",
+      "message_class": "new_request"
+    },
+    {
+      "message_id": "G015-M2",
+      "message_class": "forwarder_reply"
+    },
+    {
+      "message_id": "G015-M3",
+      "message_class": "more_info"
+    },
+    {
+      "message_id": "G015-M4",
+      "message_class": "more_info"
+    }
+  ],
+  "parties": [
+    {
+      "email": "quotes@balticbridge.example",
+      "role": "forwarder_staff"
+    },
+    {
+      "email": "kim.ji-ho@voltcell.example",
+      "role": "customer"
+    },
+    {
+      "email": "johan.berg@balticbridge.example",
+      "role": "forwarder_staff"
+    }
+  ],
+  "shipment": {
+    "origin": {
+      "value": "FIHEL",
+      "source_message_id": "G015-M1"
+    },
+    "destination": {
+      "value": "USLAX",
+      "source_message_id": "G015-M1"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "source_message_id": "G015-M1"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "source_message_id": "G015-M1"
+    },
+    "commodity": {
+      "value": "paint and coatings",
+      "source_message_id": "G015-M1"
+    },
+    "gross_weight_kg": {
+      "value": 22920.0,
+      "source_message_id": "G015-M4"
+    },
+    "volume_cbm": {
+      "value": 61.0,
+      "source_message_id": "G015-M3"
+    },
+    "container_type": {
+      "value": "20GP",
+      "source_message_id": "G015-M1"
+    },
+    "container_count": {
+      "value": 3,
+      "source_message_id": "G015-M1"
+    },
+    "ready_date": {
+      "value": "2027-01-29",
+      "source_message_id": "G015-M1"
+    },
+    "special_handling": {
+      "value": [
+        "dangerous_goods"
+      ],
+      "source_message_id": "G015-M1"
+    }
+  },
+  "missing_fields": []
+}

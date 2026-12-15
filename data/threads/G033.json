@@ -1,0 +1,27 @@
+{
+  "thread_id": "G033",
+  "mailbox": "quotes@balticbridge.example",
+  "messages": [
+    {
+      "id": "G033-M1",
+      "from": {
+        "name": "Anna Holm",
+        "email": "anna.holm@nordvik.example"
+      },
+      "to": [
+        {
+          "name": "Quotes desk",
+          "email": "quotes@balticbridge.example"
+        }
+      ],
+      "cc": [],
+      "date": "2027-01-12T11:38",
+      "subject": "Invoice BBL-13767 – wrong amount",
+      "body": "Hello,\n\nInvoice BBL-13767 charges terminal handling twice. Please send a credit note for the difference.\n\nThanks,\nAnna Holm\nLogistics\nNordvik Interiör AB",
+      "attachments": []
+    }
+  ],
+  "_scenario": {
+    "other": "invoice"
+  }
+}
