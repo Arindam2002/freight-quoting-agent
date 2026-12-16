@@ -46,3 +46,11 @@ class MailboxClient(Protocol):
     def list_drafts(self) -> dict:
         """Every draft saved so far in this run."""
         ...
+
+    def list_documents(self, email_id: str, limit: int = 20, offset: int = 0) -> dict:
+        """Attachment metadata (id, filename, content_type, size) of one visible email."""
+        ...
+
+    def download_document(self, document_id: str) -> dict:
+        """{"filename", "data": the file's bytes} of a visible email's attachment."""
+        ...

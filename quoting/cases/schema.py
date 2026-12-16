@@ -16,6 +16,13 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class Attachment(_Strict):
+    id: str
+    filename: str
+    content_type: str
+    data_b64: str           # the file's bytes, base64
+
+
 class Mail(_Strict):
     id: str
     thread_id: str
@@ -27,6 +34,7 @@ class Mail(_Strict):
     subject: str
     snippet: str            # first line of the body, like a mail client shows
     body: str
+    attachments: list[Attachment] = []
 
 
 class Actor(_Strict):

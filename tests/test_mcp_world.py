@@ -9,8 +9,8 @@ from quoting.eval.checker import Run, score
 from quoting.world.fake import FakeWorld
 from quoting.world.mcp_world import McpWorld
 
-THEIR_TOOLS = ["complete_event", "draft_email", "list_drafts", "next_event", "read_mail",
-               "read_thread", "search_mail", "who_am_i"]
+THEIR_TOOLS = ["complete_event", "draft_email", "get_document", "list_documents", "list_drafts",
+               "next_event", "read_mail", "read_thread", "search_mail", "who_am_i"]
 
 
 def test_wrong_token_is_refused(mcp_server):

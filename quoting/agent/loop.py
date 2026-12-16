@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import time
 from dataclasses import dataclass, field
@@ -82,7 +83,8 @@ def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *
     """Run the loop inside one AGENT span. Model calls and tool calls nest under it.
 
     handlers: tools that are not mailbox tools, e.g. {"update_notebook": fn}. Each fn takes
-    the tool's input and returns (output JSON, is_error). Anything else goes to the mailbox.
+    the tool's input and returns (output, is_error); output is JSON text, or content blocks
+    (e.g. a PDF for read_attachment). Anything else goes to the mailbox.
     """
     with tracer.start_as_current_span(name, attributes={
             Attr.OPENINFERENCE_SPAN_KIND: Kind.AGENT.value,
@@ -156,7 +158,7 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, handlers) -
                 tool_calls += 1
                 output, is_error = traced_tool(world, block.name, block.input, handlers)
             record["tool_results"].append({"id": block.id, "name": block.name, "input": block.input,
-                                           "output": output, "is_error": is_error})
+                                           "output": loggable(output), "is_error": is_error})
             results.append({"type": "tool_result", "tool_use_id": block.id,
                             "content": output, "is_error": is_error})
         messages.append({"role": "user", "content": results})
@@ -167,8 +169,18 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, handlers) -
             return Result(text, "step_limit", tool_calls, usage, calls)
 
 
+def loggable(output: str | list[dict]) -> str:
+    """Tool output as text for traces: a file block shows its size, not its base64 bytes."""
+    if isinstance(output, str):
+        return output
+    def short(b: dict) -> dict:
+        size = len(base64.b64decode(b["source"]["data"]))
+        return {**b, "source": {**b["source"], "data": f"<{size} bytes>"}}
+    return json.dumps([short(b) if "source" in b else b for b in output])
+
+
 def traced_tool(world: MailboxClient, name: str, args: dict,
-                handlers: dict[str, Callable]) -> tuple[str, bool]:
+                handlers: dict[str, Callable]) -> tuple[str | list[dict], bool]:
     """Run one tool inside a TOOL span: name, arguments, result, and whether it failed."""
     with tracer.start_as_current_span(name, attributes={
             Attr.OPENINFERENCE_SPAN_KIND: Kind.TOOL.value,
@@ -178,5 +190,5 @@ def traced_tool(world: MailboxClient, name: str, args: dict,
             output, is_error = handlers[name](args)
         else:
             output, is_error = run_tool(world, name, args)
-        span.set_attributes({Attr.OUTPUT_VALUE: output, "tool.is_error": is_error})
+        span.set_attributes({Attr.OUTPUT_VALUE: loggable(output), "tool.is_error": is_error})
         return output, is_error

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 
+from quoting.agent.attachments import READ_ATTACHMENT, attachment_lines, handle_read_attachment
 from quoting.agent.directory import SUPPLIER_DIRECTORY, handle_directory
 from quoting.agent.loop import Result, run_agent
 from quoting.agent.notebook import UPDATE_NOTEBOOK, Notebook, handle_update
@@ -17,7 +18,7 @@ from quoting.agent.prompts import WORK_EVENT
 from quoting.agent.tools import DRAFT_EMAIL, READ_TOOLS
 from quoting.world.client import MailboxClient
 
-EVENT_TOOLS = READ_TOOLS + [SUPPLIER_DIRECTORY, DRAFT_EMAIL, UPDATE_NOTEBOOK]
+EVENT_TOOLS = READ_TOOLS + [READ_ATTACHMENT, SUPPLIER_DIRECTORY, DRAFT_EMAIL, UPDATE_NOTEBOOK]
 
 
 @dataclass
@@ -32,14 +33,16 @@ class EventResult:
     result: Result = field(repr=False)
 
 
-def opening_message(me: dict, event: dict, mail: dict, nb: Notebook) -> str:
+def opening_message(me: dict, event: dict, mail: dict, nb: Notebook, attachments: str) -> str:
     actor = me["actor"]
+    if attachments:
+        attachments = f"\n\nATTACHMENTS (open with read_attachment)\n{attachments}"
     return (
         f"We are {actor['organization']} ({', '.join(actor['owned_mailbox_domains'])}). "
         f"Sending addresses: {', '.join(actor['available_senders'])}.\n"
         f"Now: {event['date']}. Email being worked: {event['id']}.\n\n"
         f"NOTEBOOK (your memory of earlier emails)\n{nb.render()}\n\n"
-        f"NEW EMAIL\n{json.dumps(mail, indent=1, ensure_ascii=False)}"
+        f"NEW EMAIL\n{json.dumps(mail, indent=1, ensure_ascii=False)}{attachments}"
     )
 
 
@@ -60,11 +63,13 @@ def work_event(world: MailboxClient, nb: Notebook, released: dict, *,
         return json.dumps(result, ensure_ascii=False), is_error
 
     drafts_before = {d["id"]: d for d in world.list_drafts()["items"]}
-    user = opening_message(world.who_am_i(), event, released["current_mail"], nb)
+    user = opening_message(world.who_am_i(), event, released["current_mail"], nb,
+                           attachment_lines(world, event["id"]))
     result = run_agent(world, WORK_EVENT, user, EVENT_TOOLS, model=model, effort=effort,
                        name=f"event {event['id']}",
                        handlers={"update_notebook": update_notebook,
-                                 "supplier_directory": supplier_directory})
+                                 "supplier_directory": supplier_directory,
+                                 "read_attachment": lambda a: handle_read_attachment(world, a)})
 
     drafts = [d for d in world.list_drafts()["items"] if drafts_before.get(d["id"]) != d]
     note = result.answer.strip() or "No note."

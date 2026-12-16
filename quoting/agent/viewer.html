@@ -83,6 +83,7 @@ function gist(name, output) {
   if (name === "draft_email") return `saved draft ${r.id} → ${(r.to || []).join(", ")}`;
   if (name === "read_thread") return `${(r.history?.items || []).length + (r.released_events || []).length} emails in thread`;
   if (name === "supplier_directory") return `${r.suppliers.length} suppliers`;
+  if (name === "read_attachment") return r.map(b => b.source ? `${b.source.media_type}, ${b.source.data}` : b.text).join(" · ");
   return "";
 }
 

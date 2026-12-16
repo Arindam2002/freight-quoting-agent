@@ -17,6 +17,7 @@ model can read it and recover. Only a broken connection raises.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from contextlib import ExitStack, asynccontextmanager
 
@@ -115,3 +116,20 @@ class McpWorld:
 
     def list_drafts(self) -> dict:
         return self._call("list_drafts")
+
+    def list_documents(self, email_id: str, limit: int = 20, offset: int = 0) -> dict:
+        return self._call("list_documents", email_id=email_id, limit=limit, offset=offset)
+
+    def download_document(self, document_id: str) -> dict:
+        """get_document gives a private download link and a hash, not the file: fetch and check it."""
+        doc = self._call("get_document", document_id=document_id)
+        if "error" in doc:
+            return doc
+        try:
+            response = httpx.get(doc["url"], timeout=60)
+            response.raise_for_status()
+        except (KeyError, httpx.HTTPError) as exc:
+            return {"error": f"Download failed: {type(exc).__name__}"}
+        if hashlib.sha256(response.content).hexdigest() != doc.get("sha256"):
+            return {"error": "Downloaded bytes do not match the document's hash"}
+        return {"filename": doc.get("filename"), "data": response.content}

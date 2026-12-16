@@ -10,6 +10,9 @@ inbox up to this moment, never the future. The notebook is the only thing that c
 record what a colleague would need later (facts, suppliers, requests, offers, the quote), each with
 the id of the email it came from. Change it with update_notebook before you finish.
 
+If the email has attachments, read the ones that may matter (invoices, packing lists, rate sheets,
+offers) before deciding what to do: they often hold details the body leaves out.
+
 What each kind of email calls for:
 - A customer asks for a quote: record the shipment and the customer. Call supplier_directory with
   the destination's code, city and country, then draft a rate request now, without waiting for

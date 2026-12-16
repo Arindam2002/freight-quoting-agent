@@ -6,8 +6,9 @@ Mac against their server started locally (see plans/progress.md).
     python -m quoting.scripts.run_real --out /logs/agent [--dry-run]
         MCP_URL, MCP_HEADERS (JSON) and ANTHROPIC_API_KEY come from the environment.
 
---dry-run: connect, check identity, list tools, try the supplier directory, and stop. It never
-calls next_event and makes no model calls, so it is free and leaves the replay untouched.
+--dry-run: connect, check identity, list tools, try the supplier directory, release the first
+email and download its attachments (types and sizes only), and stop. No model calls, so it is
+free. The first email is left open, so only dry-run a fresh world (each Harbor trial is one).
 
 Writes to --out:
   case.html / case.json / case.responses.json   the trace viewer and raw data
@@ -24,6 +25,7 @@ import sys
 import time
 from pathlib import Path
 
+from quoting.agent.attachments import KINDS
 from quoting.agent.directory import handle_directory
 from quoting.agent.driver import run_events, show_event
 from quoting.agent.loop import DEFAULT_EFFORT, DEFAULT_MODEL
@@ -96,6 +98,17 @@ def main() -> int:
                 print(f"directory {args.terms}: {len(result.get('suppliers', []))} suppliers in "
                       f"{time.time() - started:.1f}s, {len(json.dumps(result))} chars",
                       result.get("error", ""))
+            first = world.next_event()["event"]["id"]
+            docs = world.list_documents(first, limit=50)
+            print(f"first email: {len(docs.get('items', []))} attachments listed", docs.get("error", ""))
+            for d in docs.get("items", []):          # types and sizes only, never contents
+                got = world.download_document(d["id"])
+                if "error" in got:
+                    print(f"  {d['id']}: {got['error']}")
+                    continue
+                kind = next((t for magic, _, t, _ in KINDS if got["data"].startswith(magic)),
+                            "unsupported type")
+                print(f"  {d['id']}: {len(got['data'])} bytes, hash ok, {kind}")
             return 0
 
         started = time.time()

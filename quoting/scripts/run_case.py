@@ -1,6 +1,8 @@
 """Run the agent over every email of one synthetic case, then score it.
 
-    uv run python -m quoting.scripts.run_case --seed 7 [--model claude-sonnet-5-5] [--phoenix]
+    uv run python -m quoting.scripts.run_case --seed 7 [--attachment] [--model claude-sonnet-5-5] [--phoenix]
+
+--attachment: the variant where the shipment details are only in a packing-list PDF.
 """
 
 import argparse
@@ -19,13 +21,14 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--effort", default=DEFAULT_EFFORT)
+    parser.add_argument("--attachment", action="store_true", help="details only in an attached PDF")
     parser.add_argument("--phoenix", action="store_true", help="send spans to Phoenix on localhost:6006")
     args = parser.parse_args()
     if args.phoenix:
         from quoting.agent.telemetry import setup_tracing
         setup_tracing()
 
-    case = air_revision(args.seed)
+    case = air_revision(args.seed, in_attachment=args.attachment)
     print(f"Case {case['case_id']}: {len(case['events'])} emails to work, "
           f"{len(case['history'])} in history")
     run = run_case(case, model=args.model, effort=args.effort, on_event=show_event(args.model))

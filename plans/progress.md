@@ -15,7 +15,7 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 | **8a** | Done: `McpWorld` (MCP client), real identity field names, `run_events(world)` | `abe74a5` |
 | **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
 | **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `9aba1c4` |
-| 8d | First real run scored: **60/100** (gate passed). See "Real run 1" below | |
+| 8d | Real run 1: **60/100** (gate passed). Attachments added after it; free dry run passes. Next: real run 2 (yours) | |
 | 9 | Experiments: notebook vs growing conversation; Opus vs Sonnet | |
 | 10 | README + write-up | |
 
@@ -137,7 +137,25 @@ clarifying reply and no rate requests. Every later email was a colleague's own r
 (correctly) didn't repeat them. The quote itself (Voteri's revised door-to-door offer) was
 judged fully correct. This is the known attachments gap, now measured.
 
+## Attachments (added after run 1)
+
+- **Opening message:** code calls `list_documents` for the email being worked and lists each
+  attachment (id, filename, type, size). Same idea as the supplier directory: a fixed lookup
+  done in code so the model can't forget it.
+- **`read_attachment(document_id)`** (`quoting/agent/attachments.py`): `get_document` returns a
+  private download link + sha256, not the file. `McpWorld.download_document` fetches it and
+  checks the hash; the tool returns it to Claude as a PDF `document` block or an `image` block
+  (type from the file's first bytes). Claude reads both natively: no parser, no OCR.
+- **Traces** store `<N bytes>` in place of the base64 (`loop.loggable`).
+- **Prompt:** one general line, "read attachments that may matter (invoices, packing lists, rate
+  sheets, offers)". Not tuned to the case.
+- **Synthetic test:** `air_revision(seed, in_attachment=True)` puts destination, pieces, weight
+  and dims only in a packing-list PDF (`quoting/cases/pdf.py` writes it, no library).
+  `run_case --attachment` runs it (paid). 13 new tests, 185 pass.
+- **Free Harbor dry run** now also releases the first email and downloads its attachments:
+  2 PDFs (~800 KB each), hashes match. Only types and sizes are printed, never contents.
+- **Real run 2:** same command as run 1. The judge's reasons now land in `verifier/REVIEW.json`.
+
 ## Open decisions (yours)
 
-1. **Attachments.** First real run without them; check the judge's reasons to see if it cost points.
-2. The opening message lists all 130 sending addresses every email (~3k tokens, ~1 cent each).
+1. The opening message lists all 130 sending addresses every email (~3k tokens, ~1 cent each).

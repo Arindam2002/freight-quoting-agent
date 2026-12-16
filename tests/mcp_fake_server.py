@@ -9,6 +9,7 @@ test can run the very same calls directly and through MCP and expect the same an
 
 from __future__ import annotations
 
+import hashlib
 import socket
 import threading
 import time
@@ -26,6 +27,7 @@ TOKEN = "test-token"
 class Holder:
     """Lets one running server serve a fresh FakeWorld per test."""
     world: FakeWorld | None = None
+    base: str = ""          # http://127.0.0.1:<port>, for document download links
 
 
 def make_server(holder: Holder) -> FastMCP:
@@ -65,12 +67,36 @@ def make_server(holder: Holder) -> FastMCP:
     def list_drafts() -> dict:
         return w().list_drafts()
 
+    @mcp.tool()
+    def list_documents(email_id: str, limit: int = 20, offset: int = 0) -> dict:
+        return w().list_documents(email_id, limit, offset)
+
+    @mcp.tool()
+    def get_document(document_id: str) -> dict:
+        """Like theirs: a download link and a hash, not the bytes."""
+        got = w().download_document(document_id)
+        if "error" in got:
+            return got
+        return {"id": document_id, "filename": got["filename"],
+                "sha256": hashlib.sha256(got["data"]).hexdigest(),
+                "url": f"{holder.base}/documents/{document_id}"}
+
     return mcp
 
 
-def require_token(app):
-    """ASGI wrapper: refuse requests without the bearer token, like their server."""
+async def _respond(send, status: int, body: bytes) -> None:
+    await send({"type": "http.response.start", "status": status,
+                "headers": [(b"content-type", b"application/octet-stream")]})
+    await send({"type": "http.response.body", "body": body})
+
+
+def require_token(app, holder: Holder):
+    """ASGI wrapper: refuse requests without the bearer token, like their server. Document
+    links need no token (theirs are signed instead) and serve the FakeWorld's bytes."""
     async def guarded(scope, receive, send):
+        if scope["type"] == "http" and scope["path"].startswith("/documents/"):
+            got = holder.world.download_document(scope["path"].removeprefix("/documents/"))
+            return await _respond(send, 404, b"") if "error" in got else await _respond(send, 200, got["data"])
         if scope["type"] == "http":
             auth = dict(scope["headers"]).get(b"authorization", b"").decode()
             if auth != f"Bearer {TOKEN}":
@@ -88,8 +114,9 @@ def serve(holder: Holder):
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
+    holder.base = f"http://127.0.0.1:{port}"
     app = make_server(holder).streamable_http_app()
-    server = uvicorn.Server(uvicorn.Config(require_token(app), host="127.0.0.1", port=port,
+    server = uvicorn.Server(uvicorn.Config(require_token(app, holder), host="127.0.0.1", port=port,
                                            log_level="warning", lifespan="on"))
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()

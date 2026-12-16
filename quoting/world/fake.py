@@ -16,6 +16,7 @@ second of the current one. We ignore that here; it matters little for the
 synthetic cases.
 """
 
+import base64
 import functools
 
 # Fields shown in search results and thread listings: a summary, never the body.
@@ -43,6 +44,7 @@ def addresses(emails: list[str]) -> list[dict]:
 
 def summary(mail: dict) -> dict:
     out = {key: mail[key] for key in SUMMARY_FIELDS if key in mail}
+    out["has_attachments"] = bool(mail.get("attachments"))
     for key in ("to_emails", "cc_emails"):
         out[key] = addresses(mail.get(key, []))
     return out
@@ -178,6 +180,24 @@ class FakeWorld:
     @returns_errors
     def list_drafts(self) -> dict:
         return {"items": [self.drafts[k] for k in sorted(self.drafts)]}
+
+    @returns_errors
+    def list_documents(self, email_id: str, limit: int = 20, offset: int = 0) -> dict:
+        if not 1 <= limit <= 50 or offset < 0:
+            raise ValueError("Use limit 1–50 and nonnegative offset")
+        docs = self._find_visible(email_id).get("attachments", [])
+        items = [{"id": d["id"], "filename": d["filename"], "content_type": d["content_type"],
+                  "size": len(base64.b64decode(d["data_b64"]))} for d in docs]
+        return {"available": True, "items": items[offset:offset + limit],
+                "next_offset": offset + limit if len(items) > offset + limit else None}
+
+    @returns_errors
+    def download_document(self, document_id: str) -> dict:
+        for mail in self.history + self._visible_events():
+            for d in mail.get("attachments", []):
+                if d["id"] == document_id:
+                    return {"filename": d["filename"], "data": base64.b64decode(d["data_b64"])}
+        raise ValueError("Document unavailable")
 
     # ---- helpers -------------------------------------------------------
 
