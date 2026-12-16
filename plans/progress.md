@@ -15,7 +15,7 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 | **8a** | Done: `McpWorld` (MCP client), real identity field names, `run_events(world)` | `abe74a5` |
 | **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
 | **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `9aba1c4` |
-| 8d | Real run 1: **60/100** (gate passed). Attachments added after it; free dry run passes. Next: real run 2 (yours) | |
+| 8d | Run 1: 60/100. Attachments added (`e97d35b`). **Run 2: 95/100**, see below | |
 | 9 | Experiments: notebook vs growing conversation; Opus vs Sonnet | |
 | 10 | README + write-up | |
 
@@ -155,6 +155,28 @@ judged fully correct. This is the known attachments gap, now measured.
 - **Free Harbor dry run** now also releases the first email and downloads its attachments:
   2 PDFs (~800 KB each), hashes match. Only types and sizes are printed, never contents.
 - **Real run 2:** same command as run 1. The judge's reasons now land in `verifier/REVIEW.json`.
+
+## Real run 2 (16 Dec): 95/100
+
+Agent $1.50 (32 model calls). Same task, same judge; only change: attachments.
+
+| Part | Run 1 | Run 2 |
+|---|---|---|
+| supplier_selection | 0 / 40 | **40 / 40** (recall 1.0) |
+| cs_pricing_responsibility | 10 | 10 |
+| deliverable_produced | 15 | 15 |
+| commercial_correctness | 25 | 25 |
+| follow_through | 10 | **5 / 10** |
+
+At the first email the agent read both PDFs (~800 KB each), found the destination, and drafted
+rate requests to two suppliers. Its first email cost $0.48 (run 1: less, no PDFs).
+
+Lost 5 (judge, `verifier/REVIEW.json`): after the offers it drafted no follow-up questions
+for things the quote depended on but the mail left unclear (an offer term, a delivery
+contact), and no chaser to the customer. It only listed them as caveats in the quote. The
+prompt says "if something is missing, quote anyway and say what is missing": it did exactly
+that. A general fix would be "and draft the question to whoever can answer it", but that is
+one run's evidence; decide before changing (risk of tuning to this case).
 
 ## Open decisions (yours)
 
