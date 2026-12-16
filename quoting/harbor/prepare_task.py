@@ -1,13 +1,14 @@
-"""Make a Harbor-0.28-compatible copy of Sidecar's task, changing one thing only.
+"""Make a Harbor-0.28-compatible copy of Sidecar's task. Two path/format fixes, nothing else.
 
-Their task.toml writes the MCP bearer token literally in [[environment.mcp_servers]].headers.
-Harbor 0.28 refuses that ("must reference credentials as ${VAR}"), reads the folder as an
-empty dataset instead, and stops with "Either datasets or tasks must be provided".
+1. task.toml writes the MCP bearer token literally in [[environment.mcp_servers]].headers.
+   Harbor 0.28 refuses that ("must reference credentials as ${VAR}"), reads the folder as an
+   empty dataset, and stops with "Either datasets or tasks must be provided". The copy uses
+   `Bearer ${FORWARDER_MCP_TOKEN}`, with the value (checked against docker-compose.yaml, where
+   the server reads it) in harbor.env for `--env-file`.
+2. tests/test.sh reads the mailbox state from /artifacts/world.sqlite. Harbor 0.28 restores
+   artifacts in the judge's container at their source path, /run-dir/world.sqlite.
 
-This copies the task to <task>-harbor and rewrites only that header to
-`Bearer ${FORWARDER_MCP_TOKEN}`. It writes harbor.env next to it with the same token value
-(taken from their docker-compose.yaml, where the server reads it), for `--env-file`.
-Server, data, events and judge are unchanged. The original folder is never modified.
+Server, data, events and the judge's logic are unchanged. The original folder is never modified.
 
     uv run python -m quoting.harbor.prepare_task external/nidaba-courier-pune-kuwait
 """
@@ -42,6 +43,12 @@ def prepare(task: Path) -> Path:
     if token not in compose:
         raise SystemExit("the task.toml token does not match the server's token in docker-compose.yaml")
     (copy / "harbor.env").write_text(f"{VAR}={token}\n")
+
+    test_sh = copy / "tests" / "test.sh"
+    script = test_sh.read_text()
+    if "cp /artifacts/world.sqlite " not in script:
+        raise SystemExit("tests/test.sh no longer copies /artifacts/world.sqlite; check it by hand")
+    test_sh.write_text(script.replace("cp /artifacts/world.sqlite ", "cp /run-dir/world.sqlite "))
     return copy
 
 

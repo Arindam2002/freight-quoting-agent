@@ -83,6 +83,13 @@ What Harbor 0.28 needed, found by running it:
 4. **Logs**: `/logs/agent` is copied to the host only after the agent phase, so the adapter
    reads `run.log` / `usage.json` inside the container.
 5. The judge needs `ANTHROPIC_API_KEY` even when verification is off (preflight check).
+6. **Judge input path.** Their `tests/test.sh` reads `/artifacts/world.sqlite`; Harbor 0.28
+   restores artifacts at their source path, `/run-dir/world.sqlite`. First real run (agent
+   finished, $1.16, 29 model calls) got no score for this reason. `prepare_task` now rewrites
+   that one path too. Disclose both rewrites in the write-up.
+
+Re-score a finished run without rerunning the agent:
+`harbor trials regrade runs/harbor/<job>/<trial> -p external/nidaba-courier-pune-kuwait-harbor -o runs/regrade -y`
 
 Also in 8c: the quote rule is now mode-aware (cm³/6000 air, cm³/5000 courier/express, unless
 the supplier states its own divisor), and a cleanup pass (with an independent review) removed
