@@ -4,14 +4,9 @@ Every run is played through FakeWorld, so each "fake agent" here has to obey the
 rules a real agent does (time lock, current event only, own mailboxes, visible evidence).
 """
 
-import pytest
 
-from quoting.cases.generate import air_revision
 from quoting.eval.checker import Run, score
 from quoting.world.fake import FakeWorld
-
-SEEDS = [7, 8, 9, 10, 11]
-
 
 def replay(case: dict, actions: dict) -> Run:
     """actions: event_id -> list of draft_email kwargs to save while that event is open."""
@@ -41,11 +36,6 @@ def perfect_actions(case: dict, **quote_overrides) -> dict:
                   subject="Pickup", body="Customer approved, please arrange pickup.",
                   evidence_ids=a["follow_up_events"])
     return {first: rfqs, a["quote_events"][0]: [quote], a["follow_up_events"][0]: [follow]}
-
-
-@pytest.fixture(params=SEEDS)
-def case(request) -> dict:
-    return air_revision(request.param)
 
 
 def test_perfect_run_scores_100(case):

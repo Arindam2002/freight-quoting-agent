@@ -81,7 +81,8 @@ function gist(name, output) {
   if (name === "read_mail") return (r.envelope?.from_email || "") + " — " + (r.envelope?.subject || "");
   if (name === "update_notebook") return (r.changed || []).join(" · ");
   if (name === "draft_email") return `saved draft ${r.id} → ${(r.to || []).join(", ")}`;
-  if (r.items) return `${r.items.length} emails`;
+  if (name === "read_thread") return `${(r.history?.items || []).length + (r.released_events || []).length} emails in thread`;
+  if (name === "supplier_directory") return `${r.suppliers.length} suppliers`;
   return "";
 }
 
@@ -106,16 +107,13 @@ function callCard(c, label) {
       card.append(el(`<div class="block text"><div class="label">${esc(b.type)}</div></div>`));
     }
   }
-  if (c.tool_results.length) card.append(el(`<div class="note">Our code ran these ${c.tool_results.length} tool${c.tool_results.length > 1 ? "s" : ""} once each and sent the results back as one user message.</div>`));
   return card;
 }
 
 function render() {
   const app = document.getElementById("app");
   if (!T) { app.innerHTML = "<p>No trace embedded. Run a script that saves a trace.</p>"; return; }
-  // A step 3 trace has one run and no events: show it as a single event.
-  const single = !T.events;
-  const events = T.events || [{ event: { id: "", subject: "" }, user: T.user, calls: T.calls }];
+  const events = T.events;
   const R = T.result, U = R.usage;
 
   app.append(el(`<div>
@@ -123,7 +121,7 @@ function render() {
     <div class="sub">${esc(T.meta.title || "")} · ${esc(T.meta.model)} · effort ${esc(T.meta.effort || "")} · saved ${esc(T.meta.saved_at)}</div>
     <div class="stats">
       ${T.score ? `<div class="stat"><b>${T.score.total.toFixed(1)}</b><span>score / 100${T.score.gate_passed ? "" : " (gate failed)"}</span></div>` : ""}
-      ${single ? "" : `<div class="stat"><b>${events.length}</b><span>events</span></div>`}
+      <div class="stat"><b>${events.length}</b><span>events</span></div>
       <div class="stat"><b>${R.model_calls}</b><span>model calls</span></div>
       <div class="stat"><b>${R.tool_calls}</b><span>tool calls</span></div>
       <div class="stat"><b>${Math.round(100 * U.cache_read / Math.max(inTok(U), 1))}%</b><span>of input read from cache</span></div>
@@ -142,7 +140,7 @@ function render() {
   const chart = el(`<div><h2>Tokens per model call</h2><div class="chart"></div></div>`);
   const box = chart.querySelector(".chart");
   for (const [e, c] of all) {
-    const u = c.usage, w = v => (100 * v / max) + "%", label = (e.event.id ? e.event.id + "·" : "call ") + c.n;
+    const u = c.usage, w = v => (100 * v / max) + "%", label = e.event.id + "·" + c.n;
     box.append(el(`<div class="row">
       <div><a href="#call-${esc(label)}">${esc(label)}</a></div>
       <div class="bar" title="cache read ${n(u.cache_read)} · cache write ${n(u.cache_write)} · uncached input ${n(u.input)} · output ${n(u.output)}">
@@ -158,40 +156,35 @@ function render() {
     <span><i style="background:var(--write)"></i>cache write (new this call)</span>
     <span><i style="background:var(--input)"></i>uncached input</span>
     <span><i style="background:var(--out)"></i>output</span></div>`));
-  box.append(el(`<div class="note">Within an event the bars grow: each call resends that event's conversation. ${single ? "" : "At each new event they drop back: a fresh context holds only the system prompt, tools, notebook and the new email."}</div>`));
+  box.append(el(`<div class="note">Within an event the bars grow: each call resends that event's conversation. At each new event they drop back: a fresh context holds only the system prompt, tools, notebook and the new email.</div>`));
   app.append(chart);
 
   app.append(el(`<div><h2>Setup (sent on every call)</h2>
     <div class="card"><details><summary>System prompt</summary><pre>${esc(T.system)}</pre></details>
     <details><summary>${T.tools.length} tools</summary>${T.tools.map(t => `<p><code>${esc(t.name)}</code> — ${esc(t.description)}</p>`).join("")}</details></div></div>`));
 
-  if (!single) app.append(el(`<div class="toc"><h2>Events</h2>${events.map(e => `<a href="#ev-${esc(e.event.id)}">${esc(e.event.id)}</a>`).join("")}</div>`));
+  app.append(el(`<div class="toc"><h2>Events</h2>${events.map(e => `<a href="#ev-${esc(e.event.id)}">${esc(e.event.id)}</a>`).join("")}</div>`));
 
   for (const e of events) {
     const sec = el(`<div class="event" id="ev-${esc(e.event.id)}"></div>`);
-    if (!single) {
-      sec.append(el(`<h3>${esc(e.event.id)} · ${esc(e.event.from_email)} — ${esc(e.event.subject)}</h3>`));
-      sec.append(el(`<div class="sub">${esc(e.event.date)} · ${e.calls.length} model calls · ${e.tool_calls} tool calls · ${usd(e.cost)} · stop ${esc(e.stop)}</div>`));
-    }
-    sec.append(el(`<div class="card user"><details ${single ? "open" : ""}><summary>opening message (notebook + new email)</summary><pre>${esc(e.user)}</pre></details></div>`));
+    sec.append(el(`<h3>${esc(e.event.id)} · ${esc(e.event.from_email)} — ${esc(e.event.subject)}</h3>`));
+    sec.append(el(`<div class="sub">${esc(e.event.date)} · ${e.calls.length} model calls · ${e.tool_calls} tool calls · ${usd(e.cost)} · stop ${esc(e.stop)}</div>`));
+    sec.append(el(`<div class="card user"><details><summary>opening message (notebook + new email)</summary><pre>${esc(e.user)}</pre></details></div>`));
     for (const c of e.calls) {
       sec.append(el(`<div class="arrow">↓ sends ${c.sent_messages} message${c.sent_messages > 1 ? "s" : ""}</div>`));
-      sec.append(callCard(c, (e.event.id ? e.event.id + "·" : "call ") + c.n));
+      sec.append(callCard(c, e.event.id + "·" + c.n));
     }
-    if (!single) {
-      sec.append(el(`<div class="card"><div class="label">notebook changes</div>
-        <div class="chips">${e.changes.length ? e.changes.map(x => `<span>${esc(x)}</span>`).join("") : "<i class='sub'>none</i>"}</div>
-        <details><summary>notebook before</summary><pre>${esc(pretty(e.notebook_before))}</pre></details>
-        <details><summary>notebook after</summary><pre>${esc(pretty(e.notebook_after))}</pre></details></div>`));
-      for (const d of e.drafts) {
-        sec.append(el(`<div class="card draft"><div class="label">draft ${esc(d.id)} · from ${esc(d.from)} → ${esc(d.to.join(", "))} · evidence ${esc((d.evidence_ids || []).join(", ") || "none")}</div>
-          <b>${esc(d.subject)}</b><pre>${esc(d.body)}</pre></div>`));
-      }
-      sec.append(el(`<div class="card final"><div class="label">note (complete_event, by code)</div>${esc(e.note)}</div>`));
+    sec.append(el(`<div class="card"><div class="label">notebook changes</div>
+      <div class="chips">${e.changes.length ? e.changes.map(x => `<span>${esc(x)}</span>`).join("") : "<i class='sub'>none</i>"}</div>
+      <details><summary>notebook before</summary><pre>${esc(pretty(e.notebook_before))}</pre></details>
+      <details><summary>notebook after</summary><pre>${esc(pretty(e.notebook_after))}</pre></details></div>`));
+    for (const d of e.drafts) {
+      sec.append(el(`<div class="card draft"><div class="label">draft ${esc(d.id)} · from ${esc(d.from)} → ${esc(d.to.join(", "))} · evidence ${esc((d.evidence_ids || []).join(", ") || "none")}</div>
+        <b>${esc(d.subject)}</b><pre>${esc(d.body)}</pre></div>`));
     }
+    sec.append(el(`<div class="card final"><div class="label">note (complete_event, by code)</div>${esc(e.note)}</div>`));
     app.append(sec);
   }
-  if (single) app.append(el(`<div class="card final"><div class="label">final answer</div>${esc(R.answer)}</div>`));
 }
 render();
 </script>

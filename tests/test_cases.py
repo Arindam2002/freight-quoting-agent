@@ -2,18 +2,9 @@
 
 import json
 
-import pytest
 
 from quoting.cases.generate import GULF, air_revision
 from quoting.world.fake import FakeWorld
-
-SEEDS = [7, 8, 9, 10, 11]
-
-
-@pytest.fixture(params=SEEDS)
-def case(request) -> dict:
-    return air_revision(request.param)
-
 
 def test_same_seed_same_case():
     assert air_revision(7) == air_revision(7)

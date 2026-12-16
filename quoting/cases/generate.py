@@ -6,25 +6,18 @@ generator, so:
 - the same seed always gives the same case (a score change means the agent changed);
 - the answer key is written by the same code that writes the emails, so it is exact.
 
-    uv run python -m quoting.cases.generate --shape air_revision --seed 7
-
 Shape `air_revision` copies the trap in Sidecar's real case: a supplier sends an
 offer, then revises it the next morning. The quote must use the revised price.
 """
 
 from __future__ import annotations
 
-import argparse
-import json
 import math
 import random
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 from quoting.cases.schema import Case
-
-OUT = Path(__file__).parent / "generated"
 
 # ---------------------------------------------------------------- the cast (all invented)
 
@@ -178,7 +171,7 @@ def noise(b: Builder, when: datetime) -> None:
         sup = rng.choice(SUPPLIER_POOL)
         p = Person(sup[2], person_email(sup[2], sup[1]), sup[0])
         b.mail(when, p, [ACCOUNTS.email], f"Invoice INV-{rng.randint(1000, 9999)} for job KC/{rng.randint(100, 999)}",
-               f"Dear Accounts,\nPlease find our invoice attached, due in 30 days." + sign(p), t)
+               "Dear Accounts,\nPlease find our invoice attached, due in 30 days." + sign(p), t)
     elif kind == "booking":
         awb = f"{rng.randint(100, 999)}-{rng.randint(10000000, 99999999)}"
         b.mail(when, OPS, [DESK.email], f"Booking confirmed AWB {awb}",
@@ -329,15 +322,15 @@ def air_revision(seed: int) -> dict:
 
     answer = {
         "case_secret": f"SECRET-{rng.getrandbits(64):016x}",
-        "shape": "air_revision",
         "customer_email": customer.email,
         "desk_senders": [DESK.email, NEHA.email],
         "shipment": {"origin": origin, "destination": dest, "mode": "air", "pieces": pieces,
                      "gross_weight_kg": gross, "dims_cm": list(dims), "commodity": goods,
-                     "incoterm": "EXW", "ready": ready},
+                     "incoterm": "EXW", "ready": ready,
+                     "origin_names": INDIA[origin], "destination_names": GULF[dest]},
         "chargeable_kg": chargeable,
         "suppliers": [{"company": s.company, "email": s.email,
-                       "why": f"quoted Gulf air to Neha in the last 10 months"} for s in asked],
+                       "why": "quoted Gulf air to Neha in the last 10 months"} for s in asked],
         "decoy_emails": [other_lane.email, closed.email, SEA_DECOY.email],
         "rfq_by_event": ev[0]["id"],
         "offers": [{**o, "event_id": eid[o["event_id"]], "min_kg": min_kg, "currency": "USD",
@@ -347,7 +340,6 @@ def air_revision(seed: int) -> dict:
         "correct_offer_event": eid[best["event_id"]],
         "buy_total": buy,
         "team_sell_total": sell,
-        "currency": "USD",
         "quote_events": [ev[6]["id"]],        # after the revision, before the team's own quote
         "follow_up_events": [ev[8]["id"]],
     }
@@ -364,21 +356,3 @@ def air_revision(seed: int) -> dict:
     }
     return Case.model_validate(case).model_dump()   # fail loudly if the shape is wrong
 
-
-SHAPES = {"air_revision": air_revision}
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--shape", choices=SHAPES, default="air_revision")
-    parser.add_argument("--seed", type=int, default=7)
-    args = parser.parse_args()
-    case = SHAPES[args.shape](args.seed)
-    OUT.mkdir(exist_ok=True)
-    path = OUT / f"{case['case_id']}.json"
-    path.write_text(json.dumps(case, indent=2, ensure_ascii=False))
-    print(f"wrote {path}: {len(case['history'])} history, {len(case['events'])} events")
-
-
-if __name__ == "__main__":
-    main()

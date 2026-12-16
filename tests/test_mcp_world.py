@@ -2,15 +2,12 @@
 
 import pytest
 
-import quoting.agent.loop as loop
-from mcp_fake_server import TOKEN
 from quoting.agent.directory import handle_directory
 from quoting.agent.driver import run_case, run_events
 from quoting.cases.generate import air_revision
 from quoting.eval.checker import Run, score
 from quoting.world.fake import FakeWorld
 from quoting.world.mcp_world import McpWorld
-from test_driver import ScriptedClaude
 
 THEIR_TOOLS = ["complete_event", "draft_email", "list_drafts", "next_event", "read_mail",
                "read_thread", "search_mail", "who_am_i"]
@@ -46,19 +43,14 @@ def test_unicode_survives_the_round_trip(connect):
     assert world.list_drafts()["items"][0]["body"] == body
 
 
-def test_a_whole_case_runs_through_mcp_and_scores_the_same(connect, monkeypatch):
+def test_a_whole_case_runs_through_mcp_and_scores_the_same(connect, scripted_claude):
     case = air_revision(7)
-    sender = case["actor"]["available_senders"][0]
-    original = ScriptedClaude.create
-    monkeypatch.setattr(ScriptedClaude, "create", lambda self, **kw: original(self, _sender=sender, **kw))
-    monkeypatch.setattr(loop.anthropic, "Anthropic", ScriptedClaude)
+    scripted_claude(case)
+    expected = run_case(case, model="claude-opus-5-5", effort="medium")
 
-    ScriptedClaude.requests = []
-    expected = run_case(case, model="claude-opus-5-5")
-
-    ScriptedClaude.requests = []
+    scripted_claude(case)
     world = connect(case)
-    run = run_events(world, case["case_id"], model="claude-opus-5-5")
+    run = run_events(world, case["case_id"], model="claude-opus-5-5", effort="medium")
 
     assert [e.event["id"] for e in run.events] == [e.event["id"] for e in expected.events]
     assert [e.note for e in run.events] == [e.note for e in expected.events]

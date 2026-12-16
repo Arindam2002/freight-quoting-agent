@@ -120,7 +120,8 @@ class Notebook(Strict):
             lines.append(f"SHIPMENT {' '.join(facts)} [from {', '.join(s.sources)}]")
         if self.customer:
             c = self.customer
-            lines.append(f"CUSTOMER {c.company} <{c.email}> {c.name or ''} [{c.source}]".replace("  ", " "))
+            name = f" {c.name}" if c.name else ""
+            lines.append(f"CUSTOMER {c.company} <{c.email}>{name} [{c.source}]")
         for p in self.suppliers:
             lines.append(f"SUPPLIER {p.company} <{p.email}>: {p.why} [{p.source}]")
         for r in self.requests:

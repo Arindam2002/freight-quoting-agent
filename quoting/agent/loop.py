@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 import json
-import os
 import time
 from dataclasses import dataclass, field
 from typing import Callable
@@ -26,7 +25,10 @@ from quoting.world.client import MailboxClient
 
 load_dotenv()
 
-# USD per million tokens. Cache writes cost 1.25x input; cache reads are much cheaper.
+DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_EFFORT = "medium"
+
+# USD per million tokens.
 PRICES = {
     "claude-opus-5-5": {"input": 4.00, "output": 20.00, "cache_write": 5.00, "cache_read": 0.20},
     "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_write": 2.50, "cache_read": 0.10},
@@ -60,7 +62,6 @@ class Result:
     stop: str                      # end_turn, max_tokens, refusal, step_limit
     tool_calls: int
     usage: Usage
-    messages: list = field(repr=False, default_factory=list)
     calls: list = field(repr=False, default_factory=list)   # one record per model call, for traces
 
 
@@ -76,9 +77,8 @@ def _block(b) -> dict:
 
 
 def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *,
-              model: str = "claude-opus-5-5", effort: str = "medium",
-              max_tool_calls: int = 15, on_tool: Callable | None = None,
-              name: str = "agent", handlers: dict[str, Callable] | None = None) -> Result:
+              name: str, model: str = DEFAULT_MODEL, effort: str = DEFAULT_EFFORT,
+              max_tool_calls: int = 15, handlers: dict[str, Callable] | None = None) -> Result:
     """Run the loop inside one AGENT span. Model calls and tool calls nest under it.
 
     handlers: tools that are not mailbox tools, e.g. {"update_notebook": fn}. Each fn takes
@@ -88,8 +88,7 @@ def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *
             Attr.OPENINFERENCE_SPAN_KIND: Kind.AGENT.value,
             Attr.INPUT_VALUE: user,
             "agent.model": model, "agent.effort": effort}) as span:
-        result = _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool,
-                       handlers or {})
+        result = _loop(world, system, user, tools, model, effort, max_tool_calls, handlers or {})
         span.set_attributes({
             Attr.OUTPUT_VALUE: result.answer,
             "agent.stop": result.stop,
@@ -99,9 +98,9 @@ def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *
         return result
 
 
-def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool, handlers) -> Result:
+def _loop(world, system, user, tools, model, effort, max_tool_calls, handlers) -> Result:
     # open_telemetry=False: the SDK has its own spans; Phoenix's instrumentor makes ours.
-    client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"), open_telemetry=False)
+    client = anthropic.Anthropic(open_telemetry=False)
     messages: list = [{"role": "user", "content": user}]
     usage, tool_calls = Usage(), 0
     calls: list = []
@@ -115,8 +114,8 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool, ha
             tools=tools,
             messages=messages,
             tool_choice={"type": "auto"},          # Opus 5.5 rejects forced tool choice
-            output_config={"effort": effort},      # thinking is always on; effort sets how much
-            thinking={"type": "adaptive", "display": "summarized"},  # show a summary of the reasoning
+            output_config={"effort": effort},
+            thinking={"type": "adaptive", "display": "summarized"},
             cache_control={"type": "ephemeral"},   # cache the growing prefix between turns
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",                   # if a safety classifier declines, retry elsewhere
@@ -133,8 +132,7 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool, ha
                       "cache_read": u.cache_read_input_tokens or 0, "output": u.output_tokens},
             "blocks": [_block(b) for b in response.content],
             "tool_results": [],
-            # Everything the API returned for this call, untouched: id, model, stop_reason,
-            # stop_details, usage (every field), and each content block with its signature.
+            # Untouched API response, for debugging.
             "raw": {"request_id": getattr(response, "_request_id", None), **response.model_dump(mode="json")},
         }
         record["cost"] = Usage(1, **record["usage"]).cost(model)
@@ -144,11 +142,8 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool, ha
         messages.append({"role": "assistant", "content": response.content})
         text = "".join(b.text for b in response.content if b.type == "text")
 
-        if response.stop_reason in ("end_turn", "max_tokens", "refusal"):
-            return Result(text, response.stop_reason, tool_calls, usage, messages, calls)
-
-        if response.stop_reason != "tool_use":
-            return Result(text, str(response.stop_reason), tool_calls, usage, messages, calls)
+        if response.stop_reason != "tool_use":          # end_turn, max_tokens, refusal, ...
+            return Result(text, str(response.stop_reason), tool_calls, usage, calls)
 
         # Every tool_use block must get a tool_result with the same id, errors included.
         results = []
@@ -162,8 +157,6 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool, ha
                 output, is_error = traced_tool(world, block.name, block.input, handlers)
             record["tool_results"].append({"id": block.id, "name": block.name, "input": block.input,
                                            "output": output, "is_error": is_error})
-            if on_tool:
-                on_tool(block.name, block.input, output, is_error)
             results.append({"type": "tool_result", "tool_use_id": block.id,
                             "content": output, "is_error": is_error})
         messages.append({"role": "user", "content": results})
@@ -171,17 +164,17 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool, ha
         # Past the budget every tool call returns an error, so the model should answer on
         # its next turn. If it keeps asking anyway, stop: a hard cap on model calls.
         if usage.calls > max_tool_calls + 3:
-            return Result(text, "step_limit", tool_calls, usage, messages, calls)
+            return Result(text, "step_limit", tool_calls, usage, calls)
 
 
 def traced_tool(world: MailboxClient, name: str, args: dict,
-                handlers: dict[str, Callable] | None = None) -> tuple[str, bool]:
+                handlers: dict[str, Callable]) -> tuple[str, bool]:
     """Run one tool inside a TOOL span: name, arguments, result, and whether it failed."""
     with tracer.start_as_current_span(name, attributes={
             Attr.OPENINFERENCE_SPAN_KIND: Kind.TOOL.value,
             Attr.TOOL_NAME: name,
             Attr.INPUT_VALUE: json.dumps(args)}) as span:
-        if handlers and name in handlers:
+        if name in handlers:
             output, is_error = handlers[name](args)
         else:
             output, is_error = run_tool(world, name, args)

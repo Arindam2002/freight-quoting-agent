@@ -7,7 +7,7 @@ same in both places.
 
 Every method returns a plain dict, exactly like the MCP tools do. Errors are
 returned as {"error": "..."} rather than raised, because that is what the real
-server does: the model reads the error text and can correct itself or figure out what to do next.
+server does: the model reads the error text and can correct itself.
 """
 
 from typing import Protocol

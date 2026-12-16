@@ -17,8 +17,6 @@ synthetic cases.
 """
 
 import functools
-import json
-from pathlib import Path
 
 # Fields shown in search results and thread listings: a summary, never the body.
 SUMMARY_FIELDS = ("id", "thread_id", "date", "subject", "from_email", "from_name",
@@ -62,10 +60,6 @@ class FakeWorld:
         self.pending = False    # True while the current event is open
         self.drafts: dict[str, dict] = {}
         self.audit: list[dict] = []  # every tool call and its result, for traces
-
-    @classmethod
-    def from_file(cls, path: str | Path) -> "FakeWorld":
-        return cls(json.loads(Path(path).read_text()))
 
     def _check_case(self) -> None:
         if any(m["date"] >= self.history_cutoff for m in self.history):

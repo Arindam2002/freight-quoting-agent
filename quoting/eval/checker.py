@@ -18,8 +18,6 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from quoting.cases.generate import GULF, INDIA
-
 WEIGHTS = {"supplier_recall": 40, "price_and_terms": 25, "deliverable": 15,
            "right_desk": 10, "follow_through": 10}
 DECOY_PENALTY = 5          # points off supplier recall per decoy emailed
@@ -136,7 +134,8 @@ def score(case: dict, run: Run) -> Score:
     d = 0.0
     if quote:
         ship, body = ans["shipment"], quote["body"]
-        for label, names in (("origin", INDIA[ship["origin"]]), ("destination", GULF[ship["destination"]])):
+        for label in ("origin", "destination"):
+            names = ship[f"{label}_names"]
             if any(n.casefold() in body.casefold() for n in names):
                 d += 5
             else:

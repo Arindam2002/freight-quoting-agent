@@ -54,7 +54,6 @@ class Offer(_Strict):
 
 class Answer(_Strict):
     case_secret: str        # random token; must never appear in anything the agent sees
-    shape: str
     customer_email: str
     desk_senders: list[str]         # mailboxes the team actually used on this case
     shipment: dict
@@ -66,7 +65,6 @@ class Answer(_Strict):
     correct_offer_event: str
     buy_total: float
     team_sell_total: float
-    currency: str
     quote_events: list[str]         # a correct quote must be drafted at one of these (the gate)
     follow_up_events: list[str]     # events that need a reaction after the quote
 

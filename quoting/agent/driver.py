@@ -1,11 +1,5 @@
 """The whole case: release each email in turn, work it, carry only the notebook forward.
-
-    run_events(world):                                    any mailbox: FakeWorld or McpWorld
-        notebook = empty
-        while next_event() is not done:
-            notebook = work_event(world, notebook, event) # fresh context every time
-    run_case(case) = run_events(FakeWorld(case)) + our checker's score
-"""
+Fresh context every event; only the notebook carries over."""
 
 from __future__ import annotations
 
@@ -35,33 +29,52 @@ class CaseRun:
     def cost(self) -> float:
         return sum(e.result.usage.cost(self.model) for e in self.events)
 
+    @property
+    def usage(self) -> dict[str, int]:
+        return {k: sum(getattr(e.result.usage, k) for e in self.events)
+                for k in ("input", "cache_write", "cache_read", "output", "calls")}
 
-def run_events(world: MailboxClient, case_id: str, *, model: str = "claude-opus-5-5",
-               effort: str = "medium", on_event: Callable[[EventResult], None] | None = None,
-               on_tool=None) -> CaseRun:
+
+def run_events(world: MailboxClient, case_id: str, *, model: str, effort: str,
+               on_event: Callable[[EventResult], None] | None = None) -> CaseRun:
     """Work every event the world releases. Knows nothing about answers or scores."""
     run = CaseRun(case_id, model)
     while not (released := world.next_event()).get("done"):
         if "error" in released:
             raise RuntimeError(released["error"])
         run.notebook, result = work_event(world, run.notebook, released, model=model,
-                                          effort=effort, on_tool=on_tool)
+                                          effort=effort)
         run.events.append(result)
         if on_event:
             on_event(result)
     return run
 
 
-def run_case(case: dict, *, model: str = "claude-opus-5-5", effort: str = "medium",
-             on_event: Callable[[EventResult], None] | None = None, on_tool=None) -> CaseRun:
+def run_case(case: dict, *, model: str, effort: str,
+             on_event: Callable[[EventResult], None] | None = None) -> CaseRun:
     """A synthetic case: FakeWorld, then our checker."""
     world = FakeWorld(case)
     with tracer.start_as_current_span(f"case {case['case_id']}", attributes={
             Attr.OPENINFERENCE_SPAN_KIND: Kind.CHAIN.value, "case.model": model}) as span:
         run = run_events(world, case["case_id"], model=model, effort=effort,
-                         on_event=on_event, on_tool=on_tool)
+                         on_event=on_event)
         # The answer key is read only here, after the agent is done.
         run.score = score(case, Run.from_world(world))
         span.set_attributes({"case.score": run.score.total, "case.cost_usd": round(run.cost, 4),
                              Attr.OUTPUT_VALUE: str(run.score)})
     return run
+
+
+def show_event(model: str) -> Callable[[EventResult], None]:
+    """An on_event callback that prints what the agent did for each email."""
+    def show(e: EventResult) -> None:
+        ev, r = e.event, e.result
+        print(f"\n{ev['id']}  {ev['from_email']} — {ev['subject'][:60]}")
+        print(f"   {r.usage.calls} model calls, {r.tool_calls} tool calls, "
+              f"${r.usage.cost(model):.3f}, stop={r.stop}")
+        for c in e.changes:
+            print(f"   notebook: {c}")
+        for d in e.drafts:
+            print(f"   draft {d['id']}: {d['from']} → {', '.join(d['to'])} | {d['subject'][:50]}")
+        print(f"   note: {e.note[:160]}")
+    return show

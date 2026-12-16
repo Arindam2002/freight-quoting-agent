@@ -44,8 +44,7 @@ def opening_message(me: dict, event: dict, mail: dict, nb: Notebook) -> str:
 
 
 def work_event(world: MailboxClient, nb: Notebook, released: dict, *,
-               model: str, effort: str, max_tool_calls: int = 15,
-               on_tool=None) -> tuple[Notebook, EventResult]:
+               model: str, effort: str) -> tuple[Notebook, EventResult]:
     """Work one released event (the reply of next_event). Returns the new notebook."""
     event = released["event"]
     state = {"nb": nb, "changes": []}
@@ -63,7 +62,6 @@ def work_event(world: MailboxClient, nb: Notebook, released: dict, *,
     drafts_before = {d["id"]: d for d in world.list_drafts()["items"]}
     user = opening_message(world.who_am_i(), event, released["current_mail"], nb)
     result = run_agent(world, WORK_EVENT, user, EVENT_TOOLS, model=model, effort=effort,
-                       max_tool_calls=max_tool_calls, on_tool=on_tool,
                        name=f"event {event['id']}",
                        handlers={"update_notebook": update_notebook,
                                  "supplier_directory": supplier_directory})

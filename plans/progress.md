@@ -13,9 +13,9 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 | 5 (part) | Done: `supplier_directory` tool (the `group_senders` idea) | `dbe2164` |
 | 7 (part) | Done: seed 8 recall fix, before/after below | `dbe2164` |
 | **8a** | Done: `McpWorld` (MCP client), real identity field names, `run_events(world)` | `abe74a5` |
-| **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | this commit |
-| 8c | Next: Harbor adapter + `run_real` script | |
-| 8d | Then: real run(s) with their judge (you run it) | |
+| **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
+| **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | next commit |
+| 8d | **Next: one real run with their judge (you run it, command below)** | |
 | 9 | Experiments: notebook vs growing conversation; Opus vs Sonnet | |
 | 10 | README + write-up | |
 
@@ -65,16 +65,46 @@ To start their server locally for a check (port 8765), from
 `docker compose -p fb-smoke -f docker-compose.yaml -f <override> up -d --build history-db forwarder-world`
 and `... down -v` afterwards.
 
+## Step 8c: running inside Harbor
+
+Files: `quoting/harbor/agent.py` (the adapter Harbor loads), `quoting/harbor/prepare_task.py`
+(one-off task fix), `quoting/scripts/run_real.py` (what runs inside the container).
+
+What Harbor 0.28 needed, found by running it:
+
+1. **Literal token in their task.toml.** Harbor 0.28 requires headers as `${VAR}`; with a
+   literal token it silently reads the folder as an empty dataset ("Either datasets or tasks
+   must be provided"). `prepare_task` copies the task to `external/...-harbor` and rewrites only
+   that header to `Bearer ${FORWARDER_MCP_TOKEN}`, with the value in `harbor.env`. Disclose in
+   the write-up.
+2. **Capabilities**: the adapter must declare `mcp_servers=True` and `mcp_http_headers=True`.
+3. **Package versions**: their container got the newest `mcp`, whose client API differs. The
+   adapter now installs the exact versions from `uv.lock` (`uv export`).
+4. **Logs**: `/logs/agent` is copied to the host only after the agent phase, so the adapter
+   reads `run.log` / `usage.json` inside the container.
+5. The judge needs `ANTHROPIC_API_KEY` even when verification is off (preflight check).
+
+Also in 8c: the quote rule is now mode-aware (cm³/6000 air, cm³/5000 courier/express, unless
+the supplier states its own divisor), and a cleanup pass (with an independent review) removed
+dead code (step-3 script and prompt, committed generated JSON, unused fields and parameters),
+moved shared test fixtures into `tests/conftest.py`, defined the default model/effort once in
+`loop.py`, and made the checker read place names from the case instead of the generator.
+
+**Free wiring check** (no model calls, no judge) — passes: connects as Nidaba, 11 tools,
+directory finds 4 suppliers on "Kuwait" in 1.3 s:
+
+```
+PYTHONPATH=. ANTHROPIC_API_KEY=placeholder harbor run -p external/nidaba-courier-pune-kuwait-harbor \
+  --env-file external/nidaba-courier-pune-kuwait-harbor/harbor.env \
+  -a quoting.harbor.agent:FreightAgent -m claude-opus-5-5 \
+  --ak dry_run=true --ak terms=Kuwait --disable-verification -o runs/harbor -y
+```
+
+**8d real run** (agent ~$1, judge a few $): same without the dry-run flags and
+`--disable-verification`, with your real `ANTHROPIC_API_KEY` exported. Outputs land in
+`runs/harbor/<job>/<trial>/agent/` (`summary.md`, `case.html`) and `verifier/` (the judge).
+
 ## Open decisions (yours)
 
-1. **Courier vs air in the prompt.** Our quote rules say "air: chargeable weight cm³/6000".
-   The real job is courier (divisor usually 5000). Proposal: make the rule depend on the mode.
-   General forwarding knowledge, not tuning to the answer.
-2. **Attachments.** First real run without them; check the judge's reasons to see if it cost points.
-
-## Known to-dos for 8c
-
-- `loop.py` / `driver.py` import OpenInference/OpenTelemetry, which are dev-only dependencies.
-  Make tracing optional so the agent imports cleanly in their container.
-- Copy traces out of the container into Harbor's logs folder so we can open the viewer.
-- The opening message lists all 130 sending addresses every email (~3k tokens, ~1 cent each).
+1. **Attachments.** First real run without them; check the judge's reasons to see if it cost points.
+2. The opening message lists all 130 sending addresses every email (~3k tokens, ~1 cent each).

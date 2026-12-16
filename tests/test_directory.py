@@ -12,9 +12,8 @@ from quoting.world.fake import FakeWorld
 OURS = {"kestrelcargo.example"}
 
 
-@pytest.fixture(params=[7, 8, 9, 10, 11])
-def world_and_case(request):
-    case = air_revision(request.param)
+@pytest.fixture
+def world_and_case(case):
     world = FakeWorld(case)
     world.next_event()                       # the customer's request is the open email
     return world, case

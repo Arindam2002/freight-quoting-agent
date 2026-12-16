@@ -12,3 +12,5 @@ external/
 # Run outputs
 traces/
 runs/
+
+.DS_Store

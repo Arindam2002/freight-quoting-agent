@@ -1,8 +1,6 @@
 """Supplier directory: who has answered our requests on a lane, gathered by code in one call.
 
-Without it, the agent ran ~9 searches on the first email, read the raw results, and chose
-suppliers from a scattered view. Here code does the sweep and the counting, and the agent
-gets one compact table to judge from.
+Code does the sweep and the counting so the agent judges one compact table.
 
 It uses only the mailbox tools the agent already has (search_mail, read_thread), so it works
 the same on our FakeWorld and on Sidecar's real server, where there is no "list all mail".
@@ -24,7 +22,8 @@ from collections import Counter
 
 from quoting.world.client import MailboxClient
 
-PAGES_PER_TERM = 20       # 50 results a page: up to 1,000 emails per term
+PAGE_SIZE = 50
+PAGES_PER_TERM = 20       # up to 1,000 emails per term
 MAX_SUPPLIERS = 15        # rows shown; the rest are counted
 MAX_TERMS = 8
 LANE_MAILS_SHOWN = 3      # newest lane replies per supplier
@@ -61,25 +60,21 @@ def _short(m: dict, terms: set[str] | None = None) -> dict:
     return row
 
 
-def _search(world: MailboxClient, query: str, limit: int, pages: int,
-            truncated: list[str] | None = None) -> list[dict]:
-    """Every hit for one term, history and released events, deduplicated by id.
-    If there are more pages than allowed, the term is added to `truncated`."""
+def _search(world: MailboxClient, query: str, pages: int) -> tuple[list[dict], bool]:
+    """Every hit for one term, history and released events, deduplicated by id,
+    and whether there was more mail than `pages` pages."""
     found: dict[str, dict] = {}
     offset = 0
     for _ in range(pages):
-        r = world.search_mail(query, limit=limit, offset=offset)
+        r = world.search_mail(query, limit=PAGE_SIZE, offset=offset)
         if "error" in r:
             raise ValueError(f"search {query!r}: {r['error']}")
         for m in r["history"]["items"] + r.get("released_events", []):
             found[m["id"]] = m
         offset = r["history"]["next_offset"]
         if offset is None:
-            break
-    else:
-        if truncated is not None:
-            truncated.append(query)
-    return list(found.values())
+            return list(found.values()), False
+    return list(found.values()), True
 
 
 def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str]) -> dict:
@@ -95,7 +90,10 @@ def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str
     matched: dict[str, set[str]] = {}
     truncated: list[str] = []
     for term in terms:
-        for m in _search(world, term, limit=50, pages=PAGES_PER_TERM, truncated=truncated):
+        found, cut_short = _search(world, term, PAGES_PER_TERM)
+        if cut_short:
+            truncated.append(term)
+        for m in found:
             mails[m["id"]] = m
             matched.setdefault(m["id"], set()).add(term)
 
@@ -135,7 +133,7 @@ def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str
     shown = ranked[:MAX_SUPPLIERS]
     for row in shown:
         seen, latest = set(), []
-        for m in sorted(_search(world, row["email"], limit=20, pages=1),
+        for m in sorted(_search(world, row["email"], pages=1)[0],
                         key=lambda m: m["date"], reverse=True):
             if m["from_email"].lower() != row["email"] or m.get("snippet") in seen:
                 continue                      # skip repeats such as identical invoices
