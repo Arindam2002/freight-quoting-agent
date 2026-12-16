@@ -16,7 +16,7 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 | **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
 | **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `9aba1c4` |
 | 8d | Run 1: 60/100. Attachments added (`e97d35b`). **Run 2: 95/100**, see below | |
-| 9 | Built: conversation mode + experiment grid (free tests pass). Next: run the grid (yours) | |
+| 9 | Grid run (24 runs, $8.53): see "Step 9 results". Next: decide follow-ups | `dce7136` |
 | 10 | README + write-up | |
 
 ## Results so far
@@ -198,6 +198,26 @@ uv run python -m quoting.scripts.experiment --plan          # free: list the run
 uv run python -m quoting.scripts.experiment                 # paid: the whole grid
 uv run python -m quoting.scripts.experiment --report        # free: reprint the tables
 ```
+
+## Step 9 results (16 Dec, synthetic cases, our checker, effort medium, 1 run per cell)
+
+| model | context | mean score | min | gate | mean cost | model calls | peak context | seconds |
+|---|---|---|---|---|---|---|---|---|
+| Opus 5.5 | conversation | 100.0 | 100 | 6/6 | $0.342 | 14 | 22.6k | 87 |
+| Opus 5.5 | notebook | 100.0 | 100 | 6/6 | $0.700 | 26 | 13.9k | 128 |
+| Sonnet 5.5 | conversation | 83.3 | 0 | 5/6 | $0.129 | 14 | 18.6k | 52 |
+| Sonnet 5.5 | notebook | 98.3 | 90 | 6/6 | $0.271 | 20 | 12.3k | 70 |
+
+- **Context:** on these cases the long conversation is about half the cost and faster, with the
+  same Opus score. The notebook costs extra calls (writing it) and the cases are small (~20k
+  tokens peak), so it doesn't pay off here. Untested: big cases (the real one has 2 x 800 KB
+  PDFs that a long conversation would carry to every later email).
+- **Model:** both Sonnet misses are the same arithmetic slip: volume weight with the piece
+  count multiplied in twice (seed 10: 1,200,000 cm³ instead of 240,000 → 200 kg chargeable
+  instead of 165; seed 11: 225 kg instead of 155). In seed 11 it then overwrote a correct
+  quote with the wrong "correction", so the gate failed. Opus made no such slip in 12 runs.
+- Caveats: one run per cell; our cases are easy (Opus hits the ceiling); our checker, not
+  Sidecar's judge.
 
 ## Open decisions (yours)
 
