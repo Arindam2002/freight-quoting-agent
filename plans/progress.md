@@ -15,7 +15,7 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 | **8a** | Done: `McpWorld` (MCP client), real identity field names, `run_events(world)` | `abe74a5` |
 | **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
 | **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `9aba1c4` |
-| 8d | **Next: one real run with their judge (you run it, command below)** | |
+| 8d | First real run scored: **60/100** (gate passed). See "Real run 1" below | |
 | 9 | Experiments: notebook vs growing conversation; Opus vs Sonnet | |
 | 10 | README + write-up | |
 
@@ -114,6 +114,24 @@ PYTHONPATH=. ANTHROPIC_API_KEY=placeholder harbor run -p external/nidaba-courier
 **8d real run** (agent ~$1, judge a few $): same without the dry-run flags and
 `--disable-verification`, with your real `ANTHROPIC_API_KEY` exported. Outputs land in
 `runs/harbor/<job>/<trial>/agent/` (`summary.md`, `case.html`) and `verifier/` (the judge).
+
+## Real run 1 (16 Dec): 60/100
+
+Agent $1.16 (29 model calls), judge scored via `harbor trials regrade`.
+
+| Part | Score |
+|---|---|
+| supplier_selection | **0 / 40** |
+| cs_pricing_responsibility | 10 / 10 |
+| deliverable_produced | 15 / 15 |
+| commercial_correctness | 25 / 25 |
+| follow_through | 10 / 10 |
+
+Why supplier selection got 0: the customer's first email doesn't name the destination; it is
+in the attached invoice / packing list, which our agent cannot read. So it drafted a
+clarifying reply and no rate requests. Every later email was a colleague's own request, so it
+(correctly) didn't repeat them. The quote itself (Voteri's revised door-to-door offer) was
+judged fully correct. This is the known attachments gap, now measured.
 
 ## Open decisions (yours)
 
