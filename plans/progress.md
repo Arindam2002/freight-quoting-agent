@@ -86,7 +86,11 @@ What Harbor 0.28 needed, found by running it:
 6. **Judge input path.** Their `tests/test.sh` reads `/artifacts/world.sqlite`; Harbor 0.28
    restores artifacts at their source path, `/run-dir/world.sqlite`. First real run (agent
    finished, $1.16, 29 model calls) got no score for this reason. `prepare_task` now rewrites
-   that one path too. Disclose both rewrites in the write-up.
+   that one path too.
+7. **Judge reply parsing.** Their `tests/judge.py` reads `content[0]["text"]`, but the judge
+   model (Opus 5.5) always thinks, so block 0 is thinking: `KeyError: 'text'` after a paid
+   judge call. `prepare_task` now reads the first text block. Same model, prompt and scoring.
+   Disclose all three rewrites in the write-up.
 
 Re-score a finished run without rerunning the agent:
 `harbor trials regrade runs/harbor/<job>/<trial> -p external/nidaba-courier-pune-kuwait-harbor -o runs/regrade -y`
