@@ -14,7 +14,7 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 | 7 (part) | Done: seed 8 recall fix, before/after below | `dbe2164` |
 | **8a** | Done: `McpWorld` (MCP client), real identity field names, `run_events(world)` | `abe74a5` |
 | **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
-| **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | next commit |
+| **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `9aba1c4` |
 | 8d | **Next: one real run with their judge (you run it, command below)** | |
 | 9 | Experiments: notebook vs growing conversation; Opus vs Sonnet | |
 | 10 | README + write-up | |
