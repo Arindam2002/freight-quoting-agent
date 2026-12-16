@@ -78,13 +78,18 @@ def _block(b) -> dict:
 def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *,
               model: str = "claude-opus-5-5", effort: str = "medium",
               max_tool_calls: int = 15, on_tool: Callable | None = None,
-              name: str = "agent") -> Result:
-    """Run the loop inside one AGENT span. Model calls and tool calls nest under it."""
+              name: str = "agent", handlers: dict[str, Callable] | None = None) -> Result:
+    """Run the loop inside one AGENT span. Model calls and tool calls nest under it.
+
+    handlers: tools that are not mailbox tools, e.g. {"update_notebook": fn}. Each fn takes
+    the tool's input and returns (output JSON, is_error). Anything else goes to the mailbox.
+    """
     with tracer.start_as_current_span(name, attributes={
             Attr.OPENINFERENCE_SPAN_KIND: Kind.AGENT.value,
             Attr.INPUT_VALUE: user,
             "agent.model": model, "agent.effort": effort}) as span:
-        result = _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool)
+        result = _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool,
+                       handlers or {})
         span.set_attributes({
             Attr.OUTPUT_VALUE: result.answer,
             "agent.stop": result.stop,
@@ -94,7 +99,7 @@ def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *
         return result
 
 
-def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool) -> Result:
+def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool, handlers) -> Result:
     # open_telemetry=False: the SDK has its own spans; Phoenix's instrumentor makes ours.
     client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"), open_telemetry=False)
     messages: list = [{"role": "user", "content": user}]
@@ -154,7 +159,7 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool) ->
                 output, is_error = '{"error": "Tool budget used up. Answer with what you have."}', True
             else:
                 tool_calls += 1
-                output, is_error = traced_tool(world, block.name, block.input)
+                output, is_error = traced_tool(world, block.name, block.input, handlers)
             record["tool_results"].append({"id": block.id, "name": block.name, "input": block.input,
                                            "output": output, "is_error": is_error})
             if on_tool:
@@ -169,12 +174,16 @@ def _loop(world, system, user, tools, model, effort, max_tool_calls, on_tool) ->
             return Result(text, "step_limit", tool_calls, usage, messages, calls)
 
 
-def traced_tool(world: MailboxClient, name: str, args: dict) -> tuple[str, bool]:
+def traced_tool(world: MailboxClient, name: str, args: dict,
+                handlers: dict[str, Callable] | None = None) -> tuple[str, bool]:
     """Run one tool inside a TOOL span: name, arguments, result, and whether it failed."""
     with tracer.start_as_current_span(name, attributes={
             Attr.OPENINFERENCE_SPAN_KIND: Kind.TOOL.value,
             Attr.TOOL_NAME: name,
             Attr.INPUT_VALUE: json.dumps(args)}) as span:
-        output, is_error = run_tool(world, name, args)
+        if handlers and name in handlers:
+            output, is_error = handlers[name](args)
+        else:
+            output, is_error = run_tool(world, name, args)
         span.set_attributes({Attr.OUTPUT_VALUE: output, "tool.is_error": is_error})
         return output, is_error

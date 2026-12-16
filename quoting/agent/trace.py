@@ -40,3 +40,40 @@ def save_trace(path: Path, *, meta: dict, system: str, tools: list[dict], user: 
     out = path.with_suffix(".html")
     out.write_text(html)
     return out
+
+
+def save_case_trace(path: Path, *, run, system: str, tools: list[dict], effort: str) -> Path:
+    """A whole case: one section per event, with the notebook before and after."""
+    events, raw = [], []
+    for e in run.events:
+        r = e.result
+        events.append({
+            "event": e.event, "user": e.user, "note": e.note, "changes": e.changes,
+            "drafts": e.drafts, "notebook_before": e.notebook_before,
+            "notebook_after": e.notebook_after, "stop": r.stop, "tool_calls": r.tool_calls,
+            "cost": r.usage.cost(run.model),
+            "calls": [{k: v for k, v in c.items() if k != "raw"} for c in r.calls],
+        })
+        raw += [{"event": e.event["id"], "call": c["n"], "response": c.get("raw")} for c in r.calls]
+    u = {k: sum(getattr(e.result.usage, k) for e in run.events)
+         for k in ("input", "cache_write", "cache_read", "output", "calls")}
+    trace = {
+        "meta": {"case_id": run.case_id, "title": "Step 4: whole case, fresh context + notebook",
+                 "model": run.model, "effort": effort,
+                 "saved_at": datetime.now(timezone.utc).isoformat()},
+        "system": system,
+        "tools": [{"name": t["name"], "description": t["description"]} for t in tools],
+        "events": events,
+        "score": {"total": run.score.total, "gate_passed": run.score.gate_passed,
+                  "parts": run.score.parts, "reasons": run.score.reasons},
+        "result": {"answer": run.events[-1].note if run.events else "", "stop": "done",
+                   "tool_calls": sum(e.result.tool_calls for e in run.events),
+                   "model_calls": u.pop("calls"), "cost": run.cost, "usage": u},
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps(trace, indent=1, default=str)
+    path.with_suffix(".json").write_text(data)
+    path.with_suffix(".responses.json").write_text(json.dumps(raw, indent=1, default=str))
+    out = path.with_suffix(".html")
+    out.write_text(VIEWER.read_text().replace("/*TRACE*/null", data.replace("</", "<\\/")))
+    return out

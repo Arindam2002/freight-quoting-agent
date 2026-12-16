@@ -48,6 +48,13 @@
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--mute); margin-top: 10px; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   .note { font-size: 12px; color: var(--mute); margin-top: 8px; }
+  .event { border: 1px solid var(--line); border-radius: 12px; background: #fbfaf8; padding: 4px 16px 14px; margin: 18px 0; }
+  .event > h3 { font-size: 15px; margin: 12px 0 2px; }
+  .chips span { display: inline-block; background: #eef3ee; color: #2f5d47; border-radius: 4px; padding: 1px 7px; margin: 2px 4px 2px 0; font-size: 12px; }
+  .draft { border-left: 4px solid var(--write); }
+  .score td { padding: 2px 12px 2px 0; font-variant-numeric: tabular-nums; }
+  .reasons { margin: 8px 0 0; padding-left: 18px; color: var(--mute); font-size: 13px; }
+  .toc a { margin-right: 10px; font-size: 13px; }
   @media (max-width: 700px) { .pair { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -58,49 +65,86 @@ const T = /*TRACE*/null;
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pretty = s => { try { return JSON.stringify(typeof s === "string" ? JSON.parse(s) : s, null, 1); } catch { return String(s); } };
-const n = x => x.toLocaleString("en-US");
-const usd = x => "$" + x.toFixed(4);
-const el = html => { const d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; };
+const n = x => (x ?? 0).toLocaleString("en-US");
+const usd = x => "$" + (x ?? 0).toFixed(4);
+const el = html => { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstElementChild; };
+const inTok = u => u.input + u.cache_write + u.cache_read;
 
-// A one-line summary of a tool result, so the page is readable without opening every result.
+// One-line summary of a tool result, so the page reads without opening every result.
 function gist(name, output) {
   let r; try { r = JSON.parse(output); } catch { return ""; }
-  if (r.error) return "error: " + r.error;
+  if (r.error) return "error: " + r.error + (r.problems ? " — " + r.problems.join("; ") : "");
   if (name === "search_mail") {
     const items = [...(r.history?.items || []), ...(r.released_events || [])];
     return `${items.length} hits` + (items.length ? ": " + items.slice(0, 3).map(m => m.from_email).join(", ") + (items.length > 3 ? " …" : "") : "");
   }
   if (name === "read_mail") return (r.envelope?.from_email || "") + " — " + (r.envelope?.subject || "");
+  if (name === "update_notebook") return (r.changed || []).join(" · ");
+  if (name === "draft_email") return `saved draft ${r.id} → ${(r.to || []).join(", ")}`;
   if (r.items) return `${r.items.length} emails`;
   return "";
 }
 
+function callCard(c, label) {
+  const card = el(`<div class="card call" id="call-${label}">
+    <div class="callhead"><span>Model call ${c.n}</span>
+    <span class="sub">${c.seconds}s · stop_reason <code>${esc(c.stop_reason)}</code> · in ${n(inTok(c.usage))} (cache read ${n(c.usage.cache_read)}) · out ${n(c.usage.output)} · ${usd(c.cost)}</span></div></div>`);
+  const results = Object.fromEntries(c.tool_results.map(r => [r.id, r]));
+  for (const b of c.blocks) {
+    if (b.type === "thinking") {
+      card.append(el(`<div class="block thinking"><div class="label">thinking (summary)</div>${b.text ? esc(b.text) : "(no summary returned)"}</div>`));
+    } else if (b.type === "text") {
+      card.append(el(`<div class="block text"><div class="label">text</div>${esc(b.text)}</div>`));
+    } else if (b.type === "tool_use") {
+      const r = results[b.id];
+      card.append(el(`<div class="pair">
+        <div class="block tool"><div class="label">tool_use · ${esc(b.name)}</div><pre>${esc(pretty(b.input))}</pre><code class="sub">${esc(b.id)}</code></div>
+        <div class="block res ${r && r.is_error ? "err" : ""}"><div class="label">tool_result ${r ? "· same id" : "· missing"}</div>
+          ${r ? `<div>${esc(gist(b.name, r.output))}</div><details><summary>full result (${n(r.output.length)} chars)</summary><pre>${esc(pretty(r.output))}</pre></details>` : ""}
+        </div></div>`));
+    } else {
+      card.append(el(`<div class="block text"><div class="label">${esc(b.type)}</div></div>`));
+    }
+  }
+  if (c.tool_results.length) card.append(el(`<div class="note">Our code ran these ${c.tool_results.length} tool${c.tool_results.length > 1 ? "s" : ""} once each and sent the results back as one user message.</div>`));
+  return card;
+}
+
 function render() {
   const app = document.getElementById("app");
-  if (!T) { app.innerHTML = "<p>No trace embedded. Run a script that calls save_trace().</p>"; return; }
+  if (!T) { app.innerHTML = "<p>No trace embedded. Run a script that saves a trace.</p>"; return; }
+  // A step 3 trace has one run and no events: show it as a single event.
+  const single = !T.events;
+  const events = T.events || [{ event: { id: "", subject: "" }, user: T.user, calls: T.calls }];
   const R = T.result, U = R.usage;
-  const totalIn = U.input + U.cache_write + U.cache_read;
 
   app.append(el(`<div>
     <h1>${esc(T.meta.case_id || "Agent run")}</h1>
-    <div class="sub">${esc(T.meta.title || "")} · ${esc(T.model || T.meta.model)} · effort ${esc(T.meta.effort || "")} · saved ${esc(T.meta.saved_at)}</div>
+    <div class="sub">${esc(T.meta.title || "")} · ${esc(T.meta.model)} · effort ${esc(T.meta.effort || "")} · saved ${esc(T.meta.saved_at)}</div>
     <div class="stats">
+      ${T.score ? `<div class="stat"><b>${T.score.total.toFixed(1)}</b><span>score / 100${T.score.gate_passed ? "" : " (gate failed)"}</span></div>` : ""}
+      ${single ? "" : `<div class="stat"><b>${events.length}</b><span>events</span></div>`}
       <div class="stat"><b>${R.model_calls}</b><span>model calls</span></div>
       <div class="stat"><b>${R.tool_calls}</b><span>tool calls</span></div>
-      <div class="stat"><b>${esc(R.stop)}</b><span>stop reason</span></div>
-      <div class="stat"><b>${n(totalIn)}</b><span>input tokens sent</span></div>
-      <div class="stat"><b>${Math.round(100 * U.cache_read / Math.max(totalIn, 1))}%</b><span>of input read from cache</span></div>
+      <div class="stat"><b>${Math.round(100 * U.cache_read / Math.max(inTok(U), 1))}%</b><span>of input read from cache</span></div>
       <div class="stat"><b>${usd(R.cost)}</b><span>total cost</span></div>
     </div></div>`));
 
-  // Token chart: one bar per model call. The bar grows because each call resends the whole conversation.
-  const max = Math.max(...T.calls.map(c => c.usage.input + c.usage.cache_write + c.usage.cache_read + c.usage.output), 1);
+  if (T.score) {
+    const parts = Object.entries(T.score.parts).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${(+v).toFixed(1)}</td></tr>`).join("");
+    app.append(el(`<div><h2>Score (checker)</h2><div class="card score"><table>${parts}</table>
+      <ul class="reasons">${T.score.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div></div>`));
+  }
+
+  // Token chart: one bar per model call, across all events.
+  const all = events.flatMap(e => e.calls.map(c => [e, c]));
+  const max = Math.max(...all.map(([, c]) => inTok(c.usage) + c.usage.output), 1);
   const chart = el(`<div><h2>Tokens per model call</h2><div class="chart"></div></div>`);
   const box = chart.querySelector(".chart");
-  for (const c of T.calls) {
-    const u = c.usage, w = v => (100 * v / max) + "%";
+  for (const [e, c] of all) {
+    const u = c.usage, w = v => (100 * v / max) + "%", label = (e.event.id ? e.event.id + "·" : "call ") + c.n;
     box.append(el(`<div class="row">
-      <div><a href="#call-${c.n}">call ${c.n}</a></div>
+      <div><a href="#call-${esc(label)}">${esc(label)}</a></div>
       <div class="bar" title="cache read ${n(u.cache_read)} · cache write ${n(u.cache_write)} · uncached input ${n(u.input)} · output ${n(u.output)}">
         <div style="width:${w(u.cache_read)};background:var(--read)"></div>
         <div style="width:${w(u.cache_write)};background:var(--write)"></div>
@@ -110,50 +154,44 @@ function render() {
       <div class="num">${usd(c.cost)}</div></div>`));
   }
   box.append(el(`<div class="legend">
-    <span><i style="background:var(--read)"></i>cache read (cheap, seen before)</span>
+    <span><i style="background:var(--read)"></i>cache read (seen before)</span>
     <span><i style="background:var(--write)"></i>cache write (new this call)</span>
     <span><i style="background:var(--input)"></i>uncached input</span>
-    <span><i style="background:var(--out)"></i>output (thinking + text + tool calls)</span></div>`));
-  box.append(el(`<div class="note">Each call resends the whole conversation. The green part is what the API has already seen, billed at a twentieth of the input price. The amber part is what was added since the last call.</div>`));
+    <span><i style="background:var(--out)"></i>output</span></div>`));
+  box.append(el(`<div class="note">Within an event the bars grow: each call resends that event's conversation. ${single ? "" : "At each new event they drop back: a fresh context holds only the system prompt, tools, notebook and the new email."}</div>`));
   app.append(chart);
 
-  // Setup: the parts that are the same on every call.
   app.append(el(`<div><h2>Setup (sent on every call)</h2>
     <div class="card"><details><summary>System prompt</summary><pre>${esc(T.system)}</pre></details>
     <details><summary>${T.tools.length} tools</summary>${T.tools.map(t => `<p><code>${esc(t.name)}</code> — ${esc(t.description)}</p>`).join("")}</details></div></div>`));
 
-  // Timeline.
-  const tl = el(`<div><h2>Timeline</h2></div>`);
-  tl.append(el(`<div class="card user"><div class="label">user · the opening message</div><pre>${esc(T.user)}</pre></div>`));
-  for (const c of T.calls) {
-    tl.append(el(`<div class="arrow">↓ sends ${c.sent_messages} message${c.sent_messages > 1 ? "s" : ""} to the model</div>`));
-    const card = el(`<div class="card call" id="call-${c.n}">
-      <div class="callhead"><span>Model call ${c.n}</span>
-      <span class="sub">${c.seconds}s · stop_reason <code>${esc(c.stop_reason)}</code> · in ${n(c.usage.input + c.usage.cache_write + c.usage.cache_read)} (cache read ${n(c.usage.cache_read)}) · out ${n(c.usage.output)} · ${usd(c.cost)}</span></div></div>`);
-    const results = Object.fromEntries(c.tool_results.map(r => [r.id, r]));
-    for (const b of c.blocks) {
-      if (b.type === "thinking") {
-        card.append(el(b.text ? `<div class="block thinking"><div class="label">thinking (summary)</div>${esc(b.text)}</div>`
-                              : `<div class="block thinking"><div class="label">thinking</div>(no summary returned)</div>`));
-      } else if (b.type === "text") {
-        card.append(el(`<div class="block text"><div class="label">text</div>${esc(b.text)}</div>`));
-      } else if (b.type === "tool_use") {
-        const r = results[b.id];
-        card.append(el(`<div class="pair">
-          <div class="block tool"><div class="label">tool_use · ${esc(b.name)}</div><pre>${esc(pretty(b.input))}</pre><code class="sub">${esc(b.id)}</code></div>
-          <div class="block res ${r && r.is_error ? "err" : ""}"><div class="label">tool_result ${r ? "· same id" : "· missing"}</div>
-            ${r ? `<div>${esc(gist(b.name, r.output))}</div><details><summary>full result (${n(r.output.length)} chars)</summary><pre>${esc(pretty(r.output))}</pre></details>` : ""}
-          </div></div>`));
-      } else {
-        card.append(el(`<div class="block text"><div class="label">${esc(b.type)}</div></div>`));
-      }
+  if (!single) app.append(el(`<div class="toc"><h2>Events</h2>${events.map(e => `<a href="#ev-${esc(e.event.id)}">${esc(e.event.id)}</a>`).join("")}</div>`));
+
+  for (const e of events) {
+    const sec = el(`<div class="event" id="ev-${esc(e.event.id)}"></div>`);
+    if (!single) {
+      sec.append(el(`<h3>${esc(e.event.id)} · ${esc(e.event.from_email)} — ${esc(e.event.subject)}</h3>`));
+      sec.append(el(`<div class="sub">${esc(e.event.date)} · ${e.calls.length} model calls · ${e.tool_calls} tool calls · ${usd(e.cost)} · stop ${esc(e.stop)}</div>`));
     }
-    if (c.tool_results.length) card.append(el(`<div class="note">Our code ran these ${c.tool_results.length} tool${c.tool_results.length > 1 ? "s" : ""} once each and sent the results back as one user message.</div>`));
-    tl.append(card);
+    sec.append(el(`<div class="card user"><details ${single ? "open" : ""}><summary>opening message (notebook + new email)</summary><pre>${esc(e.user)}</pre></details></div>`));
+    for (const c of e.calls) {
+      sec.append(el(`<div class="arrow">↓ sends ${c.sent_messages} message${c.sent_messages > 1 ? "s" : ""}</div>`));
+      sec.append(callCard(c, (e.event.id ? e.event.id + "·" : "call ") + c.n));
+    }
+    if (!single) {
+      sec.append(el(`<div class="card"><div class="label">notebook changes</div>
+        <div class="chips">${e.changes.length ? e.changes.map(x => `<span>${esc(x)}</span>`).join("") : "<i class='sub'>none</i>"}</div>
+        <details><summary>notebook before</summary><pre>${esc(pretty(e.notebook_before))}</pre></details>
+        <details><summary>notebook after</summary><pre>${esc(pretty(e.notebook_after))}</pre></details></div>`));
+      for (const d of e.drafts) {
+        sec.append(el(`<div class="card draft"><div class="label">draft ${esc(d.id)} · from ${esc(d.from)} → ${esc(d.to.join(", "))} · evidence ${esc((d.evidence_ids || []).join(", ") || "none")}</div>
+          <b>${esc(d.subject)}</b><pre>${esc(d.body)}</pre></div>`));
+      }
+      sec.append(el(`<div class="card final"><div class="label">note (complete_event, by code)</div>${esc(e.note)}</div>`));
+    }
+    app.append(sec);
   }
-  tl.append(el(`<div class="arrow">↓ end_turn: the loop stops</div>`));
-  tl.append(el(`<div class="card final"><div class="label">final answer</div>${esc(R.answer)}</div>`));
-  app.append(tl);
+  if (single) app.append(el(`<div class="card final"><div class="label">final answer</div>${esc(R.answer)}</div>`));
 }
 render();
 </script>

@@ -61,6 +61,31 @@ READ_TOOLS = [
     },
 ]
 
+DRAFT_EMAIL = {
+    "name": "draft_email",
+    "description": (
+        "Save an email draft for a colleague to review and send; nothing is sent. Only works "
+        "while the current email is open. Use a short draft_id you choose; drafting again with "
+        "the same draft_id replaces that draft (use this to update a quote). from_email must "
+        "be one of our available sending addresses. evidence_ids are the ids of the emails "
+        "this draft relies on, e.g. the offer a quote is priced from; they must be visible now."
+    ),
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "draft_id": {"type": "string", "description": "e.g. 'rfq-falcon' or 'quote'"},
+            "event_id": {"type": "string", "description": "the id of the email being worked now"},
+            "from_email": {"type": "string"},
+            "to": {"type": "array", "items": {"type": "string"}},
+            "cc": {"type": "array", "items": {"type": "string"}, "default": []},
+            "subject": {"type": "string"},
+            "body": {"type": "string", "description": "the full email text"},
+            "evidence_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+        },
+        "required": ["draft_id", "event_id", "from_email", "to", "subject", "body"],
+    },
+}
+
 
 def run_tool(world: MailboxClient, name: str, args: dict) -> tuple[str, bool]:
     """Run one tool call on the mailbox. Returns (result as JSON text, is_error)."""
@@ -68,6 +93,9 @@ def run_tool(world: MailboxClient, name: str, args: dict) -> tuple[str, bool]:
         "search_mail": lambda a: world.search_mail(a["query"], a.get("limit", 20), a.get("offset", 0)),
         "read_mail": lambda a: world.read_mail(a["email_id"], a.get("offset", 0)),
         "read_thread": lambda a: world.read_thread(a["thread_id"]),
+        "draft_email": lambda a: world.draft_email(
+            a["draft_id"], a["event_id"], a["from_email"], a["to"], a.get("cc", []),
+            a["subject"], a["body"], a.get("evidence_ids", [])),
     }
     if name not in handlers:
         result = {"error": f"Unknown tool {name}"}
