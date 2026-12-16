@@ -1,8 +1,11 @@
-"""One event: build a fresh context, let the agent work, then close the event in code.
+"""One event: build the context, let the agent work, then close the event in code.
 
     notebook + new email ──> fresh messages ──> run_agent (read · draft · update_notebook)
                                                      │
                      notebook after, drafts made <───┘──> complete_event(note)   ← code, not model
+
+Step 9 compares this with the obvious alternative, context="conversation": no notebook, each
+new email is appended to one conversation that holds everything since the first.
 """
 
 from __future__ import annotations
@@ -14,11 +17,14 @@ from quoting.agent.attachments import READ_ATTACHMENT, attachment_lines, handle_
 from quoting.agent.directory import SUPPLIER_DIRECTORY, handle_directory
 from quoting.agent.loop import Result, run_agent
 from quoting.agent.notebook import UPDATE_NOTEBOOK, Notebook, handle_update
-from quoting.agent.prompts import WORK_EVENT
+from quoting.agent.prompts import WORK_EVENT, WORK_EVENT_CONVERSATION
 from quoting.agent.tools import DRAFT_EMAIL, READ_TOOLS
 from quoting.world.client import MailboxClient
 
 EVENT_TOOLS = READ_TOOLS + [READ_ATTACHMENT, SUPPLIER_DIRECTORY, DRAFT_EMAIL, UPDATE_NOTEBOOK]
+# context mode -> (system prompt, tools). The conversation is its own memory: no notebook tool.
+CONTEXTS = {"notebook": (WORK_EVENT, EVENT_TOOLS),
+            "conversation": (WORK_EVENT_CONVERSATION, EVENT_TOOLS[:-1])}
 
 
 @dataclass
@@ -33,22 +39,40 @@ class EventResult:
     result: Result = field(repr=False)
 
 
-def opening_message(me: dict, event: dict, mail: dict, nb: Notebook, attachments: str) -> str:
-    actor = me["actor"]
+def opening_message(me: dict | None, event: dict, mail: dict, nb: Notebook | None,
+                    attachments: str) -> str:
+    """me: who we are (left out when it is already earlier in the conversation).
+    nb: the notebook (left out in conversation mode)."""
+    parts = []
+    if me:
+        actor = me["actor"]
+        parts.append(f"We are {actor['organization']} ({', '.join(actor['owned_mailbox_domains'])}). "
+                     f"Sending addresses: {', '.join(actor['available_senders'])}.")
+    parts.append(f"Now: {event['date']}. Email being worked: {event['id']}.")
+    if nb is not None:
+        parts.append(f"\nNOTEBOOK (your memory of earlier emails)\n{nb.render()}")
+    parts.append(f"\nNEW EMAIL\n{json.dumps(mail, indent=1, ensure_ascii=False)}")
     if attachments:
-        attachments = f"\n\nATTACHMENTS (open with read_attachment)\n{attachments}"
-    return (
-        f"We are {actor['organization']} ({', '.join(actor['owned_mailbox_domains'])}). "
-        f"Sending addresses: {', '.join(actor['available_senders'])}.\n"
-        f"Now: {event['date']}. Email being worked: {event['id']}.\n\n"
-        f"NOTEBOOK (your memory of earlier emails)\n{nb.render()}\n\n"
-        f"NEW EMAIL\n{json.dumps(mail, indent=1, ensure_ascii=False)}{attachments}"
-    )
+        parts.append(f"\nATTACHMENTS (open with read_attachment)\n{attachments}")
+    return "\n".join(parts)
 
 
-def work_event(world: MailboxClient, nb: Notebook, released: dict, *,
-               model: str, effort: str) -> tuple[Notebook, EventResult]:
-    """Work one released event (the reply of next_event). Returns the new notebook."""
+def _answer_dangling_tool_calls(history: list) -> None:
+    """An event that stopped early can end on tool calls with no results, which the API
+    rejects on the next request. Answer them, appending only (never edit the past)."""
+    last = history[-1] if history else None
+    if last and last["role"] == "assistant":
+        ids = [b.id for b in last["content"] if b.type == "tool_use"]
+        if ids:
+            history.append({"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": i, "is_error": True,
+                 "content": "Not run: this email was closed."} for i in ids]})
+
+
+def work_event(world: MailboxClient, nb: Notebook, released: dict, *, model: str, effort: str,
+               history: list | None = None) -> tuple[Notebook, EventResult]:
+    """Work one released event (the reply of next_event). Returns the new notebook.
+    history: the conversation so far, in conversation mode; it grows in place."""
     event = released["event"]
     state = {"nb": nb, "changes": []}
 
@@ -63,10 +87,15 @@ def work_event(world: MailboxClient, nb: Notebook, released: dict, *,
         return json.dumps(result, ensure_ascii=False), is_error
 
     drafts_before = {d["id"]: d for d in world.list_drafts()["items"]}
-    user = opening_message(world.who_am_i(), event, released["current_mail"], nb,
+    conversation = history is not None
+    if conversation:
+        _answer_dangling_tool_calls(history)
+    system, tools = CONTEXTS["conversation" if conversation else "notebook"]
+    user = opening_message(None if history else world.who_am_i(), event,
+                           released["current_mail"], None if conversation else nb,
                            attachment_lines(world, event["id"]))
-    result = run_agent(world, WORK_EVENT, user, EVENT_TOOLS, model=model, effort=effort,
-                       name=f"event {event['id']}",
+    result = run_agent(world, system, user, tools, model=model, effort=effort,
+                       name=f"event {event['id']}", history=history,
                        handlers={"update_notebook": update_notebook,
                                  "supplier_directory": supplier_directory,
                                  "read_attachment": lambda a: handle_read_attachment(world, a)})

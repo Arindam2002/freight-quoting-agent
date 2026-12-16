@@ -27,9 +27,9 @@ def message(stop: str, content: list[dict]) -> BetaMessage:
 
 
 class ScriptedClaude:
-    """Stands in for anthropic.Anthropic. Per event: the first call records the event in the
-    notebook (and on the first event drafts a reply from `sender`); the second ends with a note.
-    Remembers every request it was sent."""
+    """Stands in for anthropic.Anthropic. On each new email it records the email in the notebook
+    (if that tool is offered) and, on the first email, drafts a reply from `sender`; then it ends
+    with a note. Works for both context modes. Remembers every request it was sent."""
 
     requests: list[dict] = []
     sender = ""
@@ -40,17 +40,24 @@ class ScriptedClaude:
 
     def create(self, **kw):
         msgs = kw["messages"]
+        tools = {t["name"] for t in kw["tools"]}
         # Copy what matters now: the loop keeps appending to this same list after we return.
-        ScriptedClaude.requests.append({"system": kw["system"], "n_messages": len(msgs)})
-        event_id = re.search(r"Email being worked: (\S+)\.", msgs[0]["content"]).group(1)
-        if len(msgs) == 1:
-            uses = [{"type": "tool_use", "id": "t1", "name": "update_notebook",
-                     "input": {"add_team_actions": [{"text": f"saw {event_id}", "source": event_id}]}}]
+        ScriptedClaude.requests.append({"system": kw["system"], "n_messages": len(msgs),
+                                        "tools": tools})
+        opening = next(m["content"] for m in reversed(msgs) if isinstance(m["content"], str))
+        event_id = re.search(r"Email being worked: (\S+)\.", opening).group(1)
+        uses = []
+        if isinstance(msgs[-1]["content"], str):              # a new email has just arrived
+            if "update_notebook" in tools:
+                uses.append({"type": "tool_use", "id": f"n-{event_id}", "name": "update_notebook",
+                             "input": {"add_team_actions": [{"text": f"saw {event_id}",
+                                                             "source": event_id}]}})
             if event_id == "e-000":
-                uses.append({"type": "tool_use", "id": "t2", "name": "draft_email", "input": {
+                uses.append({"type": "tool_use", "id": "d-e-000", "name": "draft_email", "input": {
                     "draft_id": "ack", "event_id": event_id, "from_email": self.sender,
                     "to": ["someone@example.com"], "subject": "Re: your request", "body": "On it.",
                     "evidence_ids": [event_id]}})
+        if uses:
             return message("tool_use", uses)
         return message("end_turn", [{"type": "text", "text": f"Worked {event_id}."}])
 

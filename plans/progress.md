@@ -16,7 +16,7 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 | **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
 | **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `9aba1c4` |
 | 8d | Run 1: 60/100. Attachments added (`e97d35b`). **Run 2: 95/100**, see below | |
-| 9 | Experiments: notebook vs growing conversation; Opus vs Sonnet | |
+| 9 | Built: conversation mode + experiment grid (free tests pass). Next: run the grid (yours) | |
 | 10 | README + write-up | |
 
 ## Results so far
@@ -180,6 +180,24 @@ one run's evidence; decide before changing (risk of tuning to this case).
 **Decided (16 Dec): changed.** The prompt now says "...quote anyway, say what is missing, and
 draft the question to whoever can answer it (the supplier or the customer)". Disclose in the
 write-up that the judge's feedback prompted it. Not yet re-run on the real case.
+
+## Step 9: experiments (built, not yet run)
+
+- **Context modes** (`run_case --context notebook|conversation`): `conversation` keeps one message
+  list for the whole case (`run_agent(history=...)` appends to it), no notebook and no
+  `update_notebook` tool; "who we are" is said once. Only the prompt's memory paragraph differs
+  (`prompts.NOTEBOOK_MEMORY` vs `CONVERSATION_MEMORY`). Tool calls left by an email that stopped
+  early get "Not run" results, appended (never edit history).
+- **Grid** (`quoting/scripts/experiment.py`): models × contexts × cases (seeds 7–11 + attachment
+  seed 7) = 24 runs, 4 at a time, ~$12–20. Rows in `<out>/results.jsonl` (score, cost, model
+  calls, peak context = largest single request, seconds), traces in `<out>/traces/`, tables in
+  `<out>/results.md`. Same `--out` resumes; `--plan` and `--report` are free.
+
+```
+uv run python -m quoting.scripts.experiment --plan          # free: list the runs
+uv run python -m quoting.scripts.experiment                 # paid: the whole grid
+uv run python -m quoting.scripts.experiment --report        # free: reprint the tables
+```
 
 ## Open decisions (yours)
 

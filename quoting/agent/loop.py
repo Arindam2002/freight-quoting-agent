@@ -79,8 +79,13 @@ def _block(b) -> dict:
 
 def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *,
               name: str, model: str = DEFAULT_MODEL, effort: str = DEFAULT_EFFORT,
-              max_tool_calls: int = 15, handlers: dict[str, Callable] | None = None) -> Result:
+              max_tool_calls: int = 15, handlers: dict[str, Callable] | None = None,
+              history: list | None = None) -> Result:
     """Run the loop inside one AGENT span. Model calls and tool calls nest under it.
+
+    history: an earlier conversation to continue (the long-conversation mode). `user` is
+    appended to it and the list grows in place, so the caller keeps it for the next email.
+    Without it, every call starts a fresh conversation.
 
     handlers: tools that are not mailbox tools, e.g. {"update_notebook": fn}. Each fn takes
     the tool's input and returns (output, is_error); output is JSON text, or content blocks
@@ -90,7 +95,9 @@ def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *
             Attr.OPENINFERENCE_SPAN_KIND: Kind.AGENT.value,
             Attr.INPUT_VALUE: user,
             "agent.model": model, "agent.effort": effort}) as span:
-        result = _loop(world, system, user, tools, model, effort, max_tool_calls, handlers or {})
+        messages = [] if history is None else history
+        messages.append({"role": "user", "content": user})
+        result = _loop(world, system, messages, tools, model, effort, max_tool_calls, handlers or {})
         span.set_attributes({
             Attr.OUTPUT_VALUE: result.answer,
             "agent.stop": result.stop,
@@ -100,10 +107,9 @@ def run_agent(world: MailboxClient, system: str, user: str, tools: list[dict], *
         return result
 
 
-def _loop(world, system, user, tools, model, effort, max_tool_calls, handlers) -> Result:
+def _loop(world, system, messages, tools, model, effort, max_tool_calls, handlers) -> Result:
     # open_telemetry=False: the SDK has its own spans; Phoenix's instrumentor makes ours.
     client = anthropic.Anthropic(open_telemetry=False)
-    messages: list = [{"role": "user", "content": user}]
     usage, tool_calls = Usage(), 0
     calls: list = []
 

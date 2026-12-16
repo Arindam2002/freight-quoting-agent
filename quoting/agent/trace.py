@@ -27,7 +27,7 @@ def save_case_trace(path: Path, *, run, system: str, tools: list[dict], effort: 
         raw += [{"event": e.event["id"], "call": c["n"], "response": c.get("raw")} for c in r.calls]
     u = run.usage
     trace = {
-        "meta": {"case_id": run.case_id, "model": run.model, "effort": effort,
+        "meta": {"case_id": run.case_id, "model": run.model, "effort": effort, "context": run.context,
                  "saved_at": datetime.now(timezone.utc).isoformat()},
         "system": system,
         "tools": [{"name": t["name"], "description": t["description"]} for t in tools],

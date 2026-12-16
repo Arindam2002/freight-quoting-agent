@@ -1,5 +1,7 @@
-"""The whole case: release each email in turn, work it, carry only the notebook forward.
-Fresh context every event; only the notebook carries over."""
+"""The whole case: release each email in turn and work it.
+
+context="notebook" (ours): fresh context every email; only the notebook carries over.
+context="conversation" (step 9's baseline): one conversation that keeps everything."""
 
 from __future__ import annotations
 
@@ -21,6 +23,7 @@ from quoting.world.fake import FakeWorld
 class CaseRun:
     case_id: str
     model: str
+    context: str = "notebook"
     events: list[EventResult] = field(default_factory=list)
     notebook: Notebook = field(default_factory=Notebook)
     score: Score | None = None
@@ -36,28 +39,33 @@ class CaseRun:
 
 
 def run_events(world: MailboxClient, case_id: str, *, model: str, effort: str,
+               context: str = "notebook",
                on_event: Callable[[EventResult], None] | None = None) -> CaseRun:
     """Work every event the world releases. Knows nothing about answers or scores."""
-    run = CaseRun(case_id, model)
+    if context not in ("notebook", "conversation"):
+        raise ValueError(f"unknown context mode {context!r}")
+    run = CaseRun(case_id, model, context)
+    history = [] if context == "conversation" else None
     while not (released := world.next_event()).get("done"):
         if "error" in released:
             raise RuntimeError(released["error"])
         run.notebook, result = work_event(world, run.notebook, released, model=model,
-                                          effort=effort)
+                                          effort=effort, history=history)
         run.events.append(result)
         if on_event:
             on_event(result)
     return run
 
 
-def run_case(case: dict, *, model: str, effort: str,
+def run_case(case: dict, *, model: str, effort: str, context: str = "notebook",
              on_event: Callable[[EventResult], None] | None = None) -> CaseRun:
     """A synthetic case: FakeWorld, then our checker."""
     world = FakeWorld(case)
     with tracer.start_as_current_span(f"case {case['case_id']}", attributes={
-            Attr.OPENINFERENCE_SPAN_KIND: Kind.CHAIN.value, "case.model": model}) as span:
+            Attr.OPENINFERENCE_SPAN_KIND: Kind.CHAIN.value, "case.model": model,
+            "case.context": context}) as span:
         run = run_events(world, case["case_id"], model=model, effort=effort,
-                         on_event=on_event)
+                         context=context, on_event=on_event)
         # The answer key is read only here, after the agent is done.
         run.score = score(case, Run.from_world(world))
         span.set_attributes({"case.score": run.score.total, "case.cost_usd": round(run.cost, 4),

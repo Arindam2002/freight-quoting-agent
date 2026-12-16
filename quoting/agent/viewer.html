@@ -119,7 +119,7 @@ function render() {
 
   app.append(el(`<div>
     <h1>${esc(T.meta.case_id || "Agent run")}</h1>
-    <div class="sub">${esc(T.meta.title || "")} · ${esc(T.meta.model)} · effort ${esc(T.meta.effort || "")} · saved ${esc(T.meta.saved_at)}</div>
+    <div class="sub">${esc(T.meta.title || "")} · ${esc(T.meta.model)} · effort ${esc(T.meta.effort || "")} · context ${esc(T.meta.context || "notebook")} · saved ${esc(T.meta.saved_at)}</div>
     <div class="stats">
       ${T.score ? `<div class="stat"><b>${T.score.total.toFixed(1)}</b><span>score / 100${T.score.gate_passed ? "" : " (gate failed)"}</span></div>` : ""}
       <div class="stat"><b>${events.length}</b><span>events</span></div>
@@ -157,7 +157,9 @@ function render() {
     <span><i style="background:var(--write)"></i>cache write (new this call)</span>
     <span><i style="background:var(--input)"></i>uncached input</span>
     <span><i style="background:var(--out)"></i>output</span></div>`));
-  box.append(el(`<div class="note">Within an event the bars grow: each call resends that event's conversation. At each new event they drop back: a fresh context holds only the system prompt, tools, notebook and the new email.</div>`));
+  box.append(el(`<div class="note">${T.meta.context === "conversation"
+    ? "One conversation for the whole case: every call resends everything since the first email, so the bars keep growing."
+    : "Within an event the bars grow: each call resends that event's conversation. At each new event they drop back: a fresh context holds only the system prompt, tools, notebook and the new email."}</div>`));
   app.append(chart);
 
   app.append(el(`<div><h2>Setup (sent on every call)</h2>
@@ -170,7 +172,7 @@ function render() {
     const sec = el(`<div class="event" id="ev-${esc(e.event.id)}"></div>`);
     sec.append(el(`<h3>${esc(e.event.id)} · ${esc(e.event.from_email)} — ${esc(e.event.subject)}</h3>`));
     sec.append(el(`<div class="sub">${esc(e.event.date)} · ${e.calls.length} model calls · ${e.tool_calls} tool calls · ${usd(e.cost)} · stop ${esc(e.stop)}</div>`));
-    sec.append(el(`<div class="card user"><details><summary>opening message (notebook + new email)</summary><pre>${esc(e.user)}</pre></details></div>`));
+    sec.append(el(`<div class="card user"><details><summary>opening message</summary><pre>${esc(e.user)}</pre></details></div>`));
     for (const c of e.calls) {
       sec.append(el(`<div class="arrow">↓ sends ${c.sent_messages} message${c.sent_messages > 1 ? "s" : ""}</div>`));
       sec.append(callCard(c, e.event.id + "·" + c.n));
