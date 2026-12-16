@@ -10,13 +10,14 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 
+from quoting.agent.directory import SUPPLIER_DIRECTORY, handle_directory
 from quoting.agent.loop import Result, run_agent
 from quoting.agent.notebook import UPDATE_NOTEBOOK, Notebook, handle_update
 from quoting.agent.prompts import WORK_EVENT
 from quoting.agent.tools import DRAFT_EMAIL, READ_TOOLS
 from quoting.world.client import MailboxClient
 
-EVENT_TOOLS = READ_TOOLS + [DRAFT_EMAIL, UPDATE_NOTEBOOK]
+EVENT_TOOLS = READ_TOOLS + [SUPPLIER_DIRECTORY, DRAFT_EMAIL, UPDATE_NOTEBOOK]
 
 
 @dataclass
@@ -55,12 +56,17 @@ def work_event(world: MailboxClient, nb: Notebook, released: dict, *,
             state["changes"] += json.loads(output)["changed"]
         return output, is_error
 
+    def supplier_directory(args: dict) -> tuple[str, bool]:
+        result, is_error = handle_directory(world, args)
+        return json.dumps(result, ensure_ascii=False), is_error
+
     drafts_before = {d["id"]: d for d in world.list_drafts()["items"]}
     user = opening_message(world.who_am_i(), event, released["current_mail"], nb)
     result = run_agent(world, WORK_EVENT, user, EVENT_TOOLS, model=model, effort=effort,
                        max_tool_calls=max_tool_calls, on_tool=on_tool,
                        name=f"event {event['id']}",
-                       handlers={"update_notebook": update_notebook})
+                       handlers={"update_notebook": update_notebook,
+                                 "supplier_directory": supplier_directory})
 
     drafts = [d for d in world.list_drafts()["items"] if drafts_before.get(d["id"]) != d]
     note = result.answer.strip() or "No note."

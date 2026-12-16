@@ -36,12 +36,13 @@ record what a colleague would need later (facts, suppliers, requests, offers, th
 the id of the email it came from. Change it with update_notebook before you finish.
 
 What each kind of email calls for:
-- A customer asks for a quote: record the shipment and the customer. Find suppliers in our past
-  mail and draft a rate request to each one now, without waiting for colleagues. A good supplier
-  recently quoted this destination by the same mode; check their latest mail in case they stopped
-  serving the region; ocean carriers are not air suppliers. Search is a literal substring match
-  on subject, first line and sender, so use short terms (airport code, city, company) and try
-  several.
+- A customer asks for a quote: record the shipment and the customer. Call supplier_directory with
+  the destination's code, city and country, then draft a rate request now, without waiting for
+  colleagues, to every supplier who has quoted this destination by the same mode and has not told
+  us they stopped serving it (read their latest mail), up to five. Requests are cheap; missing the
+  supplier with the best rate is not. A supplier you only list as a backup has not been asked. In
+  your note, say who you left out and why. Ocean carriers are not air suppliers. search_mail is a
+  literal substring match on subject, first line and sender: use short terms if you need more.
 - A colleague's email: record what they did. Don't repeat a request they already sent.
 - A supplier's offer: record it (rate, minimum, total, currency, validity, terms). If it revises an
   earlier offer, record it as superseding that one. Then draft or update the customer quote at once
