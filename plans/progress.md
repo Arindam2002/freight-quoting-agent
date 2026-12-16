@@ -90,7 +90,11 @@ What Harbor 0.28 needed, found by running it:
 7. **Judge reply parsing.** Their `tests/judge.py` reads `content[0]["text"]`, but the judge
    model (Opus 5.5) always thinks, so block 0 is thinking: `KeyError: 'text'` after a paid
    judge call. `prepare_task` now reads the first text block. Same model, prompt and scoring.
-   Disclose all three rewrites in the write-up.
+8. **Judge reasons kept.** `test.sh` left the judge's review in /tmp, so a run gave scores but no
+   reasons. The copy also saves `REVIEW.json` and `SCORE.json` to `/logs/verifier` (ends up in
+   the trial's `verifier/` folder). Scoring unchanged. Caution: the review is written against
+   the answer key, so read it for *why* points were lost, never to tune prompts to this case.
+   Disclose all four rewrites in the write-up.
 
 Re-score a finished run without rerunning the agent:
 `harbor trials regrade runs/harbor/<job>/<trial> -p external/nidaba-courier-pune-kuwait-harbor -o runs/regrade -y`

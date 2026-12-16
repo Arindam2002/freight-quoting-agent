@@ -1,4 +1,4 @@
-"""Make a runnable copy of Sidecar's task for Harbor 0.28. Three small fixes, nothing else.
+"""Make a runnable copy of Sidecar's task for Harbor 0.28. Four small fixes, nothing else.
 
 1. task.toml writes the MCP bearer token literally in [[environment.mcp_servers]].headers.
    Harbor 0.28 refuses that ("must reference credentials as ${VAR}"), reads the folder as an
@@ -9,6 +9,8 @@
    artifacts in the judge's container at their source path, /run-dir/world.sqlite.
 3. tests/judge.py reads the reply as content[0]["text"]. The judge model (Opus 5.5) always
    thinks, so content[0] is a thinking block. The copy reads the first text block instead.
+4. tests/test.sh leaves the judge's review (its per-item verdicts and reasons) in /tmp, which is
+   thrown away. The copy also saves REVIEW.json and SCORE.json to /logs/verifier.
 
 Server, data, events and the judge's logic are unchanged. The original folder is never modified.
 
@@ -50,7 +52,8 @@ def prepare(task: Path) -> Path:
     script = test_sh.read_text()
     if "cp /artifacts/world.sqlite " not in script:
         raise SystemExit("tests/test.sh no longer copies /artifacts/world.sqlite; check it by hand")
-    test_sh.write_text(script.replace("cp /artifacts/world.sqlite ", "cp /run-dir/world.sqlite "))
+    script = script.replace("cp /artifacts/world.sqlite ", "cp /run-dir/world.sqlite ")
+    test_sh.write_text(script.rstrip("\n") + "\ncp /tmp/REVIEW.json /tmp/SCORE.json /logs/verifier/\n")
 
     judge = copy / "tests" / "judge.py"
     old = '["content"][0]["text"]'
