@@ -38,8 +38,16 @@ def returns_errors(method):
     return wrapper
 
 
+def addresses(emails: list[str]) -> list[dict]:
+    """Their server returns recipients as {"email", "name"} objects, not bare strings."""
+    return [{"email": e, "name": ""} for e in emails]
+
+
 def summary(mail: dict) -> dict:
-    return {key: mail[key] for key in SUMMARY_FIELDS if key in mail}
+    out = {key: mail[key] for key in SUMMARY_FIELDS if key in mail}
+    for key in ("to_emails", "cc_emails"):
+        out[key] = addresses(mail.get(key, []))
+    return out
 
 
 class FakeWorld:
@@ -133,6 +141,7 @@ class FakeWorld:
                         "next_offset": offset + limit if len(hits) > offset + limit else None,
                         "search_fields": ["subject", "snippet", "from_email"]},
             "released_events": released[offset:offset + limit],
+            "released_next_offset": offset + limit if len(released) > offset + limit else None,
         }
 
     @returns_errors
@@ -143,10 +152,13 @@ class FakeWorld:
     def read_thread(self, thread_id: str, limit: int = 20, offset: int = 0) -> dict:
         if not thread_id or not 1 <= limit <= 50 or offset < 0:
             raise ValueError("Use a thread ID, limit 1–50 and nonnegative offset")
-        items = [summary(m) for m in self.history + self._visible_events()
-                 if m.get("thread_id") == thread_id]
-        return {"items": items[offset:offset + limit],
-                "next_offset": offset + limit if len(items) > offset + limit else None}
+        # Their shape: past mail and released events listed separately, each oldest first.
+        old = [summary(m) for m in self.history if m.get("thread_id") == thread_id]
+        new = [summary(e) for e in self._visible_events() if e.get("thread_id") == thread_id]
+        return {"history": {"items": old[offset:offset + limit],
+                            "next_offset": offset + limit if len(old) > offset + limit else None},
+                "released_events": new[offset:offset + limit],
+                "released_next_offset": offset + limit if len(new) > offset + limit else None}
 
     @returns_errors
     def draft_email(self, draft_id: str, event_id: str, from_email: str, to: list[str],
@@ -182,7 +194,8 @@ class FakeWorld:
             raise ValueError("Use a nonnegative character offset and limit 1–8000")
         text = mail.get("body", "")
         envelope = {k: mail[k] for k in ("id", "thread_id", "date", "subject", "from_email",
-                                         "from_name", "to_emails", "cc_emails") if k in mail}
+                                         "from_name") if k in mail}
+        envelope |= {k: addresses(mail.get(k, [])) for k in ("to_emails", "cc_emails")}
         return {"envelope": envelope,
                 "body": {"text": text[offset:offset + limit], "offset": offset,
                          "next_offset": offset + limit if offset + limit < len(text) else None,

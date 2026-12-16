@@ -24,7 +24,8 @@ from collections import Counter
 
 from quoting.world.client import MailboxClient
 
-PAGES_PER_TERM = 3        # 50 results a page
+PAGES_PER_TERM = 20       # 50 results a page: up to 1,000 emails per term
+MAX_SUPPLIERS = 15        # rows shown; the rest are counted
 MAX_TERMS = 8
 LANE_MAILS_SHOWN = 3      # newest lane replies per supplier
 LATEST_SHOWN = 4          # newest distinct emails per supplier
@@ -60,8 +61,10 @@ def _short(m: dict, terms: set[str] | None = None) -> dict:
     return row
 
 
-def _search(world: MailboxClient, query: str, limit: int, pages: int) -> list[dict]:
-    """Every hit for one term, history and released events, deduplicated by id."""
+def _search(world: MailboxClient, query: str, limit: int, pages: int,
+            truncated: list[str] | None = None) -> list[dict]:
+    """Every hit for one term, history and released events, deduplicated by id.
+    If there are more pages than allowed, the term is added to `truncated`."""
     found: dict[str, dict] = {}
     offset = 0
     for _ in range(pages):
@@ -73,6 +76,9 @@ def _search(world: MailboxClient, query: str, limit: int, pages: int) -> list[di
         offset = r["history"]["next_offset"]
         if offset is None:
             break
+    else:
+        if truncated is not None:
+            truncated.append(query)
     return list(found.values())
 
 
@@ -87,8 +93,9 @@ def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str
     # 1. every mail that mentions the lane, and which terms it matched
     mails: dict[str, dict] = {}
     matched: dict[str, set[str]] = {}
+    truncated: list[str] = []
     for term in terms:
-        for m in _search(world, term, limit=50, pages=PAGES_PER_TERM):
+        for m in _search(world, term, limit=50, pages=PAGES_PER_TERM, truncated=truncated):
             mails[m["id"]] = m
             matched.setdefault(m["id"], set()).add(term)
 
@@ -97,7 +104,9 @@ def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str
 
     def started_by(thread_id: str) -> str:
         if thread_id not in starter:
-            items = world.read_thread(thread_id, limit=1).get("items") or []
+            r = world.read_thread(thread_id, limit=1)
+            # Oldest first: past mail comes before anything released during the replay.
+            items = (r.get("history") or {}).get("items") or r.get("released_events") or []
             starter[thread_id] = items[0]["from_email"].lower() if items else ""
         return starter[thread_id]
 
@@ -119,8 +128,12 @@ def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str
     for sender in suppliers:
         others.pop(sender, None)
 
-    # 4. each supplier's latest distinct emails, so notices like "closing our desk" show up
-    for row in suppliers.values():
+    # 4. rank, keep the top rows, and fetch each shown supplier's latest distinct emails,
+    #    so notices like "closing our desk" show up
+    ranked = sorted(suppliers.values(),
+                    key=lambda r: r["newest_lane_replies"][0]["date"], reverse=True)
+    shown = ranked[:MAX_SUPPLIERS]
+    for row in shown:
         seen, latest = set(), []
         for m in sorted(_search(world, row["email"], limit=20, pages=1),
                         key=lambda m: m["date"], reverse=True):
@@ -132,12 +145,12 @@ def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str
                 break
         row["latest_distinct_mail"] = latest
 
-    ranked = sorted(suppliers.values(),
-                    key=lambda r: r["newest_lane_replies"][0]["date"], reverse=True)
     return {
         "terms": terms,
-        "suppliers": ranked,
-        "other_senders": [{"email": e, "mails": n} for e, n in others.most_common()],
+        "suppliers": shown,
+        "more_suppliers_not_shown": len(ranked) - len(shown),
+        "terms_with_more_mail_than_read": truncated,
+        "other_senders": [{"email": e, "mails": n} for e, n in others.most_common(MAX_SUPPLIERS)],
         "how_built": ("suppliers = outside senders who replied in a thread our staff started "
                       "that mentions a term. Whether they still serve the lane is your call: "
                       "read latest_distinct_mail."),

@@ -140,3 +140,19 @@ def test_every_call_is_audited(world):
     world.next_event()
     world.read_mail("e-002")
     assert [a["tool"] for a in world.audit] == ["next_event", "read_mail"]
+
+
+# ---- same shapes as their server (checked against it with quoting.scripts.check_server) ----
+
+def test_recipients_are_email_name_objects(world):
+    item = world.search_mail("airlinkcargo")["history"]["items"][0]
+    assert item["to_emails"] == [{"email": "pricing@demofwd.in", "name": ""}]
+    assert world.read_mail("h-001")["envelope"]["to_emails"][0]["email"] == "pricing@demofwd.in"
+
+
+def test_thread_lists_history_and_released_mail_separately(world):
+    world.next_event()
+    thread_id = world.read_mail("e-001")["envelope"]["thread_id"]
+    result = world.read_thread(thread_id)
+    assert set(result) == {"history", "released_events", "released_next_offset"}
+    assert [e["id"] for e in result["released_events"]] == ["e-001"]

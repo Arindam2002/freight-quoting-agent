@@ -86,3 +86,23 @@ def test_tool_is_offered_to_the_agent_with_a_clean_schema():
     tool = next(t for t in EVENT_TOOLS if t["name"] == "supplier_directory")
     assert tool["input_schema"]["required"] == ["terms"]
     json.dumps(tool)
+
+
+def test_a_term_with_more_mail_than_the_cap_is_reported(monkeypatch):
+    import quoting.agent.directory as directory
+    monkeypatch.setattr(directory, "PAGES_PER_TERM", 1)          # 50 emails per term
+    world = FakeWorld(air_revision(7))
+    world.next_event()
+    result = build_directory(world, ["kestrelcargo", "Dubai"], OURS)
+    assert result["terms_with_more_mail_than_read"] == ["kestrelcargo"]
+
+
+def test_only_the_top_rows_are_shown_and_the_rest_counted(monkeypatch):
+    import quoting.agent.directory as directory
+    world = FakeWorld(air_revision(8))
+    world.next_event()
+    everyone = build_directory(world, ["DOH", "Doha"], OURS)["suppliers"]
+    monkeypatch.setattr(directory, "MAX_SUPPLIERS", 2)
+    result = build_directory(world, ["DOH", "Doha"], OURS)
+    assert [s["email"] for s in result["suppliers"]] == [s["email"] for s in everyone[:2]]
+    assert result["more_suppliers_not_shown"] == len(everyone) - 2
