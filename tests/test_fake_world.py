@@ -1,5 +1,10 @@
-"""Prove each FakeWorld rule holds before any AI touches it."""
+"""Prove each FakeWorld rule holds before any AI touches it.
 
+Every test runs twice: on FakeWorld directly, and through MCP (McpWorld -> local MCP
+server -> FakeWorld). Same answers both ways means McpWorld adds nothing and loses nothing.
+"""
+
+import json
 from pathlib import Path
 
 import pytest
@@ -10,9 +15,12 @@ from quoting.world.fake import FakeWorld
 TINY = Path(__file__).parent.parent / "quoting" / "cases" / "tiny.json"
 
 
-@pytest.fixture
-def world() -> FakeWorld:
-    return FakeWorld.from_file(TINY)
+@pytest.fixture(params=["direct", "mcp"])
+def world(request):
+    case = json.loads(TINY.read_text())
+    if request.param == "direct":
+        return FakeWorld(case)
+    return request.getfixturevalue("connect")(case)
 
 
 def draft_args(**overrides) -> dict:

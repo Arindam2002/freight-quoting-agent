@@ -2,7 +2,8 @@
   "case_id": "tiny",
   "note": "Smallest possible case: 2 history emails and 3 events. Used only by the FakeWorld tests.",
   "actor": {
-    "company": "Demo Forwarding Pvt Ltd",
+    "organization": "Demo Forwarding Pvt Ltd",
+    "owned_mailbox_domains": ["demofwd.in"],
     "available_senders": ["pricing@demofwd.in", "ops@demofwd.in"]
   },
   "history_cutoff": "2026-08-01T09:00:00+00:00",

@@ -66,7 +66,7 @@ def amounts(text: str) -> list[float]:
 def score(case: dict, run: Run) -> Score:
     ans = case["answer"]
     position = {e["id"]: i for i, e in enumerate(case["events"])}
-    own_domain = case["actor"]["domain"]
+    own_domain = case["actor"]["owned_mailbox_domains"][0]
     reasons: list[str] = []
     parts: dict[str, float] = {}
 

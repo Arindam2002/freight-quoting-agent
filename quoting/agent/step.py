@@ -35,7 +35,7 @@ class EventResult:
 def opening_message(me: dict, event: dict, mail: dict, nb: Notebook) -> str:
     actor = me["actor"]
     return (
-        f"We are {actor['company']} ({actor['domain']}). "
+        f"We are {actor['organization']} ({', '.join(actor['owned_mailbox_domains'])}). "
         f"Sending addresses: {', '.join(actor['available_senders'])}.\n"
         f"Now: {event['date']}. Email being worked: {event['id']}.\n\n"
         f"NOTEBOOK (your memory of earlier emails)\n{nb.render()}\n\n"

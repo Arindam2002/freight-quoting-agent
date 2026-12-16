@@ -37,7 +37,7 @@ def perfect_actions(case: dict, **quote_overrides) -> dict:
                        f"all-in for {a['chargeable_kg']:g} kg chargeable, valid 5 days."),
                  evidence_ids=[first, a["correct_offer_event"]])
     quote.update(quote_overrides)
-    follow = dict(from_email=neha, to=[f"ops@{case['actor']['domain']}"], cc=[],
+    follow = dict(from_email=neha, to=[f"ops@{case['actor']['owned_mailbox_domains'][0]}"], cc=[],
                   subject="Pickup", body="Customer approved, please arrange pickup.",
                   evidence_ids=a["follow_up_events"])
     return {first: rfqs, a["quote_events"][0]: [quote], a["follow_up_events"][0]: [follow]}
@@ -97,7 +97,7 @@ def test_emailing_decoys_costs_points(case):
 
 
 def test_wrong_desk_costs_10(case):
-    actions = perfect_actions(case, from_email=f"accounts@{case['actor']['domain']}")
+    actions = perfect_actions(case, from_email=f"accounts@{case['actor']['owned_mailbox_domains'][0]}")
     assert score(case, replay(case, actions)).total == 90
 
 

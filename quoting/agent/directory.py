@@ -147,7 +147,7 @@ def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str
 def handle_directory(world: MailboxClient, args: dict) -> tuple[dict, bool]:
     """Tool entry point. Returns (result, is_error)."""
     actor = world.who_am_i()["actor"]
-    domains = {actor["domain"].lower()} | {a.rsplit("@", 1)[-1].lower()
+    domains = {d.lower() for d in actor["owned_mailbox_domains"]} | {a.rsplit("@", 1)[-1].lower()
                                            for a in actor["available_senders"]}
     try:
         return build_directory(world, args.get("terms") or [], domains), False

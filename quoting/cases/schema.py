@@ -30,8 +30,9 @@ class Mail(_Strict):
 
 
 class Actor(_Strict):
-    company: str
-    domain: str
+    """Same field names as the real who_am_i: organization, owned_mailbox_domains."""
+    organization: str
+    owned_mailbox_domains: list[str]
     available_senders: list[str]
 
 
