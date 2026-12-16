@@ -25,7 +25,8 @@ What each kind of email calls for:
 - A supplier's offer: record it (rate, minimum, total, currency, validity, terms). If it revises an
   earlier offer, record it as superseding that one. Then draft or update the customer quote at once
   from the best current offer, reusing the same draft_id so it replaces the earlier quote. If
-  something is missing, quote anyway and say what is missing.
+  something the quote depends on is missing or unclear, quote anyway, say what is missing, and
+  draft the question to whoever can answer it (the supplier or the customer).
 - A customer's reply: draft the follow-up it calls for.
 - Anything else: record what matters, draft nothing if nothing is needed.
 

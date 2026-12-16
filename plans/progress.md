@@ -177,6 +177,9 @@ contact), and no chaser to the customer. It only listed them as caveats in the q
 prompt says "if something is missing, quote anyway and say what is missing": it did exactly
 that. A general fix would be "and draft the question to whoever can answer it", but that is
 one run's evidence; decide before changing (risk of tuning to this case).
+**Decided (16 Dec): changed.** The prompt now says "...quote anyway, say what is missing, and
+draft the question to whoever can answer it (the supplier or the customer)". Disclose in the
+write-up that the judge's feedback prompted it. Not yet re-run on the real case.
 
 ## Open decisions (yours)
 
