@@ -19,12 +19,15 @@ from quoting.agent.loop import Result, run_agent
 from quoting.agent.notebook import UPDATE_NOTEBOOK, Notebook, handle_update
 from quoting.agent.prompts import WORK_EVENT, WORK_EVENT_CONVERSATION
 from quoting.agent.tools import DRAFT_EMAIL, READ_TOOLS
+from quoting.agent.weight import CHARGEABLE_WEIGHT, handle_chargeable_weight
 from quoting.world.client import MailboxClient
 
-EVENT_TOOLS = READ_TOOLS + [READ_ATTACHMENT, SUPPLIER_DIRECTORY, DRAFT_EMAIL, UPDATE_NOTEBOOK]
+EVENT_TOOLS = READ_TOOLS + [READ_ATTACHMENT, SUPPLIER_DIRECTORY, CHARGEABLE_WEIGHT, DRAFT_EMAIL,
+                            UPDATE_NOTEBOOK]
 # context mode -> (system prompt, tools). The conversation is its own memory: no notebook tool.
 CONTEXTS = {"notebook": (WORK_EVENT, EVENT_TOOLS),
-            "conversation": (WORK_EVENT_CONVERSATION, EVENT_TOOLS[:-1])}
+            "conversation": (WORK_EVENT_CONVERSATION,
+                             [t for t in EVENT_TOOLS if t is not UPDATE_NOTEBOOK])}
 
 
 @dataclass
@@ -83,6 +86,8 @@ def work_event(world: MailboxClient, nb: Notebook, released: dict, *, model: str
         return output, is_error
 
     def supplier_directory(args: dict) -> tuple[str, bool]:
+        # handle_directory returns a dict (check_server and run_real's dry run print it); the
+        # loop needs JSON text, like the other handlers.
         result, is_error = handle_directory(world, args)
         return json.dumps(result, ensure_ascii=False), is_error
 
@@ -91,14 +96,18 @@ def work_event(world: MailboxClient, nb: Notebook, released: dict, *, model: str
     if conversation:
         _answer_dangling_tool_calls(history)
     system, tools = CONTEXTS["conversation" if conversation else "notebook"]
-    user = opening_message(None if history else world.who_am_i(), event,
+    # "Who we are" goes in the first message of a conversation: every email in notebook mode
+    # (history is None), only the first one in conversation mode (history is still empty).
+    first_turn = not history
+    user = opening_message(world.who_am_i() if first_turn else None, event,
                            released["current_mail"], None if conversation else nb,
                            attachment_lines(world, event["id"]))
     result = run_agent(world, system, user, tools, model=model, effort=effort,
                        name=f"event {event['id']}", history=history,
                        handlers={"update_notebook": update_notebook,
                                  "supplier_directory": supplier_directory,
-                                 "read_attachment": lambda a: handle_read_attachment(world, a)})
+                                 "read_attachment": lambda a: handle_read_attachment(world, a),
+                                 "chargeable_weight": handle_chargeable_weight})
 
     drafts = [d for d in world.list_drafts()["items"] if drafts_before.get(d["id"]) != d]
     note = result.answer.strip() or "No note."

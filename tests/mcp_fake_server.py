@@ -1,7 +1,7 @@
 """A local MCP server in front of FakeWorld, for tests: no Docker, no network beyond localhost.
 
 It copies the outside of Sidecar's forwarder_bench server: the same tool names and
-arguments, streamable HTTP at /mcp, and a bearer token. Behind it is our FakeWorld, so a
+arguments, streamable HTTP at /mcp, and a bearer token. Behind it is FakeWorld, so a
 test can run the very same calls directly and through MCP and expect the same answers.
 
     McpWorld ──HTTP──> uvicorn (thread) ──> FastMCP tools ──> holder.world (a FakeWorld)
@@ -73,7 +73,7 @@ def make_server(holder: Holder) -> FastMCP:
 
     @mcp.tool()
     def get_document(document_id: str) -> dict:
-        """Like theirs: a download link and a hash, not the bytes."""
+        """Like LogiBench: a download link and a hash, not the bytes."""
         got = w().download_document(document_id)
         if "error" in got:
             return got
@@ -91,12 +91,14 @@ async def _respond(send, status: int, body: bytes) -> None:
 
 
 def require_token(app, holder: Holder):
-    """ASGI wrapper: refuse requests without the bearer token, like their server. Document
-    links need no token (theirs are signed instead) and serve the FakeWorld's bytes."""
+    """ASGI wrapper: refuse requests without the bearer token, like the LogiBench server.
+    Document links need no token (LogiBench signs them instead) and serve the FakeWorld's bytes."""
     async def guarded(scope, receive, send):
         if scope["type"] == "http" and scope["path"].startswith("/documents/"):
             got = holder.world.download_document(scope["path"].removeprefix("/documents/"))
-            return await _respond(send, 404, b"") if "error" in got else await _respond(send, 200, got["data"])
+            if "error" in got:
+                return await _respond(send, 404, b"")
+            return await _respond(send, 200, got["data"])
         if scope["type"] == "http":
             auth = dict(scope["headers"]).get(b"authorization", b"").decode()
             if auth != f"Bearer {TOKEN}":

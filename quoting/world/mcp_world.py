@@ -2,12 +2,12 @@
 
 The agent code doesn't change: run_events(world, ...) gets an McpWorld instead of a FakeWorld.
 
-    our sync agent code ──> McpWorld.search_mail(...)          plain method call, blocks
+    sync agent code ──────> McpWorld.search_mail(...)          plain method call, blocks
                               └─ portal.call(...)               hop onto a background event loop
                                    └─ ClientSession.call_tool   MCP over streamable HTTP
-                                        └─ their server ──> {"history": ...} or {"error": ...}
+                                        └─ LogiBench server ──> {"history": ...} or {"error": ...}
 
-Why the background loop: the official mcp client is async-only, while our loop and driver
+Why the background loop: the official mcp client is async-only, while the loop and driver
 are ordinary synchronous code. An anyio "blocking portal" runs one event loop in a thread
 and lets sync code call into it. The MCP session is opened once and reused for every call.
 
@@ -29,7 +29,7 @@ from mcp.client.streamable_http import streamable_http_client
 
 @asynccontextmanager
 async def _open_session(url: str, headers: dict[str, str], timeout: float):
-    # Their server can hold a response open while it works, hence the long read timeout.
+    # The LogiBench server can hold a response open while it works, hence the long read timeout.
     async with httpx.AsyncClient(headers=headers, follow_redirects=True,
                                  timeout=httpx.Timeout(timeout, read=300)) as http:
         async with streamable_http_client(url, http_client=http) as (read, write, _):
@@ -88,7 +88,7 @@ class McpWorld:
         self.audit.append({"tool": tool, "args": (), "kwargs": arguments, "result": result})
         return result
 
-    # ---- the MailboxClient methods: same names and arguments as their server ----
+    # ---- the MailboxClient methods: same names and arguments as the LogiBench server ----
 
     def who_am_i(self) -> dict:
         return self._call("who_am_i")

@@ -1,6 +1,6 @@
 """The mailbox contract the agent talks to.
 
-The agent never knows whether it is talking to our FakeWorld (synthetic cases,
+The agent never knows whether it is talking to FakeWorld (generated cases,
 free, for development) or to Sidecar's real `forwarder_bench` MCP server
 (the LogiBench task). Both implement this Protocol, so the agent code is the
 same in both places.
@@ -15,7 +15,7 @@ from typing import Protocol
 
 class MailboxClient(Protocol):
     def who_am_i(self) -> dict:
-        """Who we are (company, sending accounts) and the current business clock."""
+        """Who the agent works for (company, sending accounts) and the current business clock."""
         ...
 
     def next_event(self) -> dict:

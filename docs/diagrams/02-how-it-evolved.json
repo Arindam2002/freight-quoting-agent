@@ -1,0 +1,584 @@
+[
+ {
+  "type": "text",
+  "id": "t",
+  "x": 440,
+  "y": 0,
+  "text": "2. How the project evolved",
+  "fontSize": 32
+ },
+ {
+  "type": "text",
+  "id": "r1",
+  "x": 0,
+  "y": 70,
+  "text": "BUILD LOCALLY (free, generated test cases)",
+  "fontSize": 22,
+  "strokeColor": "#15803d"
+ },
+ {
+  "type": "rectangle",
+  "id": "s0",
+  "x": 0,
+  "y": 110,
+  "width": 300,
+  "height": 150,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "Steps 0-3\nFakeWorld, case generator,\nchecker, agent loop,\nPhoenix tracing",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "s4",
+  "x": 370,
+  "y": 110,
+  "width": 300,
+  "height": 150,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "Steps 4-6\nnotebook + driver:\nfresh context per email;\ntraces and cost",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "s7",
+  "x": 740,
+  "y": 110,
+  "width": 340,
+  "height": 150,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "Step 7: iterate\ntest case seed 8 scored 73\n(skipped 'old' suppliers)\n-> supplier_directory -> 100",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a1",
+  "x": 300,
+  "y": 185,
+  "width": 70,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    70,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "s0",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "s4",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a2",
+  "x": 670,
+  "y": 185,
+  "width": 70,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    70,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "s4",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "s7",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "text",
+  "id": "r2",
+  "x": 0,
+  "y": 330,
+  "text": "CONNECT TO SIDECAR'S LOGIBENCH TASK (its MCP server, Harbor, its judge)",
+  "fontSize": 22,
+  "strokeColor": "#1e40af"
+ },
+ {
+  "type": "rectangle",
+  "id": "s8a",
+  "x": 0,
+  "y": 370,
+  "width": 300,
+  "height": 150,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "8a: McpWorld\nsame interface, an MCP\nclient to the LogiBench server",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "s8b",
+  "x": 370,
+  "y": 370,
+  "width": 300,
+  "height": 150,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "8b: shape check\nFakeWorld now returns the\nsame shapes as LogiBench",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "s8c",
+  "x": 740,
+  "y": 370,
+  "width": 340,
+  "height": 150,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "8c: Harbor adapter\n+ prepare_task (4 fixes to\na local copy of the task)\nfree dry runs",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a4",
+  "x": 300,
+  "y": 445,
+  "width": 70,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    70,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "s8a",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "s8b",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a5",
+  "x": 670,
+  "y": 445,
+  "width": 70,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    70,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "s8b",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "s8c",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "text",
+  "id": "r3",
+  "x": 0,
+  "y": 590,
+  "text": "REAL RUNS ON THE LOGIBENCH TASK, AND WHAT EACH ONE SHOWED",
+  "fontSize": 22,
+  "strokeColor": "#b45309"
+ },
+ {
+  "type": "rectangle",
+  "id": "run1",
+  "x": 0,
+  "y": 630,
+  "width": 300,
+  "height": 160,
+  "backgroundColor": "#ffc9c9",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#ef4444",
+  "label": {
+   "text": "Real run 1: 60/100\nsuppliers 0/40: the\ndestination was only in\nthe attached PDFs",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "att",
+  "x": 370,
+  "y": 630,
+  "width": 300,
+  "height": 160,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "+ attachments\nlisted in code;\nread_attachment returns\nPDF / image blocks",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "run2",
+  "x": 740,
+  "y": 630,
+  "width": 340,
+  "height": 160,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#22c55e",
+  "label": {
+   "text": "Real run 2: 95/100\nsuppliers 40/40\nlost 5: drafted no\nfollow-up questions",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "pr",
+  "x": 1150,
+  "y": 630,
+  "width": 300,
+  "height": 160,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "+ prompt line:\n'draft the question to\nwhoever can answer it'",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a7",
+  "x": 300,
+  "y": 710,
+  "width": 70,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    70,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "run1",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "att",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a8",
+  "x": 670,
+  "y": 710,
+  "width": 70,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    70,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "att",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "run2",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a9",
+  "x": 1080,
+  "y": 710,
+  "width": 70,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    70,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "run2",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "pr",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "text",
+  "id": "r4",
+  "x": 0,
+  "y": 860,
+  "text": "STEP 9: EXPERIMENTS (24 runs on generated test cases, $8.53)",
+  "fontSize": 22,
+  "strokeColor": "#6d28d9"
+ },
+ {
+  "type": "rectangle",
+  "id": "x1",
+  "x": 0,
+  "y": 900,
+  "width": 480,
+  "height": 150,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#8b5cf6",
+  "label": {
+   "text": "Notebook vs one long conversation\nsame Opus score (100); the conversation\ncost half, on these small cases",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "x2",
+  "x": 540,
+  "y": 900,
+  "width": 480,
+  "height": 150,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#8b5cf6",
+  "label": {
+   "text": "Opus vs Sonnet\nSonnet ~2.5x cheaper, but it\ncounts pieces twice in volume\nweight (2 of its 12 runs)",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "seed",
+  "x": 1150,
+  "y": 95,
+  "width": 320,
+  "height": 180,
+  "backgroundColor": "#f1f3f5",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#868e96",
+  "strokeStyle": "dashed",
+  "label": {
+   "text": "What's a 'seed'?\nThe case generator takes a\nnumber and builds one test\ncase from it. Seeds 7-11 =\n5 different, repeatable cases.",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "text",
+  "id": "r5",
+  "x": 0,
+  "y": 1110,
+  "text": "AFTER THE EXPERIMENTS",
+  "fontSize": 22,
+  "strokeColor": "#15803d"
+ },
+ {
+  "type": "rectangle",
+  "id": "wt",
+  "x": 0,
+  "y": 1150,
+  "width": 480,
+  "height": 150,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#22c55e",
+  "label": {
+   "text": "chargeable_weight tool\ncode does the volume-weight maths\nSonnet: 2 misses -> 0,\nall 12 Sonnet runs score 100",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "run3",
+  "x": 540,
+  "y": 1150,
+  "width": 480,
+  "height": 150,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#22c55e",
+  "label": {
+   "text": "Real run 3: 95/100\ntool + prompt line; now asks the\nsupplier its open questions, still\nno chaser to the customer",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a10",
+  "x": 480,
+  "y": 1225,
+  "width": 60,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "wt",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "run3",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ }
+]

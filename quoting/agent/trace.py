@@ -22,9 +22,9 @@ def save_case_trace(path: Path, *, run, system: str, tools: list[dict], effort: 
             "drafts": e.drafts, "notebook_before": e.notebook_before,
             "notebook_after": e.notebook_after, "stop": r.stop, "tool_calls": r.tool_calls,
             "cost": r.usage.cost(run.model),
-            "calls": [{k: v for k, v in c.items() if k != "raw"} for c in r.calls],
+            "calls": [{k: v for k, v in c.items() if k != "raw"} for c in r.records],
         })
-        raw += [{"event": e.event["id"], "call": c["n"], "response": c.get("raw")} for c in r.calls]
+        raw += [{"event": e.event["id"], "call": c["n"], "response": c["raw"]} for c in r.records]
     u = run.usage
     trace = {
         "meta": {"case_id": run.case_id, "model": run.model, "effort": effort, "context": run.context,
@@ -32,7 +32,7 @@ def save_case_trace(path: Path, *, run, system: str, tools: list[dict], effort: 
         "system": system,
         "tools": [{"name": t["name"], "description": t["description"]} for t in tools],
         "events": events,
-        "score": None if run.score is None else {        # real runs: their judge scores later
+        "score": None if run.score is None else {        # LogiBench runs: its judge scores later
             "total": run.score.total, "gate_passed": run.score.gate_passed,
             "parts": run.score.parts, "reasons": run.score.reasons},
         "result": {"tool_calls": sum(e.result.tool_calls for e in run.events),

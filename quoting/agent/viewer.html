@@ -83,6 +83,7 @@ function gist(name, output) {
   if (name === "draft_email") return `saved draft ${r.id} → ${(r.to || []).join(", ")}`;
   if (name === "read_thread") return `${(r.history?.items || []).length + (r.released_events || []).length} emails in thread`;
   if (name === "supplier_directory") return `${r.suppliers.length} suppliers`;
+  if (name === "chargeable_weight") return `chargeable ${r.chargeable_kg} kg (volume ${r.volume_kg} kg, gross ${r.gross_kg} kg)`;
   if (name === "read_attachment") return r.map(b => b.source ? `${b.source.media_type}, ${b.source.data}` : b.text).join(" · ");
   return "";
 }
@@ -119,7 +120,7 @@ function render() {
 
   app.append(el(`<div>
     <h1>${esc(T.meta.case_id || "Agent run")}</h1>
-    <div class="sub">${esc(T.meta.title || "")} · ${esc(T.meta.model)} · effort ${esc(T.meta.effort || "")} · context ${esc(T.meta.context || "notebook")} · saved ${esc(T.meta.saved_at)}</div>
+    <div class="sub">${esc(T.meta.model)} · effort ${esc(T.meta.effort || "")} · context ${esc(T.meta.context || "notebook")} · saved ${esc(T.meta.saved_at)}</div>
     <div class="stats">
       ${T.score ? `<div class="stat"><b>${T.score.total.toFixed(1)}</b><span>score / 100${T.score.gate_passed ? "" : " (gate failed)"}</span></div>` : ""}
       <div class="stat"><b>${events.length}</b><span>events</span></div>

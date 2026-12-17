@@ -1,7 +1,7 @@
 """Run the agent on a forwarder_bench MCP server: the real case. No answer key, no checker.
 
-Inside Harbor's container this is started by quoting/harbor/agent.py. It can also run on your
-Mac against their server started locally (see plans/progress.md).
+Inside Harbor's container this is started by quoting/harbor/agent.py. It can also run on the
+host against the LogiBench server started locally (see plans/progress.md).
 
     python -m quoting.scripts.run_real --out /logs/agent [--dry-run]
         MCP_URL, MCP_HEADERS (JSON) and ANTHROPIC_API_KEY come from the environment.
@@ -28,7 +28,7 @@ from pathlib import Path
 from quoting.agent.attachments import KINDS
 from quoting.agent.directory import handle_directory
 from quoting.agent.driver import run_events, show_event
-from quoting.agent.loop import DEFAULT_EFFORT, DEFAULT_MODEL
+from quoting.agent.loop import DEFAULT_EFFORT, DEFAULT_MODEL, PRICES
 from quoting.agent.prompts import WORK_EVENT
 from quoting.agent.step import EVENT_TOOLS
 from quoting.agent.trace import save_case_trace
@@ -65,7 +65,7 @@ def summary(run, me: dict, seconds: float) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=os.environ.get("MCP_URL"))
-    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--model", default=DEFAULT_MODEL, choices=list(PRICES))
     ap.add_argument("--effort", default=DEFAULT_EFFORT)
     ap.add_argument("--out", default="traces/real")
     ap.add_argument("--instruction-file", help="the task brief, to check our identity against")

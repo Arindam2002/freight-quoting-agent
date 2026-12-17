@@ -59,7 +59,7 @@ def run_events(world: MailboxClient, case_id: str, *, model: str, effort: str,
 
 def run_case(case: dict, *, model: str, effort: str, context: str = "notebook",
              on_event: Callable[[EventResult], None] | None = None) -> CaseRun:
-    """A synthetic case: FakeWorld, then our checker."""
+    """A generated case: FakeWorld, then the local checker."""
     world = FakeWorld(case)
     with tracer.start_as_current_span(f"case {case['case_id']}", attributes={
             Attr.OPENINFERENCE_SPAN_KIND: Kind.CHAIN.value, "case.model": model,

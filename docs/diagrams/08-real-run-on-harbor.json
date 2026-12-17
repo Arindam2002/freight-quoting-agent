@@ -1,0 +1,651 @@
+[
+ {
+  "type": "text",
+  "id": "t",
+  "x": 330,
+  "y": 0,
+  "text": "8. The real run: Harbor, containers, and the LogiBench judge",
+  "fontSize": 32
+ },
+ {
+  "type": "text",
+  "id": "st",
+  "x": 330,
+  "y": 48,
+  "text": "one command on the Mac; everything else happens in Docker. Teal = stored data.",
+  "fontSize": 18,
+  "strokeColor": "#757575"
+ },
+ {
+  "type": "rectangle",
+  "id": "mac",
+  "x": 0,
+  "y": 110,
+  "width": 420,
+  "height": 420,
+  "backgroundColor": "#e9ecef",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#757575",
+  "strokeWidth": 1,
+  "opacity": 60
+ },
+ {
+  "type": "text",
+  "id": "mact",
+  "x": 20,
+  "y": 120,
+  "text": "HOST MACHINE",
+  "fontSize": 22
+ },
+ {
+  "type": "rectangle",
+  "id": "prep",
+  "x": 20,
+  "y": 165,
+  "width": 380,
+  "height": 160,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "prepare_task.py: copy the task to\n<task>-harbor with 4 fixes:\ntoken as ${VAR} | judge input path |\njudge reads the text block |\nsave the judge's review",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "cmd",
+  "x": 20,
+  "y": 350,
+  "width": 380,
+  "height": 160,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "harbor run -p <task>-harbor\n-a quoting.harbor.agent:FreightAgent\n--env-file harbor.env\n(ANTHROPIC_API_KEY exported)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a0",
+  "x": 210,
+  "y": 325,
+  "width": 0,
+  "height": 25,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    25
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "prep",
+   "fixedPoint": [
+    0.5,
+    1
+   ]
+  },
+  "endBinding": {
+   "elementId": "cmd",
+   "fixedPoint": [
+    0.5,
+    0
+   ]
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "dz",
+  "x": 500,
+  "y": 110,
+  "width": 1240,
+  "height": 560,
+  "backgroundColor": "#dbe4ff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#4a9eed",
+  "strokeWidth": 1,
+  "opacity": 35
+ },
+ {
+  "type": "text",
+  "id": "dzt",
+  "x": 520,
+  "y": 120,
+  "text": "DOCKER: the agent phase",
+  "fontSize": 22,
+  "strokeColor": "#1e40af"
+ },
+ {
+  "type": "rectangle",
+  "id": "main",
+  "x": 520,
+  "y": 165,
+  "width": 560,
+  "height": 300,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#8b5cf6",
+  "label": {
+   "text": "'main' container: THE AGENT\nsetup(): uv export -> exact versions,\nupload quoting/ to /opt/freight, pip install\nrun(): python -m quoting.scripts.run_real\n  env: MCP_URL, MCP_HEADERS (bearer token),\n  ANTHROPIC_API_KEY\nnotebook mode, Opus 5.5, effort medium",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a1",
+  "x": 400,
+  "y": 430,
+  "width": 120,
+  "height": -115,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    120,
+    -115
+   ]
+  ],
+  "endArrowhead": "arrow"
+ },
+ {
+  "type": "rectangle",
+  "id": "api",
+  "x": 520,
+  "y": 500,
+  "width": 260,
+  "height": 130,
+  "backgroundColor": "#ffd8a8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "Anthropic API\n(model calls,\n~$1.50 per run)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a2",
+  "x": 650,
+  "y": 465,
+  "width": 0,
+  "height": 35,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    35
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startArrowhead": "arrow"
+ },
+ {
+  "type": "rectangle",
+  "id": "logs",
+  "x": 820,
+  "y": 500,
+  "width": 260,
+  "height": 150,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "/logs/agent\nrun.log, case.html/json,\nsummary.md, usage.json\n-> copied to runs/",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a3",
+  "x": 950,
+  "y": 465,
+  "width": 0,
+  "height": 35,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    35
+   ]
+  ],
+  "endArrowhead": "arrow"
+ },
+ {
+  "type": "rectangle",
+  "id": "world",
+  "x": 1160,
+  "y": 165,
+  "width": 560,
+  "height": 220,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#4a9eed",
+  "label": {
+   "text": "'forwarder-world' container: LOGIBENCH SERVER\nMCP at :8000/mcp + /documents/ downloads\ntime lock, literal search, draft rules\nwrites every call and draft to\n/run-dir/world.sqlite",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a4",
+  "x": 1080,
+  "y": 275,
+  "width": 80,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    80,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "main",
+   "fixedPoint": [
+    1,
+    0.37
+   ]
+  },
+  "endBinding": {
+   "elementId": "world",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  },
+  "label": {
+   "text": "MCP",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "db",
+  "x": 1160,
+  "y": 420,
+  "width": 270,
+  "height": 130,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "history-db\n(Postgres: the\nde-identified mailbox)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "docs",
+  "x": 1450,
+  "y": 420,
+  "width": 270,
+  "height": 130,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "documents/\n10 attachments\n(3 PDF, 7 images)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a5",
+  "x": 1295,
+  "y": 385,
+  "width": 0,
+  "height": 35,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    35
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startArrowhead": "arrow"
+ },
+ {
+  "type": "arrow",
+  "id": "a6",
+  "x": 1585,
+  "y": 385,
+  "width": 0,
+  "height": 35,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    35
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startArrowhead": "arrow"
+ },
+ {
+  "type": "rectangle",
+  "id": "sq",
+  "x": 1160,
+  "y": 580,
+  "width": 560,
+  "height": 70,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "artifact: /run-dir/world.sqlite (drafts + audit)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "vz",
+  "x": 500,
+  "y": 730,
+  "width": 1240,
+  "height": 300,
+  "backgroundColor": "#ffe8cc",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "strokeWidth": 1,
+  "opacity": 50
+ },
+ {
+  "type": "text",
+  "id": "vzt",
+  "x": 520,
+  "y": 740,
+  "text": "DOCKER: the verifier phase (a separate container, after the agent is done)",
+  "fontSize": 22,
+  "strokeColor": "#9a3412"
+ },
+ {
+  "type": "rectangle",
+  "id": "v1",
+  "x": 520,
+  "y": 800,
+  "width": 260,
+  "height": 120,
+  "backgroundColor": "#ffd8a8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "make_packet.py\nworld.sqlite ->\nPACKET.json",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "v2",
+  "x": 830,
+  "y": 800,
+  "width": 300,
+  "height": 120,
+  "backgroundColor": "#ffd8a8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "judge.py: Opus reads\nbrief + ANSWER KEY +\npacket -> REVIEW.json",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "v3",
+  "x": 1180,
+  "y": 800,
+  "width": 250,
+  "height": 120,
+  "backgroundColor": "#ffd8a8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "score.py\n-> SCORE.json\n-> reward.json",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "v4",
+  "x": 1470,
+  "y": 800,
+  "width": 250,
+  "height": 120,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "runs/.../verifier/\nreward, REVIEW,\nSCORE, test-stdout",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "b1",
+  "x": 780,
+  "y": 860,
+  "width": 50,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    50,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "v1",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "v2",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "b2",
+  "x": 1130,
+  "y": 860,
+  "width": 50,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    50,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "v2",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "v3",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "b3",
+  "x": 1430,
+  "y": 860,
+  "width": 40,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    40,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "v3",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "v4",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "b0",
+  "x": 1440,
+  "y": 650,
+  "width": -790,
+  "height": 150,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    40
+   ],
+   [
+    -790,
+    40
+   ],
+   [
+    -790,
+    150
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "strokeStyle": "dashed",
+  "strokeColor": "#9a3412"
+ },
+ {
+  "type": "text",
+  "id": "nk",
+  "x": 520,
+  "y": 950,
+  "text": "The answer key (contract.json) is never opened. Dry run = same command with dry_run=true: no model calls, free.",
+  "fontSize": 18,
+  "strokeColor": "#b91c1c"
+ },
+ {
+  "type": "rectangle",
+  "id": "rg",
+  "x": 20,
+  "y": 800,
+  "width": 380,
+  "height": 140,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "harbor trials regrade\nre-runs ONLY the judge\non a finished trial",
+   "fontSize": 18
+  }
+ }
+]

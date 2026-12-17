@@ -1,15 +1,15 @@
-"""Harbor adapter: run our agent inside the task's container, against their MCP server.
+"""Harbor adapter: run the agent inside the task's container, against the LogiBench MCP server.
 
-Harbor imports this class on your Mac (in Harbor's own Python, so only Harbor and the standard
+Harbor imports this class on the host (in Harbor's own Python, so only Harbor and the standard
 library may be imported here). It then calls:
 
     setup(env)  copy quoting/ into the `main` container and pip install the exact runtime
                 versions from uv.lock (a newer mcp release changed its client API)
     run(...)    start quoting.scripts.run_real in the container, with the MCP server details
-                Harbor read from task.toml ([[environment.mcp_servers]]) and our API key
-    then        Harbor runs their judge in a separate container (unless verification is off)
+                Harbor read from task.toml ([[environment.mcp_servers]]) and the API key
+    then        Harbor runs the LogiBench judge in a separate container (unless verification is off)
 
-Everything run_real writes to /logs/agent appears on your Mac in the trial's agent/ folder.
+Everything run_real writes to /logs/agent appears on the host in the trial's agent/ folder.
 
     uv run python -m quoting.harbor.prepare_task      # once: Harbor-0.28 copy of the task
     PYTHONPATH=. harbor run -p external/nidaba-courier-pune-kuwait-harbor \\
@@ -109,7 +109,7 @@ class FreightAgent(BaseAgent):
         result = await environment.exec(command, env=env, timeout_sec=3500)
         if result.return_code != 0:
             tail = await environment.exec(f"tail -c 3000 {out}/run.log")
-            raise RuntimeError(f"our agent failed (exit {result.return_code}):\n{tail.stdout}")
+            raise RuntimeError(f"the agent failed (exit {result.return_code}):\n{tail.stdout}")
         usage = await environment.exec(f"cat {out}/usage.json")
         if usage.return_code == 0:
             u = json.loads(usage.stdout)

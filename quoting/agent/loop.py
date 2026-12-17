@@ -63,7 +63,7 @@ class Result:
     stop: str                      # end_turn, max_tokens, refusal, step_limit
     tool_calls: int
     usage: Usage
-    calls: list = field(repr=False, default_factory=list)   # one record per model call, for traces
+    records: list = field(repr=False, default_factory=list)  # one per model call, for traces
 
 
 def _block(b) -> dict:
@@ -111,7 +111,7 @@ def _loop(world, system, messages, tools, model, effort, max_tool_calls, handler
     # open_telemetry=False: the SDK has its own spans; Phoenix's instrumentor makes ours.
     client = anthropic.Anthropic(open_telemetry=False)
     usage, tool_calls = Usage(), 0
-    calls: list = []
+    records: list = []
 
     while True:
         started = time.time()
@@ -144,14 +144,14 @@ def _loop(world, system, messages, tools, model, effort, max_tool_calls, handler
             "raw": {"request_id": getattr(response, "_request_id", None), **response.model_dump(mode="json")},
         }
         record["cost"] = Usage(1, **record["usage"]).cost(model)
-        calls.append(record)
+        records.append(record)
 
         # Keep Claude's whole turn, thinking blocks included, exactly as returned.
         messages.append({"role": "assistant", "content": response.content})
         text = "".join(b.text for b in response.content if b.type == "text")
 
         if response.stop_reason != "tool_use":          # end_turn, max_tokens, refusal, ...
-            return Result(text, str(response.stop_reason), tool_calls, usage, calls)
+            return Result(text, str(response.stop_reason), tool_calls, usage, records)
 
         # Every tool_use block must get a tool_result with the same id, errors included.
         results = []
@@ -170,9 +170,10 @@ def _loop(world, system, messages, tools, model, effort, max_tool_calls, handler
         messages.append({"role": "user", "content": results})
 
         # Past the budget every tool call returns an error, so the model should answer on
-        # its next turn. If it keeps asking anyway, stop: a hard cap on model calls.
-        if usage.calls > max_tool_calls + 3:
-            return Result(text, "step_limit", tool_calls, usage, calls)
+        # its next turn. If it keeps asking anyway, stop: a backstop on model calls.
+        max_model_calls = max_tool_calls + 3
+        if usage.calls > max_model_calls:
+            return Result(text, "step_limit", tool_calls, usage, records)
 
 
 def loggable(output: str | list[dict]) -> str:

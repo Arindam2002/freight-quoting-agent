@@ -1,0 +1,465 @@
+[
+ {
+  "type": "text",
+  "id": "t",
+  "x": 300,
+  "y": 0,
+  "text": "7. Tools: what the model sees, and what runs behind each",
+  "fontSize": 32
+ },
+ {
+  "type": "text",
+  "id": "st",
+  "x": 300,
+  "y": 48,
+  "text": "split: code does the sweeping, counting and plumbing; the model makes the judgement calls",
+  "fontSize": 18,
+  "strokeColor": "#757575"
+ },
+ {
+  "type": "rectangle",
+  "id": "mz",
+  "x": 0,
+  "y": 110,
+  "width": 420,
+  "height": 930,
+  "backgroundColor": "#e5dbff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#8b5cf6",
+  "strokeWidth": 1,
+  "opacity": 40
+ },
+ {
+  "type": "text",
+  "id": "mzt",
+  "x": 20,
+  "y": 120,
+  "text": "8 tools the MODEL can call",
+  "fontSize": 22,
+  "strokeColor": "#6d28d9"
+ },
+ {
+  "type": "rectangle",
+  "id": "t1",
+  "x": 20,
+  "y": 170,
+  "width": 380,
+  "height": 70,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "search_mail(query)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "t2",
+  "x": 20,
+  "y": 260,
+  "width": 380,
+  "height": 70,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "read_mail(id, offset)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "t3",
+  "x": 20,
+  "y": 350,
+  "width": 380,
+  "height": 70,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "read_thread(thread_id)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "t4",
+  "x": 20,
+  "y": 440,
+  "width": 380,
+  "height": 70,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "label": {
+   "text": "draft_email(...)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "t5",
+  "x": 20,
+  "y": 550,
+  "width": 380,
+  "height": 70,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "supplier_directory(terms)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "t6",
+  "x": 20,
+  "y": 685,
+  "width": 380,
+  "height": 70,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "read_attachment(document_id)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "t7",
+  "x": 20,
+  "y": 800,
+  "width": 380,
+  "height": 70,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#22c55e",
+  "label": {
+   "text": "update_notebook(edit)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "srv",
+  "x": 560,
+  "y": 170,
+  "width": 460,
+  "height": 340,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#4a9eed",
+  "label": {
+   "text": "LOGIBENCH MCP SERVER (forwarder_bench)\nsame-named tools, passed straight through\n(tools.py run_tool)\n\nsearch: literal substring of subject,\nfirst line, sender; 50 per page\nread: 4000-char pages\ndraft: saved to world.sqlite,\nnever sent",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a1",
+  "x": 400,
+  "y": 340,
+  "width": 160,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    160,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "label": {
+   "text": "MCP over HTTP",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "dir",
+  "x": 560,
+  "y": 550,
+  "width": 760,
+  "height": 100,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "directory.py (code): search each term (up to 1,000 mails), read_thread:\nwho started it? the desk asked + the company replied = a SUPPLIER row,\nplus each supplier's latest mails (has a desk closed?)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a2",
+  "x": 400,
+  "y": 585,
+  "width": 160,
+  "height": 10,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    160,
+    10
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "t5",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "dir",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "text",
+  "id": "dirn",
+  "x": 1340,
+  "y": 560,
+  "text": "one call instead of ~13;\nthe model only judges\na ~10-row table",
+  "fontSize": 18,
+  "strokeColor": "#b45309"
+ },
+ {
+  "type": "rectangle",
+  "id": "att",
+  "x": 560,
+  "y": 670,
+  "width": 760,
+  "height": 100,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "attachments.py (code): get_document -> private link + sha256\n-> download -> check the hash -> PDF 'document' block or\n'image' block, which Claude reads natively",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a3",
+  "x": 400,
+  "y": 720,
+  "width": 160,
+  "height": 10,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    160,
+    10
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "t6",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "att",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "nb",
+  "x": 560,
+  "y": 800,
+  "width": 760,
+  "height": 70,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#22c55e",
+  "label": {
+   "text": "notebook.py (local only): validated edit of the in-memory notebook. No server call.",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a4",
+  "x": 400,
+  "y": 835,
+  "width": 160,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    160,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "t7",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "nb",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "code",
+  "x": 1100,
+  "y": 170,
+  "width": 420,
+  "height": 340,
+  "backgroundColor": "#e9ecef",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#757575",
+  "label": {
+   "text": "server tools ONLY PYTHON calls\n(never offered to the model)\n\nwho_am_i: identity, senders\nnext_event: release an email\ncomplete_event: close it\nlist_drafts: what changed\nlist_documents: attachments\nget_document: download link",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "t8",
+  "x": 20,
+  "y": 900,
+  "width": 380,
+  "height": 70,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "chargeable_weight(packages,\ngross_kg, divisor)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "wt",
+  "x": 560,
+  "y": 890,
+  "width": 760,
+  "height": 90,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "weight.py (code): count \u00d7 L\u00d7W\u00d7H per carton size, \u00f7 divisor = volume kg;\nthe greater of gross and volume, rounded up to a whole kg; returns the working",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a5",
+  "x": 400,
+  "y": 935,
+  "width": 160,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    160,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "t8",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "wt",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "text",
+  "id": "wtn",
+  "x": 1340,
+  "y": 900,
+  "text": "the model picks the\ndivisor; code multiplies\n(Sonnet's slip, step 9)",
+  "fontSize": 18,
+  "strokeColor": "#b45309"
+ }
+]

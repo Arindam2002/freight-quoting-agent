@@ -1,18 +1,18 @@
 """FakeWorld: a local copy of the rules of Sidecar's `forwarder_bench` server.
 
 It replays a case file one email at a time and enforces the same rules as
-their world.py, so scores we get in development mean the same thing as scores
-on the real task:
+LogiBench's world.py, so development scores mean the same thing as scores on the
+real task:
 
 1. Time lock. Only history (mail before the cutoff) and events already
    released are visible. Anything later reads as "Message unavailable".
 2. Literal search. A case-insensitive substring match on subject, snippet and
    sender only, never on the body.
-3. Drafts only for the current, still-open event, only from our own sending
-   accounts, and citing only emails we can already see.
+3. Drafts only for the current, still-open event, only from the company's own
+   sending accounts, and citing only emails already visible.
 
-Simplification: their server also shows an event that arrives within one
-second of the current one. We ignore that here; it matters little for the
+Simplification: the LogiBench server also shows an event that arrives within
+one second of the current one. FakeWorld ignores that; it matters little for the
 synthetic cases.
 """
 
@@ -25,7 +25,7 @@ SUMMARY_FIELDS = ("id", "thread_id", "date", "subject", "from_email", "from_name
 
 
 def returns_errors(method):
-    """Turn a ValueError into {"error": ...}, the way their server's `call` does."""
+    """Turn a ValueError into {"error": ...}, the way the LogiBench server's `call` does."""
     @functools.wraps(method)
     def wrapper(self, *args, **kwargs):
         try:
@@ -38,7 +38,7 @@ def returns_errors(method):
 
 
 def addresses(emails: list[str]) -> list[dict]:
-    """Their server returns recipients as {"email", "name"} objects, not bare strings."""
+    """The LogiBench server returns recipients as {"email", "name"} objects, not bare strings."""
     return [{"email": e, "name": ""} for e in emails]
 
 
@@ -129,7 +129,7 @@ class FakeWorld:
             return any(needle in str(mail.get(f, "")).casefold()
                        for f in ("subject", "snippet", "from_email"))
 
-        # History is newest first, like their SQL (ORDER BY date DESC).
+        # History is newest first, like LogiBench's SQL (ORDER BY date DESC).
         hits = [summary(m) for m in reversed(self.history) if matches(m)]
         released = [summary(e) for e in self._visible_events() if matches(e)]
         return {
@@ -148,7 +148,7 @@ class FakeWorld:
     def read_thread(self, thread_id: str, limit: int = 20, offset: int = 0) -> dict:
         if not thread_id or not 1 <= limit <= 50 or offset < 0:
             raise ValueError("Use a thread ID, limit 1–50 and nonnegative offset")
-        # Their shape: past mail and released events listed separately, each oldest first.
+        # LogiBench's shape: past mail and released events listed separately, each oldest first.
         old = [summary(m) for m in self.history if m.get("thread_id") == thread_id]
         new = [summary(e) for e in self._visible_events() if e.get("thread_id") == thread_id]
         return {"history": {"items": old[offset:offset + limit],
@@ -174,7 +174,7 @@ class FakeWorld:
         draft = {"id": draft_id, "event_id": event_id, "status": "draft",
                  "from": from_email, "to": to, "cc": cc,
                  "subject": subject, "body": body, "evidence_ids": evidence_ids}
-        self.drafts[draft_id] = draft      # same ID again = overwrite, like theirs
+        self.drafts[draft_id] = draft      # same ID again = overwrite, as on LogiBench
         return draft
 
     @returns_errors
@@ -203,7 +203,7 @@ class FakeWorld:
 
     @staticmethod
     def _page(mail: dict, offset: int, limit: int) -> dict:
-        """Same shape as their readable_page: an envelope plus a slice of the body."""
+        """Same shape as LogiBench's readable_page: an envelope plus a slice of the body."""
         if offset < 0 or not 1 <= limit <= 8000:
             raise ValueError("Use a nonnegative character offset and limit 1–8000")
         text = mail.get("body", "")

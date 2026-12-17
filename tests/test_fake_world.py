@@ -12,7 +12,7 @@ import pytest
 from quoting.world.client import MailboxClient
 from quoting.world.fake import FakeWorld
 
-TINY = Path(__file__).parent.parent / "quoting" / "cases" / "tiny.json"
+TINY = Path(__file__).parent / "fixtures" / "tiny.json"
 
 
 @pytest.fixture(params=["direct", "mcp"])
@@ -24,8 +24,8 @@ def world(request):
 
 
 def draft_args(**overrides) -> dict:
-    args = dict(draft_id="d1", event_id="e-001", from_email="pricing@demofwd.in",
-                to=["rates@airlinkcargo.ae"], cc=[], subject="Rate request PNQ-KWI",
+    args = dict(draft_id="d1", event_id="e-001", from_email="pricing@demofwd.example",
+                to=["rates@airlinkcargo.example"], cc=[], subject="Rate request PNQ-KWI",
                 body="Please quote 80kg PNQ-KWI.", evidence_ids=["e-001"])
     return {**args, **overrides}
 
@@ -142,12 +142,12 @@ def test_every_call_is_audited(world):
     assert [a["tool"] for a in world.audit] == ["next_event", "read_mail"]
 
 
-# ---- same shapes as their server (checked against it with quoting.scripts.check_server) ----
+# ---- same shapes as the LogiBench server (checked against it with quoting.scripts.check_server) ----
 
 def test_recipients_are_email_name_objects(world):
     item = world.search_mail("airlinkcargo")["history"]["items"][0]
-    assert item["to_emails"] == [{"email": "pricing@demofwd.in", "name": ""}]
-    assert world.read_mail("h-001")["envelope"]["to_emails"][0]["email"] == "pricing@demofwd.in"
+    assert item["to_emails"] == [{"email": "pricing@demofwd.example", "name": ""}]
+    assert world.read_mail("h-001")["envelope"]["to_emails"][0]["email"] == "pricing@demofwd.example"
 
 
 def test_thread_lists_history_and_released_mail_separately(world):

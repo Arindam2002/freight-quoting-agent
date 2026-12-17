@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>freight-agents: how it works</title>
+<link rel="stylesheet" href="https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/index.css">
+<style>
+  html, body, #app { height: 100%; margin: 0; }
+  #nav { position: fixed; z-index: 10; bottom: 12px; left: 50%; transform: translateX(-50%);
+         display: flex; gap: 6px; font: 14px system-ui; }
+  #nav button { padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+  #nav button.on { background: #1e1e1e; color: #fff; }
+</style>
+<script>window.EXCALIDRAW_ASSET_PATH = "https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/";</script>
+<script type="importmap">
+{"imports": {
+  "react": "https://esm.sh/react@19.0.0",
+  "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime",
+  "react-dom": "https://esm.sh/react-dom@19.0.0",
+  "react-dom/client": "https://esm.sh/react-dom@19.0.0/client"
+}}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="nav"></div>
+<script type="module">
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { Excalidraw, convertToExcalidrawElements } from "https://esm.sh/@excalidraw/excalidraw@0.18.0?external=react,react-dom";
+
+const DIAGRAMS = /*DIAGRAMS*/[];
+const nav = document.getElementById("nav");
+const root = createRoot(document.getElementById("app"));
+let api = null;
+
+// Text boxes are sized when converted, so the fonts must be loaded first. Excalidraw
+// registers the fonts only once mounted, hence loading it here rather than at page load.
+async function show(i) {
+  await Promise.all(["Excalifont", "Cascadia"].map(f => document.fonts.load(`20px ${f}`))).catch(() => {});
+  const skeleton = DIAGRAMS[i].elements
+    .filter(e => !["cameraUpdate", "delete"].includes(e.type))
+    // Labels default to dark text: a coloured border colour is hard to read on its own fill.
+    .map(e => e.label ? { ...e, label: { strokeColor: "#1e1e1e", ...e.label } } : e);
+  const elements = convertToExcalidrawElements(skeleton, { regenerateIds: false });
+  api.updateScene({ elements });
+  api.scrollToContent(elements, { fitToViewport: true, viewportZoomFactor: 0.85 });
+  [...nav.children].forEach((b, j) => b.classList.toggle("on", j === i));
+  location.hash = String(i + 1);
+}
+
+DIAGRAMS.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.textContent = d.name.replace(/^\d+-/, `${i + 1}. `).replaceAll("-", " ");
+  b.onclick = () => show(i);
+  nav.append(b);
+});
+
+root.render(React.createElement(Excalidraw, {
+  excalidrawAPI: a => { api = a; window.excalidrawAPI = a;
+    setTimeout(() => show(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1)), 50); },
+  initialData: { appState: { viewBackgroundColor: "#ffffff" } },
+}));
+</script>
+</body>
+</html>

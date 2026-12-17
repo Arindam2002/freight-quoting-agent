@@ -1,0 +1,448 @@
+[
+ {
+  "type": "text",
+  "id": "t",
+  "x": 330,
+  "y": 0,
+  "text": "6. The notebook: the agent's only memory (notebook.py)",
+  "fontSize": 32
+ },
+ {
+  "type": "text",
+  "id": "st",
+  "x": 330,
+  "y": 48,
+  "text": "a typed Python object (pydantic). Every entry carries source = the email id it came from.",
+  "fontSize": 18,
+  "strokeColor": "#757575"
+ },
+ {
+  "type": "rectangle",
+  "id": "nbz",
+  "x": 0,
+  "y": 110,
+  "width": 900,
+  "height": 620,
+  "backgroundColor": "#d3f9d8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#22c55e",
+  "strokeWidth": 1,
+  "opacity": 40
+ },
+ {
+  "type": "text",
+  "id": "nbt",
+  "x": 20,
+  "y": 120,
+  "text": "Notebook",
+  "fontSize": 24,
+  "strokeColor": "#15803d"
+ },
+ {
+  "type": "rectangle",
+  "id": "f1",
+  "x": 20,
+  "y": 170,
+  "width": 420,
+  "height": 170,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "shipment\norigin, destination, mode,\ngross_kg, chargeable_kg, pieces,\ndimensions, commodity,\nready_date, terms, sources",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "f2",
+  "x": 460,
+  "y": 170,
+  "width": 420,
+  "height": 80,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "customer: company, email, name",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "f3",
+  "x": 460,
+  "y": 260,
+  "width": 420,
+  "height": 80,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "suppliers[]: company, email,\nwhy (the evidence in one line)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "f4",
+  "x": 20,
+  "y": 360,
+  "width": 420,
+  "height": 80,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "requests[]: to, event_id, draft_id\n(rate requests the agent drafted)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "f5",
+  "x": 460,
+  "y": 360,
+  "width": 420,
+  "height": 170,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "offers[]: id, supplier, rate/kg,\nmin_kg, total, currency,\nvalid_until, terms, supersedes,\nstatus: current | superseded",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "f6",
+  "x": 20,
+  "y": 460,
+  "width": 420,
+  "height": 70,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "quote: draft_id, offer_id, buy, sell",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "f7",
+  "x": 20,
+  "y": 550,
+  "width": 420,
+  "height": 80,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "team_actions[]: what colleagues did\n('Neha asked Falcon for a rate')",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "f8",
+  "x": 460,
+  "y": 550,
+  "width": 420,
+  "height": 80,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "open_questions[]",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "text",
+  "id": "rule",
+  "x": 20,
+  "y": 655,
+  "text": "Rules in code: the quote must cite a CURRENT offer; a revised offer marks the old one superseded.",
+  "fontSize": 18,
+  "strokeColor": "#15803d"
+ },
+ {
+  "type": "rectangle",
+  "id": "m",
+  "x": 1000,
+  "y": 110,
+  "width": 420,
+  "height": 130,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#8b5cf6",
+  "label": {
+   "text": "the model calls\nupdate_notebook(edit)\nonly what changed",
+   "fontSize": 20
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "ed",
+  "x": 1000,
+  "y": 290,
+  "width": 420,
+  "height": 170,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "NotebookEdit\nshipment patch, customer,\nadd_/drop_suppliers, add_requests,\nadd_offers, mark_offers, quote,\nadd_team_actions, open_questions",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a1",
+  "x": 1210,
+  "y": 240,
+  "width": 0,
+  "height": 50,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    50
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "m",
+   "fixedPoint": [
+    0.5,
+    1
+   ]
+  },
+  "endBinding": {
+   "elementId": "ed",
+   "fixedPoint": [
+    0.5,
+    0
+   ]
+  }
+ },
+ {
+  "type": "diamond",
+  "id": "v",
+  "x": 1070,
+  "y": 500,
+  "width": 280,
+  "height": 150,
+  "backgroundColor": "#ffd8a8",
+  "fillStyle": "solid",
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "handle_update\nvalid?",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a2",
+  "x": 1210,
+  "y": 460,
+  "width": 0,
+  "height": 40,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    40
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "ed",
+   "fixedPoint": [
+    0.5,
+    1
+   ]
+  },
+  "endBinding": {
+   "elementId": "v",
+   "fixedPoint": [
+    0.5,
+    0
+   ]
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a3",
+  "x": 1070,
+  "y": 575,
+  "width": -170,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    -170,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "label": {
+   "text": "yes: new notebook",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "err",
+  "x": 1460,
+  "y": 510,
+  "width": 280,
+  "height": 130,
+  "backgroundColor": "#ffc9c9",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#ef4444",
+  "label": {
+   "text": "no: nothing changes\n(all or nothing); the\nerror goes back to the\nmodel, which fixes it",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a4",
+  "x": 1350,
+  "y": 575,
+  "width": 110,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    110,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "v",
+   "fixedPoint": [
+    1,
+    0.5
+   ]
+  },
+  "endBinding": {
+   "elementId": "err",
+   "fixedPoint": [
+    0,
+    0.5
+   ]
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "r",
+  "x": 0,
+  "y": 800,
+  "width": 900,
+  "height": 200,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "render() turns it into text for the NEXT email's opening message:\nSHIPMENT Pune (PNQ) -> Kuwait (KWI), air, 7 pcs, 112 kg ... [e-000]\nSUPPLIER Falcon <imran@...>: quoted PNQ-KWI air in July [e-000]\nOFFER o2 Skyline 2.52/kg min 45 total 282.24 current [e-005]\nQUOTE draft quote from o2: buy 282.24, sell 324.58 [e-006]",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a5",
+  "x": 450,
+  "y": 730,
+  "width": 0,
+  "height": 70,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    70
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startBinding": {
+   "elementId": "nbz",
+   "fixedPoint": [
+    0.5,
+    1
+   ]
+  },
+  "endBinding": {
+   "elementId": "r",
+   "fixedPoint": [
+    0.5,
+    0
+   ]
+  }
+ },
+ {
+  "type": "text",
+  "id": "why",
+  "x": 1000,
+  "y": 820,
+  "text": "Why a notebook: each email starts a FRESH\nconversation (small, cheap per call), yet\nnothing important is forgotten.\nStep 9 tests whether that pays off.",
+  "fontSize": 20,
+  "strokeColor": "#374151"
+ }
+]

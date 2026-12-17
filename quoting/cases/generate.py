@@ -174,7 +174,8 @@ def noise(b: Builder, when: datetime) -> None:
     elif kind == "invoice":
         sup = rng.choice(SUPPLIER_POOL)
         p = Person(sup[2], person_email(sup[2], sup[1]), sup[0])
-        b.mail(when, p, [ACCOUNTS.email], f"Invoice INV-{rng.randint(1000, 9999)} for job KC/{rng.randint(100, 999)}",
+        subject = f"Invoice INV-{rng.randint(1000, 9999)} for job KC/{rng.randint(100, 999)}"
+        b.mail(when, p, [ACCOUNTS.email], subject,
                "Dear Accounts,\nPlease find our invoice attached, due in 30 days." + sign(p), t)
     elif kind == "booking":
         awb = f"{rng.randint(100, 999)}-{rng.randint(10000000, 99999999)}"

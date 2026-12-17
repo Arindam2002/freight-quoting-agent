@@ -1,4 +1,5 @@
-"""Score one run of the agent on one case, out of 100, the way LogiBench does.
+"""Score one run of the agent on one case, out of 100: plain rules that approximate the
+LogiBench rubric.
 
     Supplier recall   40   asked the right suppliers, in time, without emailing decoys
     Price and terms   25   quote built on the right offer, sensible sell price, terms stated
@@ -8,8 +9,8 @@
 
     Gate: no quote to the customer, with a price, at the right moment -> total 0.
 
-Their judge is an LLM reading the drafts. Ours is plain rules: free, instant, and the
-same answer every time, which is what we want while iterating. The cost is that it
+The LogiBench judge is an LLM reading the drafts. This checker is plain rules: free,
+instant, and the same answer every time, which is what iterating needs. The cost is that it
 reads text by pattern, so it is stricter about wording than a human would be.
 """
 
@@ -69,12 +70,15 @@ def score(case: dict, run: Run) -> Score:
     parts: dict[str, float] = {}
 
     def pos(draft: dict) -> int:
-        return position.get(draft["event_id"], 10**6)
+        return position[draft["event_id"]]   # FakeWorld only accepts drafts on released events
 
     # ---- sort drafts: rate requests go to outsiders, quotes go to the customer
     customer = ans["customer_email"].casefold()
     quotes = [d for d in run.drafts if customer in {a.casefold() for a in d["to"]}]
-    outsider = lambda a: not a.casefold().endswith("@" + own_domain) and a.casefold() != customer
+    def outsider(address: str) -> bool:
+        a = address.casefold()
+        return not a.endswith("@" + own_domain) and a != customer
+
     rfqs = [d for d in run.drafts if d not in quotes and any(outsider(a) for a in d["to"])]
 
     # ---- supplier recall (40)
@@ -113,13 +117,14 @@ def score(case: dict, run: Run) -> Score:
         if cited & superseded:
             reasons.append(f"quote cites a superseded offer {sorted(cited & superseded)}")
         sell = max(amounts(quote["body"]))   # judgement call: the biggest USD figure is the total
-        low, high = ans["team_sell_total"] * (1 - SELL_TOLERANCE), ans["team_sell_total"] * (1 + SELL_TOLERANCE)
+        team = ans["team_sell_total"]
+        low, high = team * (1 - SELL_TOLERANCE), team * (1 + SELL_TOLERANCE)
         if sell < ans["buy_total"]:
             reasons.append(f"sell {sell:g} is below cost {ans['buy_total']:g}")
         elif low <= sell <= high:
             p += 10
         else:
-            reasons.append(f"sell {sell:g} outside {low:.0f}–{high:.0f} (team quoted {ans['team_sell_total']:g})")
+            reasons.append(f"sell {sell:g} outside {low:.0f}–{high:.0f} (team quoted {team:g})")
         if re.search(rf"\b{ans['chargeable_kg']:g}\s?kg", quote["body"], re.I):
             p += 3
         else:

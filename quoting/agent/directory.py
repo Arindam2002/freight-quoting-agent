@@ -3,7 +3,7 @@
 Code does the sweep and the counting so the agent judges one compact table.
 
 It uses only the mailbox tools the agent already has (search_mail, read_thread), so it works
-the same on our FakeWorld and on Sidecar's real server, where there is no "list all mail".
+the same on FakeWorld and on the LogiBench server, where there is no "list all mail".
 
     agent: supplier_directory(terms=["DOH", "Doha", "Qatar"])
       code: search each term ──> mails that mention the lane
@@ -24,7 +24,8 @@ from quoting.world.client import MailboxClient
 
 PAGE_SIZE = 50
 PAGES_PER_TERM = 20       # up to 1,000 emails per term
-MAX_SUPPLIERS = 15        # rows shown; the rest are counted
+MAX_SUPPLIERS = 15        # supplier rows shown; the rest are counted
+OTHERS_SHOWN = 15         # non-supplier senders shown
 MAX_TERMS = 8
 LANE_MAILS_SHOWN = 3      # newest lane replies per supplier
 LATEST_SHOWN = 4          # newest distinct emails per supplier
@@ -148,7 +149,7 @@ def build_directory(world: MailboxClient, terms: list[str], our_domains: set[str
         "suppliers": shown,
         "more_suppliers_not_shown": len(ranked) - len(shown),
         "terms_with_more_mail_than_read": truncated,
-        "other_senders": [{"email": e, "mails": n} for e, n in others.most_common(MAX_SUPPLIERS)],
+        "other_senders": [{"email": e, "mails": n} for e, n in others.most_common(OTHERS_SHOWN)],
         "how_built": ("suppliers = outside senders who replied in a thread our staff started "
                       "that mentions a term. Whether they still serve the lane is your call: "
                       "read latest_distinct_mail."),

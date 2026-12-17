@@ -16,7 +16,7 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 | **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
 | **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `9aba1c4` |
 | 8d | Run 1: 60/100. Attachments added (`e97d35b`). **Run 2: 95/100**, see below | |
-| 9 | Grid run (24 runs, $8.53): see "Step 9 results". Next: decide follow-ups | `dce7136` |
+| 9 | Grid run (24 runs, $8.53): see "Step 9 results". Score-vs-cost chart done (not committed) | `dce7136` |
 | 10 | README + write-up | |
 
 ## Results so far
@@ -134,7 +134,7 @@ Agent $1.16 (29 model calls), judge scored via `harbor trials regrade`.
 Why supplier selection got 0: the customer's first email doesn't name the destination; it is
 in the attached invoice / packing list, which our agent cannot read. So it drafted a
 clarifying reply and no rate requests. Every later email was a colleague's own request, so it
-(correctly) didn't repeat them. The quote itself (Voteri's revised door-to-door offer) was
+(correctly) didn't repeat them. The quote itself (the supplier's revised door-to-door offer) was
 judged fully correct. This is the known attachments gap, now measured.
 
 ## Attachments (added after run 1)
@@ -181,6 +181,19 @@ one run's evidence; decide before changing (risk of tuning to this case).
 draft the question to whoever can answer it (the supplier or the customer)". Disclose in the
 write-up that the judge's feedback prompted it. Not yet re-run on the real case.
 
+## Real run 3 (17 Dec): 95/100
+
+Opus, notebook, with the chargeable_weight tool and the "draft the question" prompt line.
+Agent $1.96 (34 model calls). Job `runs/harbor/2026-12-17__00-00-02`.
+Parts are the same as run 2: 40 / 10 / 15 / 25 / 5. It called chargeable_weight once (3 kg), and
+commercial correctness stayed at 25/25.
+
+Follow-through is still 5/10, but for a narrower reason. The new prompt line partly worked: it now
+drafts the open questions to the supplier, where run 2 had none. The judge still docks it for
+two things. It never asks the customer for a usable delivery address and contact, and it never
+drafts its own follow-up to the customer. **Decided: no more prompt changes on this.** A third
+tweak would be tuning to this one case. Say so in the write-up.
+
 ## Step 9: experiments (built, not yet run)
 
 - **Context modes** (`run_case --context notebook|conversation`): `conversation` keeps one message
@@ -218,6 +231,36 @@ uv run python -m quoting.scripts.experiment --report        # free: reprint the 
   quote with the wrong "correction", so the gate failed. Opus made no such slip in 12 runs.
 - Caveats: one run per cell; our cases are easy (Opus hits the ceiling); our checker, not
   Sidecar's judge.
+- Chart: `quoting/scripts/chart.py` draws score against cost as an SVG with no plotting library;
+  `experiment.py` writes it next to `results.md` (`--report` redraws it free). The README copy
+  is `docs/score-vs-cost.svg` (`runs/` is gitignored).
+
+## Plan to finish (agreed 16 Dec)
+
+1. Score-vs-cost chart. **Done.**
+2. `chargeable_weight` tool (code does the volume-weight maths): **built** (`quoting/agent/weight.py`,
+   12 tests; whole-kg rounding to match our cases, unrounded figure shown in the working; one
+   prompt clause points at it). **Done.** Sonnet re-run (`runs/experiments/step9-weight/`):
+   conversation 83.3 → 100 (6/6 gate, $0.129 → $0.135), notebook 98.3 → 100 ($0.271 → $0.282).
+   Every run called the tool exactly once and both modes got the same weight per case. Sonnet now
+   matches Opus on all 12 runs at ~40% of Opus's cost.
+3. One more real run with the final setup (notebook + new prompt line + the tool). **Done: 95/100**, see Real run 3.
+4. README + write-up. Keep `shared/` and `data/` in the repo with a README note that they belong
+   to a separate, paused project. **Drafted (17 Dec):** all 9 sections in `README.md`; diagrams reworded to
+   name Sidecar/LogiBench (public-ready). Waiting on your read-through.
+5. Phoenix import of the finished traces (free). **Done (17 Dec):** `quoting/scripts/phoenix_import.py` rebuilds the live
+   span tree from a saved case.json (4 tests). Loaded: project `logibench` (3 Harbor runs) and
+   `generated` (36: step9 + step9-weight). Phoenix's own cost column uses its built-in prices
+   (~33% above ours for Opus 5.5); trust `case.cost_usd`.
+6. Cleanup pass, then push to a new repo. **Cleanup done (17 Dec):** code comments name LogiBench instead of
+   "their server / your Mac"; prompts and tool descriptions untouched (they'd change the
+   agent). Removed unused deps (pypdf, the openai extra), the duplicate chart in
+   docs/diagrams/, a real-case supplier name from plans/. quoting/ and tests/ lint-clean;
+   Project 2 (`shared/`, `data/`, its plan) and the superseded first plan removed from the repo
+   (17 Dec: sending Project 1 on its own). Next: push to a new repo.
+
+Diagrams of the whole system: `docs/diagrams/` (`python3 docs/diagrams/build.py`, then serve the
+folder). Not committed yet.
 
 ## Open decisions (yours)
 

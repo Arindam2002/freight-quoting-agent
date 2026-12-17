@@ -6,7 +6,8 @@
 
 Each finished run is one line in <out>/results.jsonl, with its trace in <out>/traces/.
 Running again with the same --out skips the runs already there, so a stopped grid resumes.
---plan prints the grid and exits; --report reprints the tables from results.jsonl. Both are free.
+--plan prints the grid and exits; --report redoes the tables and the chart from results.jsonl.
+Both are free.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from quoting.agent.loop import DEFAULT_EFFORT, PRICES
 from quoting.agent.step import CONTEXTS
 from quoting.agent.trace import save_case_trace
 from quoting.cases.generate import air_revision
+from quoting.scripts.chart import score_vs_cost_svg
 
 
 def run_one(case: dict, model: str, context: str, effort: str, out: Path) -> dict:
@@ -36,7 +38,7 @@ def run_one(case: dict, model: str, context: str, effort: str, out: Path) -> dic
     system, tools = CONTEXTS[context]
     save_case_trace(out / "traces" / f"{case['case_id']}-{context}-{model}", run=run,
                     system=system, tools=tools, effort=effort)
-    calls = [c for e in run.events for c in e.result.calls]
+    calls = [c for e in run.events for c in e.result.records]
     return row | {
         "score": run.score.total, "gate_passed": run.score.gate_passed, "parts": run.score.parts,
         "cost": round(run.cost, 4), "seconds": round(time.time() - started, 1),
@@ -82,6 +84,13 @@ def report(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def save_report(rows: list[dict], out: Path) -> None:
+    table = report(rows)
+    (out / "results.md").write_text(table + "\n")
+    (out / "score-vs-cost.svg").write_text(score_vs_cost_svg(rows))
+    print("\n" + table + f"\n\nWrote {out / 'results.md'} and {out / 'score-vs-cost.svg'}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/experiments/step9")
@@ -93,14 +102,14 @@ def main() -> None:
     ap.add_argument("--effort", default=DEFAULT_EFFORT)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--plan", action="store_true", help="print the grid and stop")
-    ap.add_argument("--report", action="store_true", help="reprint the tables and stop")
+    ap.add_argument("--report", action="store_true", help="redo the tables and chart, then stop")
     args = ap.parse_args()
 
     out = Path(args.out)
     results = out / "results.jsonl"
     rows = [json.loads(line) for line in results.read_text().splitlines()] if results.exists() else []
     if args.report:
-        print(report(rows))
+        save_report(rows, out)
         return
 
     cases = ([air_revision(s) for s in args.seeds]
@@ -129,9 +138,7 @@ def main() -> None:
             print(f"[{n}/{len(jobs)}] {row['model']} · {row['context']} · {row['case_id']}: "
                   f"{outcome}   (spent so far ${spent:.2f})", flush=True)
 
-    table = report(rows)
-    (out / "results.md").write_text(table + "\n")
-    print("\n" + table)
+    save_report(rows, out)
 
 
 if __name__ == "__main__":

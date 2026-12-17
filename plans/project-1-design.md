@@ -1,7 +1,7 @@
 # Project 1 design: a quoting agent that works the inbox in real time
 
-Status: design, 14 Dec 2026. This replaces the earlier "quotation inbox agent" scope in
-`project-1-quotation-inbox-agent.md`; that plan scored field extraction on finished threads,
+Status: design, 14 Dec 2026. This replaces an earlier "quotation inbox agent" scope that scored
+field extraction on finished threads,
 which is exactly the partial test Sidecar's LogiBench post argues against.
 
 ## 1. In one sentence
@@ -166,7 +166,7 @@ the email it came from (provenance), which also feeds `evidence_ids` on drafts.
 |---|---|---|
 | `shipment` | Our existing `Shipment` schema: origin, destination, mode, weight, pieces, commodity, ready date, terms | Pune → Kuwait, courier, 12 kg, from `e-0` |
 | `customer` | Who asked, their address, the company mailbox that received it | |
-| `suppliers` | Candidate suppliers: company, contact, why chosen, evidence | Voteri Freight, "quoted Gulf courier in July", `h-4411` |
+| `suppliers` | Candidate suppliers: company, contact, why chosen, evidence | Supplier A, "quoted Gulf courier in July", `h-4411` |
 | `requests` | Rate requests we drafted: to whom, at which event, draft id | |
 | `offers` | Price, currency, scope (e.g. door to door), validity, **status: current or superseded** | |
 | `quote` | Draft id, which offer it uses, buy, margin, sell | |
@@ -216,7 +216,7 @@ mailbox that received the request), compute prices, or remember draft ids.
   drafts only on the current event, sender must be ours, evidence must be visible), from a case file.
 - **Case file**: `actor`, `history` (past emails), `events` (the case timeline), and `answer`
   (the ground truth for our checker only: productive suppliers, deadline event, current offer, expected buy price).
-- **Generator**: extends `shared/datagen.py`. Each case gets 150–300 history emails:
+- **Generator**: seeded, no LLM. Each case gets 150–300 history emails:
   - past rate-request threads to suppliers, by lane and mode, with replies,
   - past quotes to customers,
   - noise: invoices, tracking, newsletters, out-of-office replies.
@@ -283,9 +283,10 @@ We don't claim our numbers are comparable to theirs: one real case, plus synthet
 
 ## 15. Repo layout
 
+As planned on 14 Dec; the README's repository map shows what was actually built.
+
 ```
 freight-agents/
-  shared/            schema, reference data, message generator (exists)
   quoting/
     world/           client.py (interface), fake.py, mcp.py
     cases/           generate.py, data/*.json

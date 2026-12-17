@@ -67,7 +67,8 @@ def test_wrong_types_and_unknown_fields_come_back_as_readable_problems():
 
 
 def test_missing_source_is_refused():
-    _, out, err = edit(Notebook(), {"add_suppliers": [{"company": "Falcon", "email": FALCON, "why": "quoted KWI"}]})
+    falcon = {"company": "Falcon", "email": FALCON, "why": "quoted KWI"}
+    _, out, err = edit(Notebook(), {"add_suppliers": [falcon]})
     assert err and "source" in " ".join(out["problems"])
 
 

@@ -25,7 +25,8 @@ def perfect_actions(case: dict, **quote_overrides) -> dict:
     first = case["events"][0]["id"]
     neha = a["desk_senders"][1]
     rfqs = [dict(from_email=neha, to=[s["email"]], cc=[], subject="Rate request",
-                 body=f"Please quote {ship['origin']}-{ship['destination']} air {ship['gross_weight_kg']:g} kg.",
+                 body=(f"Please quote {ship['origin']}-{ship['destination']} air "
+                       f"{ship['gross_weight_kg']:g} kg."),
                  evidence_ids=[first]) for s in a["suppliers"]]
     quote = dict(from_email=neha, to=[a["customer_email"]], cc=[], subject="Your quote",
                  body=(f"Our rate {ship['origin']} to {ship['destination']}: USD {a['team_sell_total']:g} "

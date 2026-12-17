@@ -1,0 +1,343 @@
+[
+ {
+  "type": "cameraUpdate",
+  "width": 600,
+  "height": 450,
+  "x": 150,
+  "y": -30
+ },
+ {
+  "type": "text",
+  "id": "t",
+  "x": 160,
+  "y": 0,
+  "text": "3. Local replica: replaying email for free",
+  "fontSize": 28
+ },
+ {
+  "type": "text",
+  "id": "st",
+  "x": 200,
+  "y": 40,
+  "text": "to build and test without Sidecar's LogiBench server",
+  "fontSize": 16,
+  "strokeColor": "#757575"
+ },
+ {
+  "type": "cameraUpdate",
+  "width": 1600,
+  "height": 1200,
+  "x": -60,
+  "y": -60
+ },
+ {
+  "type": "rectangle",
+  "id": "gen",
+  "x": 0,
+  "y": 100,
+  "width": 380,
+  "height": 330,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "label": {
+   "text": "generate.py\nair_revision(seed, in_attachment)\n\nseeded random, no LLM:\n- cast: forwarder staff, 8 suppliers,\n  6 customers (all invented)\n- ~200 history emails\n- 9 event emails\n- the answer key\n\npdf.py: packing-list PDF\n(attachment variant)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "case",
+  "x": 480,
+  "y": 100,
+  "width": 380,
+  "height": 330,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "CASE (dict, schema.py)\n\nactor: company, domains,\n  sending addresses\nhistory_cutoff\nhistory[]: Mail\nevents[]: Mail (+attachments)\n\nanswer: ground truth\n(ONLY the checker reads it)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a1",
+  "x": 380,
+  "y": 265,
+  "width": 100,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow"
+ },
+ {
+  "type": "rectangle",
+  "id": "hz",
+  "x": 960,
+  "y": 100,
+  "width": 560,
+  "height": 330,
+  "backgroundColor": "#ffe8cc",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b",
+  "strokeWidth": 1,
+  "opacity": 60
+ },
+ {
+  "type": "text",
+  "id": "hzt",
+  "x": 980,
+  "y": 110,
+  "text": "What history contains (the traps)",
+  "fontSize": 20,
+  "strokeColor": "#9a3412"
+ },
+ {
+  "type": "text",
+  "id": "hzb",
+  "x": 980,
+  "y": 150,
+  "text": "- staff asked suppliers, suppliers replied\n  (the right suppliers quoted this lane)\n- decoy: supplier that only quotes Europe\n- decoy: supplier that closed its Gulf desk\n- decoy: ocean carrier newsletters\n  mentioning Gulf cities\n- noise: invoices, ops, accounts mail\n\nEvents: request, colleague RFQs,\noffers, a REVISED offer, team quote,\ncustomer approves",
+  "fontSize": 18
+ },
+ {
+  "type": "rectangle",
+  "id": "fw",
+  "x": 480,
+  "y": 540,
+  "width": 380,
+  "height": 260,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#4a9eed",
+  "label": {
+   "text": "FakeWorld (fake.py)\nsame rules as LogiBench's world.py:\n1. time lock (future =\n   'Message unavailable')\n2. literal search: subject,\n   snippet, sender only\n3. drafts only on the open\n   email, from company addresses\n+ audit log of every call",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a2",
+  "x": 670,
+  "y": 430,
+  "width": 0,
+  "height": 110,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    110
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "label": {
+   "text": "history + events",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "ag",
+  "x": 0,
+  "y": 560,
+  "width": 340,
+  "height": 220,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#8b5cf6",
+  "label": {
+   "text": "Agent\n(driver + loop)\ntalks to a\nMailboxClient:\nFakeWorld OR McpWorld,\nit can't tell which",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a3",
+  "x": 340,
+  "y": 670,
+  "width": 140,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    140,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "startArrowhead": "arrow",
+  "label": {
+   "text": "tools",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "mcp",
+  "x": 960,
+  "y": 540,
+  "width": 560,
+  "height": 160,
+  "backgroundColor": "#e5dbff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#8b5cf6",
+  "label": {
+   "text": "tests/mcp_fake_server.py\nFakeWorld behind a real MCP server (FastMCP,\nHTTP, bearer token, /documents/ downloads)\nso McpWorld is tested exactly as on the real server",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a4",
+  "x": 860,
+  "y": 620,
+  "width": 100,
+  "height": 0,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "strokeStyle": "dashed"
+ },
+ {
+  "type": "rectangle",
+  "id": "ck",
+  "x": 480,
+  "y": 900,
+  "width": 380,
+  "height": 220,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#22c55e",
+  "label": {
+   "text": "checker.py (local checker)\ndrafts + notes + answer:\n  supplier recall 40\n  price and terms 25\n  deliverable 15\n  right desk 10\n  follow-through 10\n+ GATE: priced quote in time",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a5",
+  "x": 670,
+  "y": 800,
+  "width": 0,
+  "height": 100,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    100
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "label": {
+   "text": "audit + drafts",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "arrow",
+  "id": "a6",
+  "x": 860,
+  "y": 330,
+  "width": 80,
+  "height": 660,
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    60,
+    200
+   ],
+   [
+    80,
+    660
+   ],
+   [
+    0,
+    660
+   ]
+  ],
+  "endArrowhead": "arrow",
+  "strokeStyle": "dashed",
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "answer",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "sc",
+  "x": 960,
+  "y": 800,
+  "width": 560,
+  "height": 160,
+  "backgroundColor": "#ffc9c9",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#ef4444",
+  "label": {
+   "text": "tests/conftest.py: ScriptedClaude\nstands in for the Anthropic API: scripted replies,\nno cost. 192 tests run in about 1 second.",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "text",
+  "id": "cost",
+  "x": 0,
+  "y": 880,
+  "text": "Paid only when the real\nmodel runs: run_case or\nexperiment.py\n($0.13 to $0.70 per case)",
+  "fontSize": 18,
+  "strokeColor": "#374151"
+ }
+]

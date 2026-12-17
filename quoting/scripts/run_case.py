@@ -11,7 +11,7 @@ import argparse
 from pathlib import Path
 
 from quoting.agent.driver import run_case, show_event
-from quoting.agent.loop import DEFAULT_EFFORT, DEFAULT_MODEL
+from quoting.agent.loop import DEFAULT_EFFORT, DEFAULT_MODEL, PRICES
 from quoting.agent.step import CONTEXTS
 from quoting.agent.trace import save_case_trace
 from quoting.cases.generate import air_revision
@@ -20,7 +20,7 @@ from quoting.cases.generate import air_revision
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--model", default=DEFAULT_MODEL, choices=list(PRICES))
     parser.add_argument("--effort", default=DEFAULT_EFFORT)
     parser.add_argument("--attachment", action="store_true", help="details only in an attached PDF")
     parser.add_argument("--context", choices=list(CONTEXTS), default="notebook")

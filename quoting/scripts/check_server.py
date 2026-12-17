@@ -2,7 +2,7 @@
 
 Read-only: who_am_i, search_mail, read_mail, read_thread and supplier_directory over past mail.
 Never calls next_event, drafts nothing, makes no model calls. Prints structure and sizes,
-not mail content, so we check that our code fits their server without tuning to the case.
+not mail content, so it checks that the code fits the LogiBench server without tuning to the case.
 
     uv run python -m quoting.scripts.check_server --url http://127.0.0.1:8765/mcp \
         --task external/nidaba-courier-pune-kuwait/task.toml --terms KWI Kuwait
@@ -14,6 +14,7 @@ import argparse
 import json
 import time
 import tomllib
+from pathlib import Path
 
 from quoting.agent.directory import handle_directory
 from quoting.cases.generate import air_revision
@@ -30,18 +31,18 @@ def shape(value, depth: int = 0):
     return type(value).__name__
 
 
-def diff(ours, theirs, path="") -> list[str]:
-    """Places where our fake world's shape differs from theirs (keys missing or extra, types)."""
-    if isinstance(ours, dict) and isinstance(theirs, dict):
-        out = [f"{path}.{k}: only in theirs" for k in theirs.keys() - ours.keys()]
-        out += [f"{path}.{k}: only in ours" for k in ours.keys() - theirs.keys()]
-        for k in ours.keys() & theirs.keys():
-            out += diff(ours[k], theirs[k], f"{path}.{k}")
+def diff(fake, real, path="") -> list[str]:
+    """Places where FakeWorld's shape differs from the real server's (keys missing or extra, types)."""
+    if isinstance(fake, dict) and isinstance(real, dict):
+        out = [f"{path}.{k}: only on the server" for k in real.keys() - fake.keys()]
+        out += [f"{path}.{k}: only in FakeWorld" for k in fake.keys() - real.keys()]
+        for k in fake.keys() & real.keys():
+            out += diff(fake[k], real[k], f"{path}.{k}")
         return out
-    if isinstance(ours, list) and isinstance(theirs, list):
-        return diff(ours[0], theirs[0], path + "[]") if ours and theirs else []
-    if ours != theirs and "NoneType" not in (ours, theirs):
-        return [f"{path}: ours {ours}, theirs {theirs}"]
+    if isinstance(fake, list) and isinstance(real, list):
+        return diff(fake[0], real[0], path + "[]") if fake and real else []
+    if fake != real and "NoneType" not in (fake, real):
+        return [f"{path}: FakeWorld {fake}, server {real}"]
     return []
 
 
@@ -51,7 +52,7 @@ def main() -> None:
     ap.add_argument("--task", default="external/nidaba-courier-pune-kuwait/task.toml")
     ap.add_argument("--terms", nargs="+", required=True)
     args = ap.parse_args()
-    server = tomllib.loads(open(args.task).read())["environment"]["mcp_servers"][0]
+    server = tomllib.loads(Path(args.task).read_text())["environment"]["mcp_servers"][0]
 
     fake = FakeWorld(air_revision(7))
     with McpWorld(args.url, headers=server["headers"]) as real:
@@ -71,9 +72,9 @@ def main() -> None:
             "read_thread": (fake.read_thread(fake.history[0]["thread_id"]),
                             real.read_thread(first["thread_id"])),
         }
-        print("\nshape differences (our FakeWorld vs their server):")
-        for tool, (ours, theirs) in samples.items():
-            found = diff(shape(ours), shape(theirs))
+        print("\nshape differences (FakeWorld vs the LogiBench server):")
+        for tool, (fake_sample, real_sample) in samples.items():
+            found = diff(shape(fake_sample), shape(real_sample))
             print(f"  {tool}: {'same' if not found else ''}")
             for line in found:
                 print(f"     {line}")
@@ -94,7 +95,8 @@ def main() -> None:
             n = sum(1 for c in real.audit[calls_before:]
                     if c["tool"] == "search_mail" and c["kwargs"]["query"] == term)
             cut = term in result["terms_with_more_mail_than_read"]
-            print(f"  term {term!r}: {n} search page(s){'  <- more mail than the cap, NOT all read' if cut else ''}")
+            warn = "  <- more mail than the cap, NOT all read" if cut else ""
+            print(f"  term {term!r}: {n} search page(s){warn}")
         print(f"  supplier rows not shown: {result['more_suppliers_not_shown']}")
         print("\nlist_drafts (read-only):", json.dumps(shape(real.list_drafts())))
 

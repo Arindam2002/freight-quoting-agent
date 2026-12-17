@@ -1,0 +1,440 @@
+[
+ {
+  "type": "text",
+  "id": "t",
+  "x": 300,
+  "y": 0,
+  "text": "9. Step 9: notebook vs one long conversation, Opus vs Sonnet",
+  "fontSize": 32
+ },
+ {
+  "type": "text",
+  "id": "st",
+  "x": 300,
+  "y": 48,
+  "text": "what each model call SENDS, email by email (bar length = context size)",
+  "fontSize": 18,
+  "strokeColor": "#757575"
+ },
+ {
+  "type": "text",
+  "id": "lh",
+  "x": 0,
+  "y": 110,
+  "text": "NOTEBOOK mode: every email starts fresh",
+  "fontSize": 22,
+  "strokeColor": "#15803d"
+ },
+ {
+  "type": "rectangle",
+  "id": "n0",
+  "x": 0,
+  "y": 160,
+  "width": 170,
+  "height": 50,
+  "backgroundColor": "#e9ecef",
+  "fillStyle": "solid",
+  "label": {
+   "text": "system+tools",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n0b",
+  "x": 170,
+  "y": 160,
+  "width": 110,
+  "height": 50,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "label": {
+   "text": "notebook",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n0c",
+  "x": 280,
+  "y": 160,
+  "width": 120,
+  "height": 50,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "email 1",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n0d",
+  "x": 400,
+  "y": 160,
+  "width": 150,
+  "height": 50,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "its work",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n1",
+  "x": 0,
+  "y": 225,
+  "width": 170,
+  "height": 50,
+  "backgroundColor": "#e9ecef",
+  "fillStyle": "solid",
+  "label": {
+   "text": "system+tools",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n1b",
+  "x": 170,
+  "y": 225,
+  "width": 140,
+  "height": 50,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "label": {
+   "text": "notebook",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n1c",
+  "x": 310,
+  "y": 225,
+  "width": 120,
+  "height": 50,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "email 2",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n1d",
+  "x": 430,
+  "y": 225,
+  "width": 120,
+  "height": 50,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "its work",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n2",
+  "x": 0,
+  "y": 290,
+  "width": 170,
+  "height": 50,
+  "backgroundColor": "#e9ecef",
+  "fillStyle": "solid",
+  "label": {
+   "text": "system+tools",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n2b",
+  "x": 170,
+  "y": 290,
+  "width": 160,
+  "height": 50,
+  "backgroundColor": "#b2f2bb",
+  "fillStyle": "solid",
+  "label": {
+   "text": "notebook",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n2c",
+  "x": 330,
+  "y": 290,
+  "width": 120,
+  "height": 50,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "email 9",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "n2d",
+  "x": 450,
+  "y": 290,
+  "width": 120,
+  "height": 50,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "its work",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "text",
+  "id": "ln",
+  "x": 0,
+  "y": 355,
+  "text": "size stays flat; but each email also spends\na call (or more) writing the notebook",
+  "fontSize": 18,
+  "strokeColor": "#374151"
+ },
+ {
+  "type": "text",
+  "id": "rh",
+  "x": 760,
+  "y": 110,
+  "text": "CONVERSATION mode (baseline): everything stays",
+  "fontSize": 22,
+  "strokeColor": "#6d28d9"
+ },
+ {
+  "type": "rectangle",
+  "id": "c0",
+  "x": 760,
+  "y": 160,
+  "width": 170,
+  "height": 50,
+  "backgroundColor": "#e9ecef",
+  "fillStyle": "solid",
+  "label": {
+   "text": "system+tools",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c0c",
+  "x": 930,
+  "y": 160,
+  "width": 120,
+  "height": 50,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "email 1",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c0d",
+  "x": 1050,
+  "y": 160,
+  "width": 150,
+  "height": 50,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "its work",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c1",
+  "x": 760,
+  "y": 225,
+  "width": 170,
+  "height": 50,
+  "backgroundColor": "#e9ecef",
+  "fillStyle": "solid",
+  "label": {
+   "text": "system+tools",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c1c",
+  "x": 930,
+  "y": 225,
+  "width": 270,
+  "height": 50,
+  "backgroundColor": "#dbe4ff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "email 1 + work",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c1d",
+  "x": 1200,
+  "y": 225,
+  "width": 120,
+  "height": 50,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "email 2",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c1e",
+  "x": 1320,
+  "y": 225,
+  "width": 90,
+  "height": 50,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "work",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c2",
+  "x": 760,
+  "y": 290,
+  "width": 170,
+  "height": 50,
+  "backgroundColor": "#e9ecef",
+  "fillStyle": "solid",
+  "label": {
+   "text": "system+tools",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c2c",
+  "x": 930,
+  "y": 290,
+  "width": 560,
+  "height": 50,
+  "backgroundColor": "#dbe4ff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "emails 1-8 + all the agent's work (cache reads)",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "c2d",
+  "x": 1490,
+  "y": 290,
+  "width": 120,
+  "height": 50,
+  "backgroundColor": "#a5d8ff",
+  "fillStyle": "solid",
+  "label": {
+   "text": "email 9",
+   "fontSize": 16
+  }
+ },
+ {
+  "type": "text",
+  "id": "rn",
+  "x": 760,
+  "y": 355,
+  "text": "grows every email; caching keeps re-sent context cheap;\nmost emails need just ONE call (everything is already there)",
+  "fontSize": 18,
+  "strokeColor": "#374151"
+ },
+ {
+  "type": "rectangle",
+  "id": "tbl",
+  "x": 0,
+  "y": 460,
+  "width": 1000,
+  "height": 260,
+  "backgroundColor": "#fff3bf",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#f59e0b"
+ },
+ {
+  "type": "text",
+  "id": "tblt",
+  "x": 30,
+  "y": 490,
+  "text": "RESULTS: 24 runs = 2 models x 2 modes x 6 test cases ($8.53)\ncases = seeds 7-11 + seed 7 with details in a PDF;\nSonnet rows are before the chargeable_weight tool\n\nmodel   context        score  cost/run  calls  peak context\nOpus    conversation   100    $0.34     14     22.6k tokens\nOpus    notebook       100    $0.70     26     13.9k\nSonnet  conversation   83.3   $0.13     14     18.6k\nSonnet  notebook       98.3   $0.27     20     12.3k",
+  "fontSize": 20,
+  "fontFamily": 3
+ },
+ {
+  "type": "rectangle",
+  "id": "f1",
+  "x": 1060,
+  "y": 460,
+  "width": 560,
+  "height": 120,
+  "backgroundColor": "#d0bfff",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#8b5cf6",
+  "label": {
+   "text": "Finding 1: on small cases (~20k tokens)\nthe long conversation is half the cost.\nThe notebook should pay off on BIG cases.",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "f2",
+  "x": 1060,
+  "y": 600,
+  "width": 560,
+  "height": 120,
+  "backgroundColor": "#ffc9c9",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#ef4444",
+  "label": {
+   "text": "Finding 2: both Sonnet misses = one slip:\npieces counted twice in volume weight.\nFix: a chargeable_weight tool (code does maths)",
+   "fontSize": 18
+  }
+ },
+ {
+  "type": "rectangle",
+  "id": "grid",
+  "x": 0,
+  "y": 780,
+  "width": 1620,
+  "height": 90,
+  "backgroundColor": "#c3fae8",
+  "fillStyle": "solid",
+  "roundness": {
+   "type": 3
+  },
+  "strokeColor": "#0f766e",
+  "label": {
+   "text": "experiment.py: runs the grid 4 at a time -> results.jsonl (one row per run) + traces/ + results.md; same --out resumes",
+   "fontSize": 18
+  }
+ }
+]
