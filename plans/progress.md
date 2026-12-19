@@ -8,15 +8,15 @@ Design: [project-1-design.md](project-1-design.md). Rules: never open
 
 | Step | Status | Commit |
 |---|---|---|
-| 0–3 | Done: fake world, case generator, checker, agent loop, traces, Phoenix | `98bfdc2` |
-| 4 | Done: notebook + per-email driver (fresh context per email) | `98bfdc2`, `51b3ffa` |
-| 5 (part) | Done: `supplier_directory` tool (the `group_senders` idea) | `dbe2164` |
-| 7 (part) | Done: seed 8 recall fix, before/after below | `dbe2164` |
-| **8a** | Done: `McpWorld` (MCP client), real identity field names, `run_events(world)` | `abe74a5` |
-| **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `7237c08` |
-| **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `9aba1c4` |
-| 8d | Run 1: 60/100. Attachments added (`e97d35b`). **Run 2: 95/100**, see below | |
-| 9 | Grid run (24 runs, $8.53): see "Step 9 results". Score-vs-cost chart done (not committed) | `dce7136` |
+| 0–3 | Done: fake world, case generator, checker, agent loop, traces, Phoenix | `d82a4a1` |
+| 4 | Done: notebook + per-email driver (fresh context per email) | `d82a4a1`, `01c894c` |
+| 5 (part) | Done: `supplier_directory` tool (the `group_senders` idea) | `5672636` |
+| 7 (part) | Done: seed 8 recall fix, before/after below | `5672636` |
+| **8a** | Done: `McpWorld` (MCP client), real identity field names, `run_events(world)` | `82cc825` |
+| **8b** | Done: free shape check against their real server; FakeWorld now matches its shapes | `a596ee7` |
+| **8c** | Done: Harbor adapter, `run_real`, mode-aware quote rule, cleanup pass; free Harbor dry run passes | `4da2d27` |
+| 8d | Run 1: 60/100. Attachments added (`2e53ef2`). **Run 2: 95/100**, see below | |
+| 9 | Grid run (24 runs, $8.53): see "Step 9 results". Score-vs-cost chart done (not committed) | `012d984` |
 | 10 | README + write-up | |
 
 ## Results so far
